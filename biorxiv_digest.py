@@ -54,6 +54,24 @@ INSTITUTION_REGEX = [
     (name, [re.compile(pattern, re.I) for pattern in patterns])
     for name, patterns in INSTITUTION_PATTERNS
 ]
+# Departments are matched only in author affiliation strings, never against
+# paper titles, abstracts or publication subject categories. These are broad
+# labels: an affiliation may contain an abbreviated, local department name.
+DEPARTMENT_PATTERNS = (
+    ("Mathematics", r"\b(?:mathematics|maths|math|mathematical\s+sciences?)\b"),
+    ("Statistics", r"\b(?:statistics|statistical\s+sciences?|biostatistics|bio-statistics)\b"),
+    ("Computer Science", r"\b(?:computer\s+sciences?|computing|informatics|computer\s+and\s+information\s+sciences?|information\s+and\s+computer\s+sciences?)\b"),
+    ("Physics", r"\b(?:physics|astrophysics)\b"),
+)
+DEPARTMENT_LIST = ", ".join(name for name, _ in DEPARTMENT_PATTERNS)
+DEPARTMENT_REGEX = [(name, re.compile(regex, re.I)) for name, regex in DEPARTMENT_PATTERNS]
+# Require an actual academic unit ('Department of Physics', 'School of
+# Computing', 'Mathematics Department', etc.), rather than a stray mention.
+ACADEMIC_UNIT_RE = re.compile(
+    r"\b(?:department|dept\.?|school|faculty|division)\s+(?:of|for)\s+([^,;\n]{1,120})"
+    r"|\b([^,;\n]{1,100}?)\s+(?:department|dept\.?|school|faculty|division)\b",
+    re.I,
+)
 MAX_JATS_BYTES = 8_000_000
 
 
@@ -74,6 +92,52 @@ def institution_matches(texts):
                 matches.add(name)
     return [name for name, _ in INSTITUTION_PATTERNS if name in matches]
 
+
+
+def department_matches(texts, explicitly_tagged_units=()):
+    """Return department labels justified by author affiliation metadata.
+
+    Only match academic unit names, not discipline mentions elsewhere in an
+    affiliation (e.g. the phrase 'Center for Computational Biology' does NOT
+    imply that an author is in a Computer Science department). A JATS element
+    explicitly tagged as a department is also accepted even if it does not
+    spell out the word 'department'.
+    """
+    found = set()
+    units = list(explicitly_tagged_units)
+    for raw in texts:
+        value = " ".join(str(raw or "").split())
+        for match in ACADEMIC_UNIT_RE.finditer(value):
+            unit = (match.group(1) or match.group(2) or "").strip()
+            if unit:
+                units.append(unit)
+    for unit in units:
+        for name, pattern in DEPARTMENT_REGEX:
+            if pattern.search(unit):
+                found.add(name)
+    return [name for name, _ in DEPARTMENT_PATTERNS if name in found]
+
+
+def xml_explicit_departments(document):
+    """Department names in explicitly typed JATS institution elements."""
+    root = ET.fromstring(document)
+    units = []
+    for meta in root.iter():
+        if meta.tag.rsplit("}", 1)[-1] != "article-meta":
+            continue
+        for aff in meta.iter():
+            if aff.tag.rsplit("}", 1)[-1] != "aff":
+                continue
+            for node in aff.iter():
+                local = node.tag.rsplit("}", 1)[-1]
+                content_type = (node.get("content-type") or node.get("institution-type") or "").lower()
+                if local in {"institution", "institution-wrap", "named-content"} and (
+                    "department" in content_type or content_type in {"dept", "school", "faculty"}
+                ):
+                    value = " ".join(" ".join(node.itertext()).split())
+                    if value:
+                        units.append(value)
+    return units
 
 def xml_affiliations(document):
     """Read affiliation nodes in article metadata; not body text or references.
@@ -122,44 +186,60 @@ def fetch_jats(url):
     return contents
 
 
-def check_affiliations(p):
-    """Return (institution labels, check level).
+def check_affiliation_details(p):
+    """Return (institutions, departments, level) for all author affiliations.
 
-    full: parsed author affiliations in JATS article metadata.
-    corresponding_only: matched only the corresponding author's affiliation.
-    unavailable: full author affiliations couldn't be checked.
+    'full' means usable JATS <aff> metadata was read; 'corresponding_only'
+    means only the API corresponding-author institution was available and it
+    matched at least one target; 'unavailable' means affiliations could not
+    be checked comprehensively. No matching department does NOT prove that
+    the author is in none of the four academic disciplines.
     """
-    corresponding = institution_matches([p.get("author_corresponding_institution", "")])
+    corresponding_text = p.get("author_corresponding_institution", "")
+    corresponding_institutions = institution_matches([corresponding_text])
+    corresponding_departments = department_matches([corresponding_text])
     for url in xml_urls(p):
         try:
-            affiliations = xml_affiliations(fetch_jats(url))
+            document = fetch_jats(url)
+            affiliations = xml_affiliations(document)
+            tagged_departments = xml_explicit_departments(document)
         except (HTTPError, URLError, TimeoutError, ValueError, ET.ParseError, OSError):
             continue
         if affiliations:
-            # Corresponding author institution can supplement missing JATS entries.
-            matches = institution_matches(affiliations + [p.get("author_corresponding_institution", "")])
-            return matches, "full"
-    if corresponding:
-        return corresponding, "corresponding_only"
-    return [], "unavailable"
+            # The corresponding author field can supplement incomplete JATS.
+            texts = affiliations + [corresponding_text]
+            return (institution_matches(texts),
+                    department_matches(texts, tagged_departments), "full")
+    if corresponding_institutions or corresponding_departments:
+        return corresponding_institutions, corresponding_departments, "corresponding_only"
+    return [], [], "unavailable"
+
+
+def check_affiliations(p):
+    """Backward-compatible institution-only interface for existing tests."""
+    institutions, _departments, status = check_affiliation_details(p)
+    return institutions, status
 
 
 def add_affiliation_flags(papers):
-    """Check ALL newly announced papers, not only corresponding authors."""
+    """Check institutional and department matches for every announced paper."""
     if not papers:
         return
     with ThreadPoolExecutor(max_workers=3) as pool:
-        jobs = {pool.submit(check_affiliations, p): p for p in papers}
+        jobs = {pool.submit(check_affiliation_details, p): p for p in papers}
         for job in as_completed(jobs):
             p = jobs[job]
             try:
-                matches, check = job.result()
+                institutions, departments, check = job.result()
             except Exception as exc:
-                # Missing XML must never be mistaken for a verified non-match.
+                # Failed XML retrieval must not be mistaken for a non-match.
                 print(f"Affiliation check failed for {key(p)}: {exc}")
-                matches = institution_matches([p.get("author_corresponding_institution", "")])
-                check = "corresponding_only" if matches else "unavailable"
-            p["_affiliations"] = matches
+                corresponding = [p.get("author_corresponding_institution", "")]
+                institutions = institution_matches(corresponding)
+                departments = department_matches(corresponding)
+                check = "corresponding_only" if (institutions or departments) else "unavailable"
+            p["_affiliations"] = institutions
+            p["_departments"] = departments
             p["_affiliation_check"] = check
 
 
@@ -291,10 +371,20 @@ def affiliation_plain(p):
     return ""
 
 
+def department_plain(p):
+    departments = p.get("_departments", [])
+    if not departments:
+        return ""
+    status = p.get("_affiliation_check", "unavailable")
+    suffix = " (corresponding author only; other authors unchecked)" if status == "corresponding_only" else ""
+    return f"◆ Departments: {', '.join(departments)}{suffix}"
+
+
 def lines_for(papers):
     lines = []
     for p in papers:
         marker = affiliation_plain(p)
+        dept_marker = department_plain(p)
         if p.get("_digest_label"):
             lines.append(f"[{p['_digest_label']}]")
         lines += [(marker + " " if marker.startswith("★") else "") +
@@ -302,6 +392,8 @@ def lines_for(papers):
                   f"{p.get('authors', '')} | {p.get('date', '')} | {p.get('category', '')}"]
         if marker and not marker.startswith("★"):
             lines.append(marker)
+        if dept_marker:
+            lines.append(dept_marker)
         lines += ["Abstract:", abstract_text(p), paper_url(p), ""]
     return lines
 
@@ -330,13 +422,24 @@ def html_for(papers):
             badge_line = '<small style="color:#666">? Full author affiliations unavailable</small><br>'
         else:
             badge_line = ""
+        departments = p.get("_departments", [])
+        if departments:
+            dept_badges = " ".join(
+                '<span style="background-color:#dbeafe;color:#173b70;'
+                'padding:2px 5px;border-radius:4px;font-weight:bold;">'
+                + escape(name) + '</span>' for name in departments)
+            dept_note = (" <small>(corresponding author only; other authors unchecked)</small>"
+                         if status == "corresponding_only" else "")
+            dept_line = f'<div style="margin:4px 0;">◆ Departments: {dept_badges}{dept_note}</div>'
+        else:
+            dept_line = ""
         abstract = escape(abstract_text(p)).replace("\n\n", "<br><br>")
         earlier_label = (f'<div style="color:#804600;font-weight:bold">'
                          f'{escape(str(p["_digest_label"]))}</div>'
                          if p.get("_digest_label") else "")
         parts.append(f'<li style="margin-bottom:22px">{earlier_label}'
                      f'<a href="{url}"><b>{title}</b></a> '
-                     f'(v{ver})<br>{badge_line}{authors}<br><small>{date_str} · {cat}</small>'
+                     f'(v{ver})<br>{badge_line}{dept_line}{authors}<br><small>{date_str} · {cat}</small>'
                      f'<div style="margin-top:8px;line-height:1.45;">'
                      f'<b>Abstract:</b> {abstract}</div></li>')
     parts.append("</ol>")
@@ -353,17 +456,21 @@ def make_message(start, end, new, revised, related, late=None):
         title += f" + {len(late)} earlier-date additions"
     all_papers = new + revised + related + late
     marked = sum(bool(p.get("_affiliations")) for p in all_papers)
+    marked_dept = sum(bool(p.get("_departments")) for p in all_papers)
     unavailable = sum(p.get("_affiliation_check") == "unavailable" for p in all_papers)
     paper_word = "paper" if marked == 1 else "papers"
     text_sections = [title, "", f"Daily posting date: {end} (UTC).",
                      f"Recheck window: {start} through {end}; earlier dates appear in a separate section.",
                      f"★ {marked} {paper_word} with matching institutional affiliations ({INSTITUTION_LIST}); "
+                     f"◆ {marked_dept} papers with matching author departments ({DEPARTMENT_LIST}).",
                      f"? {unavailable} unchecked full-affiliation lists.", ""]
     html_sections = ["<html><body>", f"<h2>{escape(title)}</h2>",
                      f"<p>Daily posting date: {end} (UTC).<br>"
                      f"Recheck window: {start} through {end}; earlier dates appear separately.<br>"
                      f"<b>★ {marked} {paper_word}</b> with matching institutional affiliations "
-                     f"({escape(INSTITUTION_LIST)}). "
+                     f"({escape(INSTITUTION_LIST)}).<br>"
+                     f"<b>◆ {marked_dept} paper(s)</b> with matching author departments "
+                     f"({escape(DEPARTMENT_LIST)}).<br>"
                      f"? {unavailable} paper(s) could not be checked fully.</p>"]
     groups = [("New submissions", new), ("Revisions", revised),
               ("Related from other categories (keyword matches, NOT official cross-lists)", related)]
@@ -375,10 +482,12 @@ def make_message(start, end, new, revised, related, late=None):
         html_sections += [f"<h3>{escape(name)} ({len(items)})</h3>",
                           html_for(items) if items else "<p>None</p>"]
     text_sections += ["★ = Cambridge, Oxford, Harvard, MIT, Yale, Princeton, Stanford or Caltech affiliation.",
+                      "◆ = explicitly named Mathematics, Statistics, Computer Science or Physics academic department/school.",
                       "A corresponding-author-only label means other authors could not be checked.",
                       "? means missing/unreachable full-affiliation metadata, NOT a confirmed non-match.",
                       "bioRxiv's related-category matches are approximate, not official cross-lists."]
     html_sections += ["<p><small>★ = affiliation with Cambridge, Oxford, Harvard, MIT, Yale, Princeton, Stanford or Caltech. "
+                      "◆ = Mathematics, Statistics, Computer Science or Physics academic department/school. "
                       "Corresponding-author-only matches do not check other authors. "
                       "? = full affiliations unavailable (not a verified non-match). "
                       "Other-category matches are approximate, not official cross-lists.</small></p>",
