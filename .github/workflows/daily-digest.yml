@@ -3,7 +3,7 @@ name: Daily bioRxiv Bioinformatics email
 
 on:
   schedule:
-    - cron: '0 3 * * *'
+    - cron: '0 17 * * *'
       timezone: 'Europe/London'
   workflow_dispatch:
 
