@@ -7,6 +7,7 @@ import argparse
 from datetime import date, datetime, timedelta, timezone
 from email.message import EmailMessage
 from html import escape
+from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path
@@ -23,7 +24,9 @@ from urllib.request import Request, urlopen
 API_ROOT = "https://api.biorxiv.org/details/biorxiv"
 STATE_FILE = Path(__file__).resolve().parent / "state.json"
 PAGE_SIZE = 30  # Current bioRxiv details API documentation
-LOOKBACK_DAYS = 7
+LOOKBACK_DAYS = 7  # Recheck previously monitored dates for late API indexing.
+# A first/legacy run is anchored to its first successful posting date so the
+# SECOND run does not unexpectedly email an entire older week.
 
 # bioRxiv has ONE category per preprint, not arXiv-style cross-listings.
 # These categories are searched separately for relevant keyword matches.
@@ -46,6 +49,7 @@ INSTITUTION_PATTERNS = (
     ("Stanford", (r"\bstanford\s+(?:university|medicine|health\s+care|healthcare|school\s+of|university\s+school)\b",)),
     ("Caltech", (r"\bcaltech\b", r"\bcalifornia\s+institute\s+of\s+technology\b")),
 )
+INSTITUTION_LIST = ", ".join(name for name, _ in INSTITUTION_PATTERNS)
 INSTITUTION_REGEX = [
     (name, [re.compile(pattern, re.I) for pattern in patterns])
     for name, patterns in INSTITUTION_PATTERNS
@@ -223,10 +227,57 @@ def related_match(p):
 
 
 def load_state():
+    """Return (last successful date, delivered version IDs, monitoring start).
+
+    The extra monitoring_start_date field fixes an old behaviour: existing
+    installations used to scan seven days BEFORE the first monitored day on
+    their second run, turning one daily email into a surprise weekly backlog.
+    For an older state.json without the field, anchor it to last_successful_date
+    instead. This preserves the existing delivered list and prevents resends.
+    """
     if STATE_FILE.exists():
         data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
-        return data.get("last_successful_date"), data.get("delivered", {})
-    return None, {}
+        last = data.get("last_successful_date")
+        return last, data.get("delivered", {}), (data.get("monitoring_start_date") or last)
+    return None, {}, None
+
+
+class AbstractTextParser(HTMLParser):
+    """Turn HTML/JATS-style abstract markup into readable plain text.
+
+    The text is escaped again for HTML email, so untrusted API markup is never
+    inserted directly into the message HTML.
+    """
+    BLOCK_TAGS = {"p", "br", "div", "li", "section", "title", "h1", "h2", "h3"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag.rsplit(":", 1)[-1].lower() in self.BLOCK_TAGS:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag.rsplit(":", 1)[-1].lower() in self.BLOCK_TAGS:
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+def abstract_text(p):
+    """Preserve the entire abstract, removing markup but not shortening it."""
+    raw = str(p.get("abstract") or "").strip()
+    if not raw:
+        return "Abstract not available in bioRxiv metadata."
+    parser = AbstractTextParser()
+    parser.feed(raw)
+    parser.close()
+    # Collapse runs of horizontal whitespace, preserving paragraph boundaries.
+    lines = [" ".join(line.split()) for line in "".join(parser.parts).splitlines()]
+    cleaned = "\n\n".join(line for line in lines if line)
+    return cleaned or "Abstract not available in bioRxiv metadata."
 
 
 def affiliation_plain(p):
@@ -244,12 +295,14 @@ def lines_for(papers):
     lines = []
     for p in papers:
         marker = affiliation_plain(p)
+        if p.get("_digest_label"):
+            lines.append(f"[{p['_digest_label']}]")
         lines += [(marker + " " if marker.startswith("★") else "") +
                   f"{p.get('title', '(Untitled)')}  [v{p['version']}]",
                   f"{p.get('authors', '')} | {p.get('date', '')} | {p.get('category', '')}"]
         if marker and not marker.startswith("★"):
             lines.append(marker)
-        lines += [paper_url(p), ""]
+        lines += ["Abstract:", abstract_text(p), paper_url(p), ""]
     return lines
 
 
@@ -277,27 +330,45 @@ def html_for(papers):
             badge_line = '<small style="color:#666">? Full author affiliations unavailable</small><br>'
         else:
             badge_line = ""
-        parts.append(f'<li style="margin-bottom:14px"><a href="{url}"><b>{title}</b></a> '
-                     f'(v{ver})<br>{badge_line}{authors}<br><small>{date_str} · {cat}</small></li>')
+        abstract = escape(abstract_text(p)).replace("\n\n", "<br><br>")
+        earlier_label = (f'<div style="color:#804600;font-weight:bold">'
+                         f'{escape(str(p["_digest_label"]))}</div>'
+                         if p.get("_digest_label") else "")
+        parts.append(f'<li style="margin-bottom:22px">{earlier_label}'
+                     f'<a href="{url}"><b>{title}</b></a> '
+                     f'(v{ver})<br>{badge_line}{authors}<br><small>{date_str} · {cat}</small>'
+                     f'<div style="margin-top:8px;line-height:1.45;">'
+                     f'<b>Abstract:</b> {abstract}</div></li>')
     parts.append("</ol>")
     return "\n".join(parts)
 
 
-def make_message(start, end, new, revised, related):
+def make_message(start, end, new, revised, related, late=None):
+    """Show normal daily submissions separately from earlier-date arrivals."""
+    late = late or []
     title = f"bioRxiv Bioinformatics: {end} — {len(new)} new, {len(revised)} revised"
     if related:
         title += f", {len(related)} related"
-    all_papers = new + revised + related
+    if late:
+        title += f" + {len(late)} earlier-date additions"
+    all_papers = new + revised + related + late
     marked = sum(bool(p.get("_affiliations")) for p in all_papers)
     unavailable = sum(p.get("_affiliation_check") == "unavailable" for p in all_papers)
-    text_sections = [title, "", f"Coverage: {start} through {end} (UTC posting dates).",
-                     f"★ {marked} papers with a matching institution; ? {unavailable} unchecked full-affiliation lists.", ""]
+    paper_word = "paper" if marked == 1 else "papers"
+    text_sections = [title, "", f"Daily posting date: {end} (UTC).",
+                     f"Recheck window: {start} through {end}; earlier dates appear in a separate section.",
+                     f"★ {marked} {paper_word} with matching institutional affiliations ({INSTITUTION_LIST}); "
+                     f"? {unavailable} unchecked full-affiliation lists.", ""]
     html_sections = ["<html><body>", f"<h2>{escape(title)}</h2>",
-                     f"<p>Coverage: {start} through {end} (UTC posting dates).<br>"
-                     f"<b>★ {marked} papers</b> with matching institutional affiliations. "
+                     f"<p>Daily posting date: {end} (UTC).<br>"
+                     f"Recheck window: {start} through {end}; earlier dates appear separately.<br>"
+                     f"<b>★ {marked} {paper_word}</b> with matching institutional affiliations "
+                     f"({escape(INSTITUTION_LIST)}). "
                      f"? {unavailable} paper(s) could not be checked fully.</p>"]
     groups = [("New submissions", new), ("Revisions", revised),
               ("Related from other categories (keyword matches, NOT official cross-lists)", related)]
+    if late:
+        groups.append(("Earlier-date additions / missed-day catch-up", late))
     for name, items in groups:
         text_sections += [f"{name} ({len(items)})", "=" * (len(name) + 5)]
         text_sections += lines_for(items) if items else ["None", ""]
@@ -352,14 +423,20 @@ def main():
 
     yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
     end = date.fromisoformat(args.end) if args.end else yesterday
-    last_success, delivered = load_state()
+    last_success, delivered, monitoring_start = load_state()
     if args.start:
+        # Explicit historic backfill is opt-in, never automatic on second run.
         start = date.fromisoformat(args.start)
     elif last_success:
-        # Overlap 7 days to catch API indexing delays, and catch up after a missed run.
-        start = min(end, date.fromisoformat(last_success) - timedelta(days=LOOKBACK_DAYS))
+        # Recheck up to seven days before the last successful date, BUT never
+        # before we began monitoring. Include missed days after last_success.
+        start = max(
+            date.fromisoformat(monitoring_start or last_success),
+            min(end, date.fromisoformat(last_success) - timedelta(days=LOOKBACK_DAYS)),
+        )
     else:
-        start = end  # First run: only yesterday, not a 7-day flood
+        start = end  # First run: yesterday only
+    monitoring_start = monitoring_start or (last_success or end.isoformat())
     if start > end:
         raise ValueError("Start date is after end date")
 
@@ -381,28 +458,49 @@ def main():
     new.sort(key=sorter)
     revised.sort(key=sorter)
     related_list = sorted(related.values(), key=sorter)
+
+    # In regular daily mode, only papers dated END count as today's new/revised.
+    # Newly seen items from older days remain visible, but in a CLEARLY LABELED
+    # catch-up section instead of inflating the daily numbers.
+    daily_new = [p for p in new if p.get("date") == end.isoformat()]
+    daily_revised = [p for p in revised if p.get("date") == end.isoformat()]
+    daily_related = [p for p in related_list if p.get("date") == end.isoformat()]
+    late = []
+    for papers, label in ((new, "New submission"),
+                          (revised, "Revision"),
+                          (related_list, "Related-category paper")):
+        for p in papers:
+            if p.get("date") != end.isoformat():
+                p["_digest_label"] = f"{label} — posted {p.get('date', 'unknown date')}"
+                late.append(p)
+    late.sort(key=sorter)
+
+    all_unsent = daily_new + daily_revised + daily_related + late
     if not args.no_affiliations:
-        add_affiliation_flags(new + revised + related_list)
-    msg = make_message(start, end, new, revised, related_list)
-    summary = f"{start} through {end}: {len(new)} new; {len(revised)} revisions; {len(related_list)} related"
+        add_affiliation_flags(all_unsent)
+    msg = make_message(start, end, daily_new, daily_revised, daily_related, late)
+    summary = (f"Daily {end}: {len(daily_new)} new; {len(daily_revised)} revisions; "
+               f"{len(daily_related)} related; {len(late)} earlier-date additions "
+               f"(checked {start} through {end})")
     print(summary)
     if args.dry_run:
         print(msg.get_body(preferencelist=("plain",)).get_content())
         return
 
     # Don't send an empty email. Still record a successful check.
-    if new or revised or related_list:
+    if all_unsent:
         send_email(msg)
         print("Email sent")
     else:
         print("No previously unreported papers; no email sent")
 
-    for p in new + revised + related_list:
+    for p in all_unsent:
         delivered[key(p)] = p.get("date", end.isoformat())
     # Keep the identifiers that will be needed for future overlapping checks.
     cutoff = (end - timedelta(days=LOOKBACK_DAYS * 2 + 2)).isoformat()
     delivered = {k: v for k, v in delivered.items() if v >= cutoff}
-    state = {"last_successful_date": max(end.isoformat(), last_success or ""), "delivered": delivered}
+    state = {"last_successful_date": max(end.isoformat(), last_success or ""),
+             "monitoring_start_date": monitoring_start, "delivered": delivered}
     tmp = STATE_FILE.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     tmp.replace(STATE_FILE)
