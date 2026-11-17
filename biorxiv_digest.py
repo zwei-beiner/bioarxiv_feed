@@ -89,7 +89,7 @@ def http_bytes(url, timeout=40, max_size=12_000_000):
 
 def api_records(start, end, category):
     """Read every page; fail rather than silently accept an incomplete result."""
-    offset, records, expected = 0, [], None
+    offset, records, expected, previous = 0, {}, None, None
     while True:
         url = f"{API}/{start}/{end}/{offset}?{urlencode({'category': category})}"
         try:
@@ -111,7 +111,15 @@ def api_records(start, end, category):
             if expected is not None and offset < expected:
                 raise RuntimeError("API returned an empty page before its reported total")
             break
-        records.extend(page)
+        ids = [version_id(p) for p in page]
+        # Detect repeated pages, which could otherwise look like complete coverage.
+        if ids == previous:
+            raise RuntimeError(f"API repeated a page at offset {offset}; retry next run")
+        previous = ids
+        # bioRxiv sometimes lists one DOI/version twice and counts both rows in its
+        # total, so keep the first copy but check every row against the total.
+        for ident, paper in zip(ids, page):
+            records.setdefault(ident, paper)
         offset += len(page)
         if expected is not None and offset >= expected:
             break
@@ -120,13 +128,12 @@ def api_records(start, end, category):
         if offset > 100000:
             raise RuntimeError("Unexpectedly large API result")
         time.sleep(0.1)
-    if expected is not None and len(records) != expected:
-        raise RuntimeError(f"Expected {expected} records; fetched {len(records)}")
-    # Detect repeated pages, which could otherwise look like complete coverage.
-    ids = [version_id(p) for p in records]
-    if len(ids) != len(set(ids)):
-        raise RuntimeError("Duplicate DOI/version detected during pagination")
-    return records
+    if expected is not None and offset != expected:
+        raise RuntimeError(f"Expected {expected} records; fetched {offset}")
+    if offset > len(records):
+        print(f"Ignored {offset - len(records)} duplicate {category} record(s) "
+              f"listed by bioRxiv for {start}..{end}")
+    return list(records.values())
 
 
 def version_id(p):
