@@ -74,6 +74,12 @@ class DepartmentTests(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(department_labels([text]), expected)
 
+    def test_department_after_other_text(self):
+        for text in ("2 Department of Statistics, University of Oxford",  # numbered, as in bioRxiv XML
+                     "Wellcome Centre for Human Genetics and Department of Statistics, University of Oxford"):
+            with self.subTest(text):
+                self.assertEqual(department_labels([text]), ["Statistics"])
+
     def test_other_departments_do_not_match(self):
         self.assertEqual(department_labels(["Department of Genetics, Harvard Medical School"]), [])
 

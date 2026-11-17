@@ -58,9 +58,11 @@ DEPARTMENTS = {
     "Computer Science": r"\b(?:computer\s+sciences?|computing|informatics|computer\s+and\s+information\s+sciences?)\b",
     "Physics": r"\b(?:physics|astrophysics)\b",
 }
+# The trailing unit word is only looked ahead at, not consumed, so that
+# "X and Department of Y" still reaches Y.
 UNIT = re.compile(
     r"\b(?:department|dept\.?|school|faculty|division)\s+(?:of|for)\s+([^,;\n]{1,120})"
-    r"|\b([^,;\n]{1,100}?)\s+(?:department|dept\.?|school|faculty|division)\b",
+    r"|\b([^,;\n]{1,100}?)\s+(?=(?:department|dept\.?|school|faculty|division)\b)",
     re.I,
 )
 
