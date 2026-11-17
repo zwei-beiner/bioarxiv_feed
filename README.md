@@ -71,9 +71,9 @@ bioRxiv authors pick **one** category for each preprint, so there is no official
 - A 7-day recheck catches many API-indexing delays, but no finite lookback guarantees recovery of arbitrarily late postings or updates.
 - GitHub scheduled actions can be delayed or occasionally dropped. The persisted success date lets a subsequent run catch up; check the Actions tab periodically.
 - When a paper is initially posted to another category, but doesn't match your related keywords, it won't be included as Bioinformatics. This is a feature of bioRxiv's category scheme, not an API pagination limit.
-- The API was documented as returning **30 papers per page** on the bioRxiv API site when this was written. The script increments by the actual number of records and checks `messages.total` to ensure full pagination.
+- The API was documented as returning **30 papers per page** on the bioRxiv API site when this was written. The script increments by the actual number of records and checks `messages.total` to ensure full pagination. bioRxiv occasionally lists the same paper version twice (counting both in `messages.total`); the script keeps one copy and notes it in the log.
 - Affiliation checks are best-effort; author-affiliation JATS XML can be missing or fail to download. A matching corresponding-author institution is still shown, explicitly marked as partial. A paper without a highlighted affiliation may simply lack full metadata.
-- `test_affiliations.py` contains offline tests for the highlighting and email rendering. Run `python -m unittest test_affiliations.py`.
+- `test_affiliations.py` (highlighting and email rendering) and `test_digest.py` (API paging, date windows, saved state, sending and the daily run) are offline tests: they make no network requests, send no email and never touch `state.json`. Run `python -m unittest`.
 
 ## Sources
 
