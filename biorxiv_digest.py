@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One consolidated bioRxiv Bioinformatics email, scheduled at 17:00 UK time.
 
-Standard-library-only Python 3.11+ script. The accompanying GitHub Actions
+Standard-library-only Python 3.10+ script. The accompanying GitHub Actions
 workflow supplies SMTP credentials and commits state.json after sending.
 """
 
