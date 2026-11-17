@@ -1,0 +1,30 @@
+name: Tests
+
+# Runs on your pushes. The daily job's state.json commits say [skip ci], so they don't trigger it.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest Python the README promises, and the one the daily email runs on.
+        python-version: ['3.10', '3.12']
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run the offline tests
+        run: python -m unittest -v
