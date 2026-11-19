@@ -6,7 +6,6 @@ workflow supplies SMTP credentials and commits state.json after sending.
 """
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta
 from email.message import EmailMessage
 from html import escape
@@ -29,6 +28,8 @@ HERE = Path(__file__).resolve().parent
 STATE_PATH = HERE / "state.json"
 LONDON = ZoneInfo("Europe/London")
 API = "https://api.biorxiv.org/details/biorxiv"
+CROSSREF = "https://api.crossref.org/works/"
+LOOKUP_BUDGET_SECONDS = 15 * 60
 RECHECK_DAYS = 14
 HISTORY_CHUNK_DAYS = 7
 PAGE_SIZE = 30
@@ -252,21 +253,35 @@ def jats_affiliations(xml_document):
     return affiliations, explicit
 
 
-def affiliation_lookup(paper):
+def crossref_affiliations(paper):
+    """Author affiliations that bioRxiv registered with Crossref for this DOI."""
+    record = json.loads(http_bytes(CROSSREF + quote(str(paper["doi"]), safe="/"), timeout=15))
+    authors = record.get("message", {}).get("author") or []
+    return [str(a["name"]) for author in authors for a in author.get("affiliation") or [] if a.get("name")], []
+
+
+def biorxiv_affiliations(paper):
+    """Author affiliations from bioRxiv's JATS XML, fetched only from bioRxiv over HTTPS."""
+    url = str(paper.get("jatsxml") or "")
+    target = urlparse(url)
+    if (target.scheme != "https" or not target.hostname or
+            (target.hostname != "biorxiv.org" and not target.hostname.endswith(".biorxiv.org"))):
+        return [], []
+    return jats_affiliations(http_bytes(url, timeout=12, max_size=8_000_000))
+
+
+def affiliation_lookup(paper, online=True):
     corresponding = str(paper.get("author_corresponding_institution") or "")
-    candidate_urls = [str(paper.get("jatsxml") or ""), article_link(paper) + ".full.xml"]
-    for url in candidate_urls:
-        target = urlparse(url)
-        if (target.scheme != "https" or not target.hostname or
-                (target.hostname != "biorxiv.org" and not target.hostname.endswith(".biorxiv.org"))):
-            continue
+    # bioRxiv rate-limits its XML heavily, so it is only asked when Crossref has nothing.
+    for source in (crossref_affiliations, biorxiv_affiliations) if online else ():
         try:
-            affiliations, explicit = jats_affiliations(http_bytes(url, timeout=12, max_size=8_000_000))
-            if affiliations:
-                all_text = affiliations + [corresponding]
-                return institution_labels(all_text), department_labels(all_text, explicit), "full"
-        except (ET.ParseError, HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError):
-            pass
+            affiliations, explicit = source(paper)
+        except (ET.ParseError, HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError,
+                AttributeError, TypeError):
+            continue
+        if affiliations:
+            all_text = affiliations + [corresponding]
+            return institution_labels(all_text), department_labels(all_text, explicit), "full"
     institutions = institution_labels([corresponding])
     departments = department_labels([corresponding])
     status = "corresponding_only" if institutions or departments else "unavailable"
@@ -274,17 +289,23 @@ def affiliation_lookup(paper):
 
 
 def annotate(papers):
-    if not papers:
-        return
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = {pool.submit(affiliation_lookup, paper): paper for paper in papers}
-        for future in as_completed(futures):
-            paper = futures[future]
-            try:
-                uni, dept, status = future.result()
-            except Exception:
-                uni, dept, status = [], [], "unavailable"
-            paper["_uni"], paper["_dept"], paper["_aff_status"] = uni, dept, status
+    # One lookup at a time, at most 5 a second, as Crossref asks of clients without an API key.
+    # Once the time budget is spent only the corresponding-author institution is checked, so
+    # an outage can't hold up the email.
+    deadline, offline = time.monotonic() + LOOKUP_BUDGET_SECONDS, 0
+    for paper in papers:
+        online = time.monotonic() < deadline
+        offline += not online
+        try:
+            uni, dept, status = affiliation_lookup(paper, online)
+        except Exception:
+            uni, dept, status = [], [], "unavailable"
+        paper["_uni"], paper["_dept"], paper["_aff_status"] = uni, dept, status
+        if online:
+            time.sleep(0.2)
+    if offline:
+        print(f"Affiliation lookups hit the {LOOKUP_BUDGET_SECONDS // 60}-minute limit; "
+              f"{offline} paper(s) were checked against the corresponding author only")
 
 
 class StripMarkup(HTMLParser):

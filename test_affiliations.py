@@ -2,9 +2,13 @@
 
 Run every test with: python -m unittest
 """
+from contextlib import redirect_stdout
 from datetime import date, datetime
+import io
+import json
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from biorxiv_digest import (
     LONDON, abstract, affiliation_lookup, annotate, article_link,
@@ -19,7 +23,12 @@ PAPER = {
     "abstract": "<p>First paragraph.</p><p>Second paragraph.</p>",
     "jatsxml": "https://www.biorxiv.org/content/early/2026/11/01/2026.10.29.123456.source.xml",
 }
-FULL_XML = article_link(PAPER) + ".full.xml"
+CROSSREF_URL = "https://api.crossref.org/works/10.1101/2026.10.29.123456"
+CROSSREF = json.dumps({"message": {"author": [
+    {"family": "A", "affiliation": [{"name": "University of Cambridge"}]},
+    {"family": "B", "affiliation": [{"name": "Department of Statistics, Massachusetts Institute of Technology"}]},
+]}}).encode()
+NO_AFFILIATIONS = json.dumps({"message": {"author": [{"family": "A"}, {"family": "B", "affiliation": []}]}}).encode()
 
 XML = b"""<?xml version="1.0" encoding="UTF-8"?>
 <article xmlns="https://jats.nlm.nih.gov">
@@ -94,38 +103,72 @@ class AffiliationLookupTests(unittest.TestCase):
             ["Statistics"],
         ))
 
-    def test_full_affiliations_plus_corresponding_author(self):
-        with patch("biorxiv_digest.http_bytes", return_value=XML) as fetch:
-            self.assertEqual(affiliation_lookup(dict(PAPER)),
-                             (["Cambridge", "MIT", "Princeton"], ["Statistics"], "full"))
-        self.assertEqual([c.args[0] for c in fetch.call_args_list], [PAPER["jatsxml"]])
+    def lookup(self, paper=PAPER, crossref=CROSSREF, xml=XML):
+        """affiliation_lookup with Crossref and bioRxiv faked; a response may be an exception to raise."""
+        self.fetched = []
 
-    def test_falls_back_to_full_text_xml(self):
-        with patch("biorxiv_digest.http_bytes", side_effect=[OSError("offline"), XML]) as fetch:
-            self.assertEqual(affiliation_lookup(dict(PAPER))[2], "full")
-        self.assertEqual(fetch.call_args.args[0], FULL_XML)
+        def fetch(url, **_):
+            self.fetched.append(url)
+            response = crossref if url.startswith("https://api.crossref.org/") else xml
+            if isinstance(response, Exception):
+                raise response
+            return response
+        with patch("biorxiv_digest.http_bytes", fetch):
+            return affiliation_lookup(dict(paper))
 
-    def test_only_fetches_https_biorxiv_urls(self):
+    def test_crossref_affiliations_plus_corresponding_author(self):
+        self.assertEqual(self.lookup(), (["Cambridge", "MIT", "Princeton"], ["Statistics"], "full"))
+        self.assertEqual(self.fetched, [CROSSREF_URL])
+
+    def test_biorxiv_xml_when_crossref_has_nothing(self):
+        for crossref in (NO_AFFILIATIONS, HTTPError(CROSSREF_URL, 404, "not found", {}, None), b"<html>busy</html>"):
+            with self.subTest(crossref=crossref):
+                self.assertEqual(self.lookup(crossref=crossref),
+                                 (["Cambridge", "MIT", "Princeton"], ["Statistics"], "full"))
+                self.assertEqual(self.fetched, [CROSSREF_URL, PAPER["jatsxml"]])
+
+    def test_only_fetches_https_biorxiv_xml(self):
         for url in ("https://example.com/paper.xml", "http://www.biorxiv.org/paper.xml",
                     "https://biorxiv.org.example.com/paper.xml"):
-            with self.subTest(url), patch("biorxiv_digest.http_bytes", return_value=XML) as fetch:
-                affiliation_lookup(dict(PAPER, jatsxml=url))
-            self.assertEqual([c.args[0] for c in fetch.call_args_list], [FULL_XML])
+            with self.subTest(url):
+                self.lookup(dict(PAPER, jatsxml=url), crossref=NO_AFFILIATIONS)
+                self.assertEqual(self.fetched, [CROSSREF_URL])
 
     def test_corresponding_author_fallback(self):
-        with patch("biorxiv_digest.http_bytes", side_effect=OSError("offline")):
-            self.assertEqual(affiliation_lookup(dict(PAPER)), (["Princeton"], [], "corresponding_only"))
+        self.assertEqual(self.lookup(crossref=OSError("offline"), xml=OSError("offline")),
+                         (["Princeton"], [], "corresponding_only"))
 
-    def test_malformed_xml_is_marked_unavailable(self):
+    def test_malformed_responses_are_marked_unavailable(self):
         paper = dict(PAPER, author_corresponding_institution="Wellcome Sanger Institute")
-        with patch("biorxiv_digest.http_bytes", return_value=b"<article><aff>"):
-            self.assertEqual(affiliation_lookup(paper), ([], [], "unavailable"))
+        self.assertEqual(self.lookup(paper, crossref=b'{"message": []}', xml=b"<article><aff>"),
+                         ([], [], "unavailable"))
 
-    def test_annotate_survives_a_failing_lookup(self):
+
+class AnnotateTests(unittest.TestCase):
+    def setUp(self):
+        patcher = patch("biorxiv_digest.time.sleep")
+        self.sleep = patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_lookups_are_paced(self):
+        with patch("biorxiv_digest.affiliation_lookup", return_value=([], [], "unavailable")):
+            annotate([dict(PAPER), dict(PAPER)])
+        self.assertEqual([c.args for c in self.sleep.call_args_list], [(0.2,), (0.2,)])
+
+    def test_survives_a_failing_lookup(self):
         papers = [dict(PAPER)]
         with patch("biorxiv_digest.affiliation_lookup", side_effect=KeyError("boom")):
             annotate(papers)
         self.assertEqual([papers[0][k] for k in ("_uni", "_dept", "_aff_status")], [[], [], "unavailable"])
+
+    def test_only_corresponding_author_checked_after_time_budget(self):
+        papers = [dict(PAPER), dict(PAPER)]
+        with patch("biorxiv_digest.LOOKUP_BUDGET_SECONDS", 0), patch("biorxiv_digest.http_bytes") as fetch, \
+                redirect_stdout(io.StringIO()) as out:
+            annotate(papers)
+        fetch.assert_not_called()
+        self.assertEqual([p["_aff_status"] for p in papers], ["corresponding_only"] * 2)
+        self.assertIn("2 paper(s) were checked against the corresponding author only", out.getvalue())
 
 
 class AbstractTests(unittest.TestCase):

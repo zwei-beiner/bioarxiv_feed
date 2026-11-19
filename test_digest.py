@@ -270,9 +270,10 @@ class DailyRunTests(unittest.TestCase):
         self.get_candidates = MagicMock(return_value=({}, {}))
         self.send = MagicMock()
         self.lookup = MagicMock(return_value=([], [], "unavailable"))
-        for name, fake in (("STATE_PATH", self.state_path), ("get_candidates", self.get_candidates),
-                           ("send", self.send), ("affiliation_lookup", self.lookup)):
-            patcher = patch.object(bd, name, fake)
+        for target, name, fake in ((bd, "STATE_PATH", self.state_path), (bd, "get_candidates", self.get_candidates),
+                                   (bd, "send", self.send), (bd, "affiliation_lookup", self.lookup),
+                                   (bd.time, "sleep", MagicMock())):
+            patcher = patch.object(target, name, fake)
             patcher.start()
             self.addCleanup(patcher.stop)
 
