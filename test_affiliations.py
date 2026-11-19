@@ -50,23 +50,39 @@ XML = b"""<?xml version="1.0" encoding="UTF-8"?>
 
 
 class InstitutionTests(unittest.TestCase):
-    def test_each_university_name_matches(self):
+    def test_each_institution_name_matches(self):
         self.assertEqual(institution_labels([
             "University of Cambridge", "University of Oxford", "Harvard Medical School",
             "Massachusetts Institute of Technology", "Yale University",
             "Princeton University", "Stanford School of Medicine",
-            "California Institute of Technology",
-        ]), ["Cambridge", "Oxford", "Harvard", "MIT", "Yale", "Princeton", "Stanford", "Caltech"])
+            "California Institute of Technology", "Broad Institute of MIT and Harvard",
+            "Kempner Institute for the Study of Natural and Artificial Intelligence",
+        ]), ["Cambridge", "Oxford", "Harvard", "MIT", "Yale", "Princeton", "Stanford", "Caltech",
+             "Broad Institute", "Kempner Institute"])
 
     def test_place_names_alone_do_not_match(self):
         self.assertEqual(institution_labels([
             "Research Centre, Cambridge, Massachusetts", "Oxford, England",
             "Stanford, California", "Princeton, NJ", "Harvard Square, Boston",
+            "Eli and Edythe Broad Center of Regeneration Medicine, UCSF",
         ]), [])
 
     def test_mit_acronym_must_be_upper_case(self):
         self.assertEqual(institution_labels(["Koch Institute, MIT, Cambridge, MA"]), ["MIT"])
         self.assertEqual(institution_labels(["Institut für Biologie, Gruppe mit Schwerpunkt Genomik"]), [])
+
+    def test_broad_institute_name_alone_is_not_mit(self):
+        for text in ("Broad Institute of MIT and Harvard, Cambridge, MA, USA",
+                     "Stanley Center for Psychiatric Research, Broad Institute of Harvard and MIT"):
+            with self.subTest(text):
+                self.assertEqual(institution_labels([text]), ["Broad Institute"])
+        self.assertEqual(institution_labels(["Broad Institute of MIT and Harvard", "Department of Biology, MIT"]),
+                         ["MIT", "Broad Institute"])
+
+    def test_kempner_institute_comes_with_harvard(self):
+        self.assertEqual(institution_labels([
+            "Kempner Institute for the Study of Natural and Artificial Intelligence, Harvard University, Cambridge, MA"]),
+            ["Harvard", "Kempner Institute"])
 
 
 class DepartmentTests(unittest.TestCase):
@@ -190,9 +206,25 @@ def render(new=(), revised=(), related=(), older=()):
 class EmailTests(unittest.TestCase):
     def test_subject_counts_each_section(self):
         subject, plain, _ = render(new=[PAPER], revised=[PAPER], related=[PAPER], older=[PAPER])
-        self.assertEqual(subject, "bioRxiv Bioinformatics — 2026-11-17 — 1 new, 1 revised, 1 related, 1 catch-up")
+        self.assertEqual(subject, "bioRxiv Bioinformatics — 2026-11-17 — "
+                                  "0 flagged, 1 new, 1 revised, 1 related, 1 catch-up")
         for section in ("New submissions (1)", "Revisions (1)", "Late / previously missed papers (1)"):
             self.assertIn(section, plain)
+
+    def test_flagged_papers_get_their_own_first_section(self):
+        star = dict(PAPER, title="Starred paper", _uni=["Oxford"], _dept=[], _aff_status="full")
+        diamond = dict(PAPER, title="Diamond paper", _uni=[], _dept=["Physics"], _aff_status="full")
+        other = dict(PAPER, title="Unflagged paper", _uni=[], _dept=[], _aff_status="full")
+        subject, plain, html = render(new=[star, other], older=[diamond])
+        self.assertEqual(subject, "bioRxiv Bioinformatics — 2026-11-17 — "
+                                  "2 flagged, 1 new, 0 revised, 0 related, 0 catch-up")
+        flagged_at = plain.index("Flagged: matching institution or department (2)")
+        new_at = plain.index("New submissions (1)")
+        for title in ("Starred paper", "Diamond paper"):
+            self.assertEqual(plain.count(title), 1)
+            self.assertTrue(flagged_at < plain.index(title) < new_at)
+        self.assertGreater(plain.index("Unflagged paper"), new_at)
+        self.assertLess(html.index("Flagged: matching institution or department (2)"), html.index("New submissions (1)"))
 
     def test_empty_digest_says_so(self):
         subject, plain, html = render()
@@ -203,7 +235,7 @@ class EmailTests(unittest.TestCase):
     def test_matches_are_badged(self):
         p = dict(PAPER, _uni=["Cambridge", "MIT"], _dept=["Statistics"], _aff_status="full")
         _, plain, html = render(new=[p])
-        self.assertIn("★ Matching universities: Cambridge, MIT", plain)
+        self.assertIn("★ Matching institutions: Cambridge, MIT", plain)
         self.assertIn("◆ Matching departments: Statistics", plain)
         for badge in ("★ Cambridge", "★ MIT", "◆ Statistics"):
             self.assertIn(badge, html)

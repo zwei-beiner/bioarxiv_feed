@@ -301,7 +301,8 @@ class DailyRunTests(unittest.TestCase):
         self.run_digest()
         self.get_candidates.assert_called_once_with(date(2026, 11, 4), date(2026, 11, 17), full_history=False)
         subject, body = self.sent()
-        self.assertEqual(subject, "bioRxiv Bioinformatics — 2026-11-17 — 1 new, 1 revised, 1 related, 2 catch-up")
+        self.assertEqual(subject, "bioRxiv Bioinformatics — 2026-11-17 — "
+                                  "0 flagged, 1 new, 1 revised, 1 related, 2 catch-up")
         self.assertNotIn(SEEN["title"], body)
         state = self.state()
         self.assertEqual(state["delivered"], {bd.version_id(SEEN): "2026-11-10",
@@ -344,8 +345,10 @@ class DailyRunTests(unittest.TestCase):
         self.offer([paper(1)])
         self.lookup.return_value = (["Oxford"], ["Statistics"], "full")
         self.run_digest()
-        body = self.sent()[1]
-        self.assertIn("★ Matching universities: Oxford", body)
+        subject, body = self.sent()
+        self.assertEqual(subject, "bioRxiv Bioinformatics — 2026-11-17 — "
+                                  "1 flagged, 0 new, 0 revised, 0 related, 0 catch-up")
+        self.assertIn("★ Matching institutions: Oxford", body)
         self.assertIn("◆ Matching departments: Statistics", body)
 
 

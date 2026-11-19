@@ -43,7 +43,7 @@ RELATED_WORDS = (
     "deep learning", "single-cell analysis", "single cell analysis",
 )
 
-UNIVERSITIES = {
+INSTITUTIONS = {
     "Cambridge": (r"\buniversity\s+of\s+cambridge\b", r"\bcambridge\s+university\b"),
     "Oxford": (r"\buniversity\s+of\s+oxford\b", r"\boxford\s+university\b"),
     "Harvard": (r"\bharvard\s+(?:university|medical\s+school|college|school\s+of|t\.?h\.?\s+chan)\b",),
@@ -52,7 +52,10 @@ UNIVERSITIES = {
     "Princeton": (r"\bprinceton\s+(?:university|neuroscience\s+institute)\b",),
     "Stanford": (r"\bstanford\s+(?:university|medicine|school\s+of|health\s+care|healthcare)\b",),
     "Caltech": (r"\bcaltech\b", r"\bcalifornia\s+institute\s+of\s+technology\b"),
+    "Broad Institute": (r"\bbroad\s+institute\b",),
+    "Kempner Institute": (r"\bkempner\s+institute\b",),
 }
+BROAD_NAME = re.compile(r"\bbroad\s+institute\s+of\s+(?:mit\s+and\s+harvard|harvard\s+and\s+mit)\b", re.I)
 DEPARTMENTS = {
     "Mathematics": r"\b(?:mathematics|maths|mathematical\s+sciences?)\b",
     "Statistics": r"\b(?:statistics|statistical\s+sciences?|biostatistics)\b",
@@ -210,11 +213,13 @@ def range_start(today, state, sunday):
 
 def institution_labels(strings):
     found = []
-    for name, patterns in UNIVERSITIES.items():
+    for name, patterns in INSTITUTIONS.items():
         for text in strings:
             text = " ".join(str(text or "").split())
-            # MIT is an acronym; don't match lowercase 'mit' embedded in German text.
+            # MIT is an acronym; don't match lowercase 'mit' embedded in German text, or the
+            # Broad Institute's own name, which isn't an MIT affiliation.
             if name == "MIT":
+                text = BROAD_NAME.sub("", text)
                 valid = bool(re.search(r"\bMIT\b", text) or re.search(patterns[0], text, re.I))
             else:
                 valid = any(re.search(pattern, text, re.I) for pattern in patterns)
@@ -339,7 +344,7 @@ def plain_entry(p, number):
     result = [f"{number}. {p.get('title', '(Untitled)')} (v{p['version']})",
               f"{p.get('authors', '')} | posted {p.get('date', '')} | {p.get('category', '')}"]
     if p.get("_uni"):
-        result.append("★ Matching universities: " + ", ".join(p["_uni"]))
+        result.append("★ Matching institutions: " + ", ".join(p["_uni"]))
     if p.get("_dept"):
         result.append("◆ Matching departments: " + ", ".join(p["_dept"]))
     if p.get("_aff_status") == "corresponding_only":
@@ -374,15 +379,20 @@ def html_entry(p):
 
 def digest_message(today, start, new, revised, related, older, checked_at, sunday):
     # All groups are newly unreported DOI/version pairs, including historical additions.
-    n = sum(map(len, (new, revised, related, older)))
-    heading = (f"bioRxiv Bioinformatics — {today} — "
+    all_papers = new + revised + related + older
+    # Papers with a matching institution or department move into their own first section.
+    flagged = [p for p in all_papers if p.get("_uni") or p.get("_dept")]
+    new, revised, related, older = ([p for p in group if p not in flagged]
+                                    for group in (new, revised, related, older))
+    n = len(all_papers)
+    heading = (f"bioRxiv Bioinformatics — {today} — {len(flagged)} flagged, "
                f"{len(new)} new, {len(revised)} revised, {len(related)} related, {len(older)} catch-up")
     if n == 0:
         heading = f"bioRxiv Bioinformatics — {today} — No new papers"
-    groups = [("New submissions", new), ("Revisions", revised),
+    groups = [("Flagged: matching institution or department", flagged), ("New submissions", new),
+              ("Revisions", revised),
               ("Related from other categories (approximate keyword matches)", related),
               ("Late / previously missed papers", older)]
-    all_papers = new + revised + related + older
     marked_uni = sum(bool(p.get("_uni")) for p in all_papers)
     marked_dept = sum(bool(p.get("_dept")) for p in all_papers)
     unsure = sum(p.get("_aff_status") == "unavailable" for p in all_papers)
@@ -392,7 +402,7 @@ def digest_message(today, start, new, revised, related, older, checked_at, sunda
         f"Checked at: {checked_at.strftime('%Y-%m-%d %H:%M %Z')}",
         f"Posting dates checked: {start.isoformat()} to {today.isoformat()}",
         "Sunday full-history reconciliation: " + ("yes" if sunday else "no"),
-        f"★ {marked_uni} papers with matching institutional affiliations ({', '.join(UNIVERSITIES)}).",
+        f"★ {marked_uni} papers with matching institutional affiliations ({', '.join(INSTITUTIONS)}).",
         f"◆ {marked_dept} papers with matching author departments ({', '.join(DEPARTMENTS)}).",
         f"? {unsure} paper(s) did not have complete affiliation metadata available.",
         "",
@@ -406,7 +416,7 @@ def digest_message(today, start, new, revised, related, older, checked_at, sunda
             f"Posting date range: {start} to {today}. "
             f"Sunday full-history reconciliation: {'yes' if sunday else 'no'}.</p>",
             f"<p><b>★ {marked_uni}</b> papers with matching institutional affiliations "
-            f"({escape(', '.join(UNIVERSITIES))}).<br>"
+            f"({escape(', '.join(INSTITUTIONS))}).<br>"
             f"<b>◆ {marked_dept}</b> papers with matching author departments "
             f"({escape(', '.join(DEPARTMENTS))}).<br>"
             f"? {unsure} papers with unavailable full affiliations.</p>"]
