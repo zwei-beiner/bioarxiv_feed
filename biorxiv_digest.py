@@ -56,6 +56,14 @@ INSTITUTIONS = {
     "Caltech": (r"\bcaltech\b", r"\bcalifornia\s+institute\s+of\s+technology\b"),
     "Broad Institute": (r"\bbroad\s+institute\b",),
     "Kempner Institute": (r"\bkempner\s+institute\b",),
+    # "Swiss Federal Institute of Technology" is also EPFL's name, so it needs Zurich after it.
+    "ETH Zurich": (r"\bETH\b[^;]{0,50}?\bz(?:u|ü|ue)rich\b", r"\bsingapore[\s-]+ETH[\s-]+cent(?:re|er)\b",
+                   r"\bswiss\s+federal\s+institute\s+of\s+technology\b(?:(?!lausanne|epfl)[^;])*\bz(?:u|ü|ue)rich\b"),
+    "EMBL": (r"\bEMBL\b", r"\beuropean\s+molecular\s+biology\s+laboratory\b",
+             r"\beuropean\s+bioinformatics\s+institute\b"),
+    # Any Max Planck institute or centre, but not a street such as Max-Planck-Straße.
+    "Max Planck": (r"\bmax[\s-]+planck\b(?![\s-]*(?:stra(?:ß|ss)e|str\b|ring\b|weg\b|platz\b|allee\b))",),
+    "Weizmann Institute": (r"\bweizmann\s+institute\b",),
 }
 BROAD_NAME = re.compile(r"\bbroad\s+institute\s+of\s+(?:mit\s+and\s+harvard|harvard\s+and\s+mit)\b", re.I)
 DEPARTMENTS = {

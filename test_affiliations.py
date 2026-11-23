@@ -56,9 +56,34 @@ class InstitutionTests(unittest.TestCase):
             "Massachusetts Institute of Technology", "Yale University",
             "Princeton University", "Stanford School of Medicine",
             "California Institute of Technology", "Broad Institute of MIT and Harvard",
-            "Kempner Institute for the Study of Natural and Artificial Intelligence",
+            "Kempner Institute for the Study of Natural and Artificial Intelligence", "ETH Zurich",
+            "European Molecular Biology Laboratory", "Max Planck Institute of Biochemistry",
+            "Weizmann Institute of Science",
         ]), ["Cambridge", "Oxford", "Harvard", "MIT", "Yale", "Princeton", "Stanford", "Caltech",
-             "Broad Institute", "Kempner Institute"])
+             "Broad Institute", "Kempner Institute", "ETH Zurich", "EMBL", "Max Planck", "Weizmann Institute"])
+
+    def test_spelling_variants_seen_on_biorxiv(self):
+        cases = {
+            "Swiss Federal Institute of Technology (ETH) Zurich, Zurich, Switzerland": "ETH Zurich",
+            "Department of Biology, Swiss Federal Institute of Technology, Zürich, Switzerland": "ETH Zurich",
+            "Future Health Technologies, Singapore-ETH Centre, Singapore": "ETH Zurich",
+            "Institute for Neuroscience, ETH D-HEST, Zurich, Switzerland": "ETH Zurich",
+            "Institute of Biochemistry, ETH (Eidgenössische Technische Hochschule) Zürich": "ETH Zurich",
+            "European Bioinformatics Institute (EMBL-EBI), Wellcome Genome Campus, Hinxton, UK": "EMBL",
+            "Max-Planck-Zentrum für Physik und Medizin, Erlangen, Germany": "Max Planck",
+        }
+        for text, label in cases.items():
+            with self.subTest(text):
+                self.assertEqual(institution_labels([text]), [label])
+
+    def test_similar_names_do_not_match(self):
+        for text in ("Swiss Federal Institute of Technology Lausanne (EPFL), Lausanne, Switzerland",
+                     "Swiss Federal Institute of Technology Lausanne (EPFL) and University of Zurich",
+                     "Swiss Federal Institute of Aquatic Science and Technology (Eawag), Dübendorf, Switzerland",
+                     "Heinrich Heine University, Max-Planck-Straße 1, Düsseldorf, Germany",
+                     "European Molecular Biology Organization (EMBO), Heidelberg, Germany"):
+            with self.subTest(text):
+                self.assertEqual(institution_labels([text]), [])
 
     def test_place_names_alone_do_not_match(self):
         self.assertEqual(institution_labels([
