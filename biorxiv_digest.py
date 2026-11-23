@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""One consolidated bioRxiv Bioinformatics and Biophysics email, scheduled at 17:00 UK time.
+"""One consolidated bioRxiv and arXiv email, scheduled at 17:00 UK time.
 
-Standard-library-only Python 3.10+ script. The accompanying GitHub Actions
-workflow supplies SMTP credentials and commits state.json after sending.
+It covers bioRxiv Bioinformatics and Biophysics, and arXiv's biomolecular and
+quantitative-biology papers plus related machine-learning ones. Standard-library-only
+Python 3.10+ script. The accompanying GitHub Actions workflow supplies SMTP
+credentials and commits state.json after sending.
 """
 
 import argparse
 from datetime import date, datetime, timedelta
 from email.message import EmailMessage
+from email.utils import parsedate_to_datetime
 from html import escape
 from html.parser import HTMLParser
 import json
@@ -29,8 +32,17 @@ STATE_PATH = HERE / "state.json"
 LONDON = ZoneInfo("Europe/London")
 API = "https://api.biorxiv.org/details/biorxiv"
 CROSSREF = "https://api.crossref.org/works/"
+ARXIV_OAI = "https://oaipmh.arxiv.org/oai"
+OAI = "{http://www.openarchives.org/OAI/2.0/}"
+RAW = "{http://arxiv.org/OAI/arXivRaw/}"
 LOOKUP_BUDGET_SECONDS = 15 * 60
 RECHECK_DAYS = 14
+ARXIV_RECHECK_DAYS = 7
+# arXiv announces most versions within days of submission, though moderation can hold one longer.
+ARXIV_ANNOUNCE_DAYS = 14
+# Seconds between requests: arxiv.org/robots.txt asks for 15, and arXiv asks API clients for 3.
+ARXIV_CRAWL_DELAY = 15
+ARXIV_OAI_DELAY = 3
 HISTORY_CHUNK_DAYS = 7
 PAGE_SIZE = 30
 MAX_EMAIL_BYTES = 22_000_000
@@ -44,6 +56,28 @@ RELATED_WORDS = (
     "genome assembly", "genomic prediction", "machine learning",
     "deep learning", "single-cell analysis", "single cell analysis",
 )
+
+# Every paper in these arXiv categories is emailed, including papers cross-listed to them.
+ARXIV_CATEGORIES = ("q-bio.BM", "q-bio.QM")
+# Papers in these are emailed when ARXIV_WORDS show they're about biomolecules or bioinformatics:
+# a term in the title, or two different ones (or one, three times) in the abstract.
+ARXIV_RELATED = ("cs.LG", "cs.AI", "stat.ML", "physics.chem-ph", "physics.bio-ph", "q-bio.GN", "q-bio.MN")
+ARXIV_WORDS = (
+    # Proteins and other biomolecules
+    r"prote(?:in|om)\w*", r"(?:poly)?peptides?", r"antibod(?:y|ies)", r"nanobod(?:y|ies)", r"enzym\w*",
+    r"amino[- ]acids?", r"antigens?", r"epitopes?", r"T[- ]cell\s+receptors?", r"TCRs?", r"MHC",
+    r"co-?folding", r"inverse\s+folding", r"alphafold\w*", r"rosetta\w*", r"rfdiffusion\w*", r"esmfold",
+    r"boltz-?\d", r"biomolecul\w*", r"binding\s+affinit(?:y|ies)", r"(?:molecular|protein|ligand|blind)\s+docking",
+    r"PPI\s+(?:prediction|networks?|sites?)", r"cryo-?em", r"cryo-electron", r"structural\s+biology",
+    r"drug\W{1,2}target", r"drug\s+discovery",
+    # Genomics and other bioinformatics; DNA and RNA count only in capitals
+    r"\w*genom\w*", r"\w*transcriptom\w*", r"multi-?omics?", r"omics", r"single[- ]cell", r"gene\s+expression",
+    r"gene\s+regulat\w*", r"(?-i:[a-z]{0,3}(?:DNA|RNA))", r"\w*RNA-?seq", r"bioinformatic\w*",
+    r"computational\s+biology", r"sequencing", r"CRISPR", r"phylogen\w*", r"variant\s+(?:calling|effects?)",
+)
+ARXIV_TERMS = re.compile(r"\b(?:" + "|".join(ARXIV_WORDS) + r")\b", re.I)
+# The email's arXiv sections: new submissions, cross-lists, replacements, related papers and catch-up.
+ARXIV_GROUPS = ("new", "cross", "replaced", "related", "older")
 
 INSTITUTIONS = {
     "Cambridge": (r"\buniversity\s+of\s+cambridge\b", r"\bcambridge\s+university\b"),
@@ -71,6 +105,9 @@ INSTITUTIONS = {
     "Francis Crick Institute": (r"\b(?:francis\s+)?crick\s+institute\b",),
     "DeepMind": (r"\bdeepmind\b",),
     "Isomorphic Labs": (r"\bisomorphic\s+labs?\b",),
+    "Microsoft Research": (r"\bmicrosoft\s+(?:research|ai\s+for\s+science)\b",),
+    "Arc Institute": (r"\barc\s+institute\b",),
+    "Institute for Protein Design": (r"\binstitute\s+for\s+protein\s+design\b",),
 }
 BROAD_NAME = re.compile(r"\bbroad\s+institute\s+of\s+(?:mit\s+and\s+harvard|harvard\s+and\s+mit)\b", re.I)
 DEPARTMENTS = {
@@ -86,6 +123,21 @@ UNIT = re.compile(
     r"|\b([^,;\n]{1,100}?)\s+(?=(?:department|dept\.?|school|faculty|division)\b)",
     re.I,
 )
+# Words showing that an arXiv author list gives affiliations, not only names and email addresses.
+AFFILIATION_WORDS = re.compile(r"affiliation|universi|institut|istitut|college|school|hochschule|[ée]cole|"
+                               r"department|laborator|cent(?:re|er)|hospital|research|academy|foundation|"
+                               r"fondazione|cnrs|inserm|\binc\b|\bltd\b|gmbh|corporation", re.I)
+# Every emailed paper gets a badge for each kind of AI method named in its title or abstract.
+AI_METHODS = {
+    "Language model": r"\b(?:language\s+models?|LLMs?|PLMs?|ESM-?\d\w*|ProtT5|ProtBERT|agentic|AI\s+agents?)\b",
+    "Diffusion / flow model": r"\b(?:diffusion\s+models?|denoising\s+diffusion|score-based|flow[- ]matching|"
+                              r"normalizing\s+flows?|RFdiffusion\w*)\b",
+    "Structure prediction": r"\b(?:AlphaFold\s?\d?|RoseTTAFold\w*|ESMFold|OpenFold\w*|Boltz-?\d|Chai-1|co-?folding)\b",
+    "Graph / equivariant network": r"\b(?:graph\s+neural\s+networks?|GNNs?|equivariant|message[- ]passing)\b",
+    "Machine learning": r"\b(?:deep[- ]learn\w*|machine[- ]learn\w*|neural\s+networks?|transformers?|"
+                        r"foundation\s+models?|generative\s+models?|(?:variational\s+)?autoencoders?|"
+                        r"reinforcement\s+learning|self-supervised)\b",
+}
 
 
 def http_bytes(url, timeout=40, max_size=12_000_000):
@@ -106,7 +158,9 @@ def http_bytes(url, timeout=40, max_size=12_000_000):
                 raise
             if attempt == 3:
                 raise RuntimeError(f"Couldn't retrieve {url}") from exc
-            time.sleep(2 ** attempt)
+            # arXiv's OAI-PMH interface says how long to wait when it's busy.
+            wait = exc.headers.get("Retry-After", "") if isinstance(exc, HTTPError) and exc.headers else ""
+            time.sleep(min(int(wait), 300) if wait.isdigit() else 2 ** attempt)
     raise RuntimeError("Unreachable retry state")
 
 
@@ -166,13 +220,27 @@ def version_id(p):
     return f"{doi}@v{version}"
 
 
+def arxiv_url(p, page):
+    """The arxiv.org page, e.g. 'abs' or 'html', of this version of an arXiv paper."""
+    return f"https://arxiv.org/{page}/{quote(str(p['arxiv_id']), safe='/')}v{quote(str(p['version']), safe='')}"
+
+
 def article_link(p):
+    if p.get("server") == "arXiv":
+        return arxiv_url(p, "abs")
     return "https://www.biorxiv.org/content/" + quote(str(p["doi"]), safe="/") + "v" + quote(str(p["version"]), safe="")
 
 
 def category_name(category):
     """A bioRxiv category as a label, e.g. 'systems biology' or 'systems_biology' -> 'Systems Biology'."""
     return str(category or "").replace("_", " ").title()
+
+
+def paper_label(p):
+    """The label before a paper's title: its bioRxiv category, or 'arXiv' and its arXiv categories."""
+    if p.get("server") == "arXiv":
+        return "arXiv " + ", ".join(p.get("categories") or [p.get("category", "")])
+    return category_name(p.get("category"))
 
 
 def intervals(begin, finish, days=HISTORY_CHUNK_DAYS):
@@ -205,6 +273,116 @@ def get_candidates(begin, finish, full_history=False):
     return main, extra
 
 
+def arxiv_set(category):
+    """The OAI-PMH set of an arXiv category, e.g. 'cs.LG' -> 'cs:cs:LG', 'physics.bio-ph' -> 'physics:physics:bio-ph'."""
+    archive, _, subject = category.partition(".")
+    group = archive if archive in ("cs", "econ", "eess", "math", "q-bio", "q-fin", "stat") else "physics"
+    return ":".join(part for part in (group, archive, subject) if part)
+
+
+def oai_records(category, start, end):
+    """Every arXivRaw record in a category, cross-lists included, whose OAI-PMH datestamp is in start..end.
+
+    Reads every page; fails rather than silently accept an incomplete result.
+    """
+    query = {"verb": "ListRecords", "metadataPrefix": "arXivRaw", "set": arxiv_set(category),
+             "from": start, "until": end}
+    records, tokens = [], set()
+    while True:
+        time.sleep(ARXIV_OAI_DELAY)
+        try:
+            root = ET.fromstring(http_bytes(f"{ARXIV_OAI}?{urlencode(query)}", timeout=120))
+        except ET.ParseError as exc:
+            raise RuntimeError(f"Malformed OAI-PMH XML for {category} {start}..{end}") from exc
+        error = root.find(OAI + "error")
+        if error is not None:
+            # An empty date range is reported as an error, but only ever for the first page.
+            if error.get("code") == "noRecordsMatch" and not tokens:
+                return []
+            raise RuntimeError(f"arXiv OAI-PMH error for {category}: {error.get('code')} {error.text}")
+        listing = root.find(OAI + "ListRecords")
+        if listing is None:
+            raise RuntimeError(f"Unexpected OAI-PMH response structure for {category} {start}..{end}")
+        records += listing.findall(OAI + "record")
+        token = (listing.findtext(OAI + "resumptionToken") or "").strip()
+        if not token:
+            return records
+        # A repeated page could otherwise look like complete coverage.
+        if token in tokens:
+            raise RuntimeError(f"arXiv OAI-PMH repeated a page of {category}; retry next run")
+        tokens.add(token)
+        query = {"verb": "ListRecords", "resumptionToken": token}
+
+
+def arxiv_paper(record):
+    """An arXivRaw OAI-PMH record as a dict like a bioRxiv API record, or None for a deleted record."""
+    meta = record.find(f"{OAI}metadata/{RAW}arXivRaw")
+    if meta is None:
+        return None
+    ident = (meta.findtext(RAW + "id") or "").strip()
+    versions = {int(v.get("version", "").lstrip("v")): v.findtext(RAW + "date")
+                for v in meta.findall(RAW + "version") if v.get("version", "").lstrip("v").isdigit()}
+    if not ident or not versions:
+        raise RuntimeError("arXiv record missing ID or version")
+    version = max(versions)
+    categories = (meta.findtext(RAW + "categories") or "").split()
+    # A new paragraph of an abstract starts with an indented line; other line breaks only wrap it.
+    paragraphs = re.split(r"\n\s+", (meta.findtext(RAW + "abstract") or "").strip())
+    return {
+        "server": "arXiv", "arxiv_id": ident, "doi": "10.48550/arXiv." + ident, "version": str(version),
+        # The day arXiv announced the record, or last changed its metadata.
+        "date": (record.findtext(f"{OAI}header/{OAI}datestamp") or "").strip(),
+        "submitted": parsedate_to_datetime(versions[version]).date().isoformat(),
+        "category": categories[0] if categories else "", "categories": categories,
+        "title": " ".join((meta.findtext(RAW + "title") or "").split()),
+        "authors": " ".join((meta.findtext(RAW + "authors") or "").split()),
+        "abstract": "\n".join(" ".join(paragraph.split()) for paragraph in paragraphs),
+    }
+
+
+def arxiv_related_match(p):
+    """A term in the title, or two different ones (or one, three times) in the abstract."""
+    if ARXIV_TERMS.search(p["title"]):
+        return True
+    found = [term.group(0).lower() for term in ARXIV_TERMS.finditer(p["abstract"])]
+    return len(set(found)) >= 2 or len(found) >= 3
+
+
+def arxiv_candidates(begin, finish, earliest):
+    """arXiv papers announced begin..finish: all of ARXIV_CATEGORIES and keyword matches from ARXIV_RELATED.
+
+    OAI-PMH also re-dates a record whenever its metadata changes, e.g. when a journal reference
+    is added years later, so versions submitted before `earliest` are skipped.
+    """
+    found = {}
+    for category in ARXIV_CATEGORIES + ARXIV_RELATED:
+        for record in oai_records(category, begin.isoformat(), finish.isoformat()):
+            paper = arxiv_paper(record)
+            if paper is None or paper["submitted"] < earliest.isoformat():
+                continue
+            if set(paper["categories"]) & set(ARXIV_CATEGORIES) or arxiv_related_match(paper):
+                found[version_id(paper)] = paper
+    return found
+
+
+def arxiv_groups(papers, today):
+    """Sort arXiv papers into the sections of arXiv's own listings; ones announced before today are catch-up."""
+    groups = {name: [] for name in ARXIV_GROUPS}
+    for p in papers:
+        if p.get("date") != today.isoformat():
+            name = "older"
+        elif not set(p["categories"]) & set(ARXIV_CATEGORIES):
+            name = "related"
+        elif int(p["version"]) > 1:
+            name = "replaced"
+        else:
+            name = "new" if p["category"] in ARXIV_CATEGORIES else "cross"
+        groups[name].append(p)
+    for items in groups.values():
+        items.sort(key=lambda p: (p.get("date", ""), str(p.get("title", "")).casefold()))
+    return groups
+
+
 def state_read():
     if not STATE_PATH.exists():
         return {"delivered": {}}
@@ -220,14 +398,14 @@ def state_write(state):
     temporary.replace(STATE_PATH)
 
 
-def range_start(today, state, sunday):
+def range_start(today, state, sunday, recheck_days=RECHECK_DAYS):
     """Check dates missed by prior runs; Sunday scans all monitored history."""
     last = state.get("last_successful_date")
     first = state.get("monitoring_start_date") or last or today.isoformat()
     first_date = date.fromisoformat(first)
     if sunday:
         return min(first_date, today), first_date
-    lookback = today - timedelta(days=RECHECK_DAYS - 1)
+    lookback = today - timedelta(days=recheck_days - 1)
     if last:
         lookback = min(lookback, date.fromisoformat(last) - timedelta(days=1))
     return max(first_date, lookback), first_date
@@ -297,10 +475,51 @@ def biorxiv_affiliations(paper):
     return jats_affiliations(http_bytes(url, timeout=12, max_size=8_000_000))
 
 
+class ArxivAuthors(HTMLParser):
+    """The text of the author list at the top of an arXiv HTML paper, which gives their affiliations."""
+
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth, self.parts = 0, []
+
+    def handle_starttag(self, tag, attrs):
+        classes = (dict(attrs).get("class") or "").split()
+        if not self.depth:
+            self.depth = int(tag == "div" and "ltx_authors" in classes)
+        elif tag == "section" or "ltx_abstract" in classes:
+            self.depth = 0  # unclosed markup; never read on into the abstract or the paper
+        else:
+            self.depth += tag not in self.VOID
+            self.parts.append(" ")
+
+    def handle_endtag(self, tag):
+        if self.depth and tag not in self.VOID:
+            self.depth -= 1
+            self.parts.append(" ")
+
+    def handle_data(self, text):
+        if self.depth:
+            self.parts.append(text)
+
+
+def arxiv_affiliations(paper):
+    """Author affiliations from the author list of the paper's HTML version on arxiv.org."""
+    parser = ArxivAuthors()
+    parser.feed(http_bytes(arxiv_url(paper, "html"), timeout=30, max_size=8_000_000).decode("utf-8", "replace"))
+    text = " ".join("".join(parser.parts).split())
+    # Some author lists give only names and email addresses, which leaves nothing to check.
+    return ([text] if AFFILIATION_WORDS.search(text) or institution_labels([text]) else []), []
+
+
 def affiliation_lookup(paper, online=True):
     corresponding = str(paper.get("author_corresponding_institution") or "")
-    # bioRxiv rate-limits its XML heavily, so it is only asked when Crossref has nothing.
-    for source in (crossref_affiliations, biorxiv_affiliations) if online else ():
+    # bioRxiv rate-limits its XML heavily, so it is only asked when Crossref has nothing. arXiv
+    # has neither, nor a corresponding institution, but most of its papers' HTML versions list affiliations.
+    sources = ((arxiv_affiliations,) if paper.get("server") == "arXiv"
+               else (crossref_affiliations, biorxiv_affiliations))
+    for source in sources if online else ():
         try:
             affiliations, explicit = source(paper)
         except (ET.ParseError, HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError,
@@ -316,9 +535,9 @@ def affiliation_lookup(paper, online=True):
 
 
 def annotate(papers):
-    # One lookup at a time, at most 5 a second, as Crossref asks of clients without an API key.
-    # Once the time budget is spent only the corresponding-author institution is checked, so
-    # an outage can't hold up the email.
+    # One lookup at a time: for bioRxiv at most 5 a second, as Crossref asks of clients without an
+    # API key, and for arXiv one every 15 seconds, as arxiv.org asks. Once the time budget is spent
+    # only the corresponding-author institution is checked, so an outage can't hold up the email.
     deadline, offline = time.monotonic() + LOOKUP_BUDGET_SECONDS, 0
     for paper in papers:
         online = time.monotonic() < deadline
@@ -329,7 +548,7 @@ def annotate(papers):
             uni, dept, status = [], [], "unavailable"
         paper["_uni"], paper["_dept"], paper["_aff_status"] = uni, dept, status
         if online:
-            time.sleep(0.2)
+            time.sleep(ARXIV_CRAWL_DELAY if paper.get("server") == "arXiv" else 0.2)
     if offline:
         print(f"Affiliation lookups hit the {LOOKUP_BUDGET_SECONDS // 60}-minute limit; "
               f"{offline} paper(s) were checked against the corresponding author only")
@@ -354,21 +573,34 @@ class StripMarkup(HTMLParser):
 
 def abstract(p):
     raw = str(p.get("abstract") or "").strip()
+    missing = f"Abstract unavailable in {p.get('server') or 'bioRxiv'} metadata."
     if not raw:
-        return "Abstract unavailable in bioRxiv metadata."
-    parser = StripMarkup()
-    parser.feed(raw)
-    lines = [" ".join(line.split()) for line in "".join(parser.parts).splitlines()]
-    return "\n\n".join(line for line in lines if line) or "Abstract unavailable in bioRxiv metadata."
+        return missing
+    # arXiv abstracts are plain text, in which '<' is maths rather than markup.
+    text = raw
+    if p.get("server") != "arXiv":
+        parser = StripMarkup()
+        parser.feed(raw)
+        text = "".join(parser.parts)
+    lines = [" ".join(line.split()) for line in text.splitlines()]
+    return "\n\n".join(line for line in lines if line) or missing
+
+
+def ai_labels(p):
+    text = f"{p.get('title', '')} {p.get('abstract', '')}"
+    return [name for name, pattern in AI_METHODS.items() if re.search(pattern, text, re.I)]
 
 
 def plain_entry(p, number):
-    result = [f"{number}. [{category_name(p.get('category'))}] {p.get('title', '(Untitled)')} (v{p['version']})",
+    result = [f"{number}. [{paper_label(p)}] {p.get('title', '(Untitled)')} (v{p['version']})",
               f"{p.get('authors', '')} | posted {p.get('date', '')}"]
     if p.get("_uni"):
         result.append("★ Matching institutions: " + ", ".join(p["_uni"]))
     if p.get("_dept"):
         result.append("◆ Matching departments: " + ", ".join(p["_dept"]))
+    methods = ai_labels(p)
+    if methods:
+        result.append("▲ AI methods: " + ", ".join(methods))
     if p.get("_aff_status") == "corresponding_only":
         result.append("(Only corresponding-author affiliation could be checked.)")
     elif p.get("_aff_status") == "unavailable":
@@ -381,7 +613,7 @@ def html_entry(p):
     link = escape(article_link(p), quote=True)
     meta = escape(f"{p.get('authors', '')} · {p.get('date', '')}")
     label = ('<span style="display:inline-block;background:#e8e8e8;padding:1px 6px;border-radius:4px;'
-             'margin-right:6px;font-size:12px">' + escape(category_name(p.get("category"))) + "</span>")
+             'margin-right:6px;font-size:12px">' + escape(paper_label(p)) + "</span>")
     badges = []
     for name in p.get("_uni", []):
         badges.append('<span style="display:inline-block;background:#ffebaa;padding:3px 7px;'
@@ -389,6 +621,9 @@ def html_entry(p):
     for name in p.get("_dept", []):
         badges.append('<span style="display:inline-block;background:#dceaff;padding:3px 7px;'
                       'border-radius:4px;margin:2px;">◆ ' + escape(name) + "</span>")
+    for name in ai_labels(p):
+        badges.append('<span style="display:inline-block;background:#dff3e0;padding:3px 7px;'
+                      'border-radius:4px;margin:2px;">▲ ' + escape(name) + "</span>")
     note = ""
     if p.get("_aff_status") == "corresponding_only":
         note = "<div style='color:#666;font-size:12px'>Only corresponding-author affiliation checked</div>"
@@ -401,34 +636,51 @@ def html_entry(p):
             f'<p style="line-height:1.45"><b>Abstract:</b> {abs_html}</p></li>')
 
 
-def digest_message(today, start, new, revised, related, older, checked_at, sunday):
+def digest_message(today, start, new, revised, related, older, checked_at, sunday,
+                   arxiv=None, arxiv_start=None, arxiv_error=None):
+    """The email. `arxiv` maps ARXIV_GROUPS to papers; `arxiv_error` says why arXiv couldn't be checked."""
+    arxiv = {name: list((arxiv or {}).get(name, [])) for name in ARXIV_GROUPS}
     # All groups are newly unreported DOI/version pairs, including historical additions.
-    all_papers = new + revised + related + older
-    # Papers with a matching institution or department move into their own first section.
-    flagged = [p for p in all_papers if p.get("_uni") or p.get("_dept")]
+    biorxiv_papers = new + revised + related + older
+    arxiv_papers = sum(arxiv.values(), [])
+    all_papers = biorxiv_papers + arxiv_papers
+    # Papers with a matching institution, or bioRxiv ones with a matching department, move into their
+    # own first section. Most arXiv authors work in those departments, so for arXiv they're only badges.
+    flagged = [p for p in all_papers if p.get("_uni") or (p.get("_dept") and p.get("server") != "arXiv")]
     new, revised, related, older = ([p for p in group if p not in flagged]
                                     for group in (new, revised, related, older))
+    arxiv = {name: [p for p in items if p not in flagged] for name, items in arxiv.items()}
     n = len(all_papers)
-    name = "bioRxiv " + " & ".join(category_name(c) for c in CATEGORIES)
-    heading = (f"{name} — {today} — {len(flagged)} flagged, "
-               f"{len(new)} new, {len(revised)} revised, {len(related)} related, {len(older)} catch-up")
-    if n == 0:
-        heading = f"{name} — {today} — No new papers"
-    groups = [("Flagged: matching institution or department", flagged), ("New submissions", new),
-              ("Revisions", revised),
-              ("Related from other categories (approximate keyword matches)", related),
-              ("Late / previously missed papers", older)]
+    heading = (f"bioRxiv & arXiv — {today} — {len(flagged)} flagged, {len(biorxiv_papers)} bioRxiv, "
+               + ("arXiv check failed" if arxiv_error else f"{len(arxiv_papers)} arXiv"))
+    if n == 0 and not arxiv_error:
+        heading = f"bioRxiv & arXiv — {today} — No new papers"
+    groups = [("Flagged: matching institution or department", flagged), ("bioRxiv: New submissions", new),
+              ("bioRxiv: Revisions", revised),
+              ("bioRxiv: Related from other categories (approximate keyword matches)", related),
+              ("bioRxiv: Late / previously missed papers", older)]
+    if not arxiv_error:
+        groups += [("arXiv: New submissions", arxiv["new"]), ("arXiv: Cross-lists", arxiv["cross"]),
+                   ("arXiv: Replacements", arxiv["replaced"]),
+                   ("arXiv: Related from other categories (keyword matches)", arxiv["related"]),
+                   ("arXiv: Late / previously missed papers", arxiv["older"])]
     marked_uni = sum(bool(p.get("_uni")) for p in all_papers)
     marked_dept = sum(bool(p.get("_dept")) for p in all_papers)
+    marked_ai = sum(bool(ai_labels(p)) for p in all_papers)
     unsure = sum(p.get("_aff_status") == "unavailable" for p in all_papers)
+    arxiv_checked = (f"arXiv check FAILED ({arxiv_error}); its papers will come after its next successful check."
+                     if arxiv_error else f"arXiv announcement dates checked: {arxiv_start or today} to {today}")
     header = [
         heading,
         "",
         f"Checked at: {checked_at.strftime('%Y-%m-%d %H:%M %Z')}",
-        f"Posting dates checked: {start.isoformat()} to {today.isoformat()}",
-        "Sunday full-history reconciliation: " + ("yes" if sunday else "no"),
+        f"bioRxiv posting dates checked: {start.isoformat()} to {today.isoformat()}",
+        "bioRxiv Sunday full-history reconciliation: " + ("yes" if sunday else "no"),
+        arxiv_checked,
         f"★ {marked_uni} papers with matching institutional affiliations ({', '.join(INSTITUTIONS)}).",
-        f"◆ {marked_dept} papers with matching author departments ({', '.join(DEPARTMENTS)}).",
+        f"◆ {marked_dept} papers with matching author departments ({', '.join(DEPARTMENTS)}); "
+        "these flag bioRxiv papers only.",
+        f"▲ {marked_ai} papers naming AI methods ({', '.join(AI_METHODS)}).",
         f"? {unsure} paper(s) did not have complete affiliation metadata available.",
         "",
     ]
@@ -438,13 +690,17 @@ def digest_message(today, start, new, revised, related, older, checked_at, sunda
     plain = header[:]
     html = ["<html><body style='font-family:Arial,sans-serif'>", f"<h2>{escape(heading)}</h2>",
             f"<p>Checked at {escape(checked_at.strftime('%Y-%m-%d %H:%M %Z'))}. "
-            f"Posting date range: {start} to {today}. "
-            f"Sunday full-history reconciliation: {'yes' if sunday else 'no'}.</p>",
+            f"bioRxiv posting date range: {start} to {today}. "
+            f"bioRxiv Sunday full-history reconciliation: {'yes' if sunday else 'no'}."
+            + ("" if arxiv_error else f" arXiv announcement date range: {arxiv_start or today} to {today}.") + "</p>",
             f"<p><b>★ {marked_uni}</b> papers with matching institutional affiliations "
             f"({escape(', '.join(INSTITUTIONS))}).<br>"
             f"<b>◆ {marked_dept}</b> papers with matching author departments "
-            f"({escape(', '.join(DEPARTMENTS))}).<br>"
+            f"({escape(', '.join(DEPARTMENTS))}); these flag bioRxiv papers only.<br>"
+            f"<b>▲ {marked_ai}</b> papers naming AI methods ({escape(', '.join(AI_METHODS))}).<br>"
             f"? {unsure} papers with unavailable full affiliations.</p>"]
+    if arxiv_error:
+        html.append(f"<p style='color:#b00020'><b>{escape(arxiv_checked)}</b></p>")
     if n == 0:
         html.append("<p><b>No new papers to email today.</b> The check succeeded, "
                     "but there were no previously unreported paper versions.</p>")
@@ -455,10 +711,12 @@ def digest_message(today, start, new, revised, related, older, checked_at, sunda
                  "<ol>" + "".join(html_entry(p) for p in items) + "</ol>" if items else "<p>None</p>"]
     plain += ["", "Notes: bioRxiv does not provide arXiv-style formal cross-listings; related items are keyword matches.",
               "Full author affiliation retrieval sometimes fails; an unmarked paper is not proof of no match.",
-              "bioRxiv gives a posting DATE, not a guaranteed 17:00 timestamp cutoff."]
+              "bioRxiv gives a posting DATE, not a guaranteed 17:00 timestamp cutoff.",
+              "arXiv affiliations come from each paper's HTML version, which some papers lack."]
     html.append("<p style='font-size:12px;color:#555'>Related papers are keyword matches, not official "
                 "cross-listings. Unavailable affiliations are not verified non-matches. "
-                "The API supplies posting dates, not exact 17:00 cutoffs.</p></body></html>")
+                "The API supplies posting dates, not exact 17:00 cutoffs. "
+                "arXiv affiliations come from each paper's HTML version, which some papers lack.</p></body></html>")
     msg = EmailMessage()
     msg["Subject"] = heading
     msg.set_content("\n".join(plain))
@@ -492,7 +750,7 @@ def send(msg):
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--dry-run", action="store_true", help="Print email; do not send or modify state")
-    cli.add_argument("--no-affiliations", action="store_true", help="Do not fetch paper XML")
+    cli.add_argument("--no-affiliations", action="store_true", help="Do not look up author affiliations online")
     cli.add_argument("--start", help="Optional earlier posting date for manual backfill (YYYY-MM-DD)")
     args = cli.parse_args(argv)
 
@@ -501,9 +759,12 @@ def main(argv=None):
     state = state_read()
     weekly = today.weekday() == 6  # Sundays reconcile full monitoring history.
     begin, monitoring_start = range_start(today, state, weekly)
+    # arXiv keeps its own dates, so that after a failed arXiv check the next run catches up.
+    arxiv_begin, arxiv_monitoring_start = range_start(today, state.get("arxiv", {}), False, ARXIV_RECHECK_DAYS)
     if args.start:
-        begin = date.fromisoformat(args.start)
+        begin = arxiv_begin = date.fromisoformat(args.start)
         monitoring_start = min(monitoring_start, begin)
+        arxiv_monitoring_start = min(arxiv_monitoring_start, begin)
     print(f"Checking bioRxiv {begin} through {today}; Sunday full history={weekly}")
     primary, related_records = get_candidates(begin, today, full_history=weekly)
     delivered = state["delivered"]
@@ -522,12 +783,23 @@ def main(argv=None):
         groups["related" if p.get("date") == today.isoformat() else "older"].append(p)
     for papers in groups.values():
         papers.sort(key=lambda p: (p.get("date", ""), str(p.get("title", "")).casefold()))
+    print(f"Checking arXiv {arxiv_begin} through {today}")
+    arxiv_error = None
+    try:
+        found = arxiv_candidates(arxiv_begin, today, arxiv_monitoring_start - timedelta(days=ARXIV_ANNOUNCE_DAYS))
+    except Exception as exc:
+        # Don't hold up bioRxiv's papers; arXiv's are caught up after its next successful check.
+        found, arxiv_error = {}, f"{type(exc).__name__}: {exc}"
+        print(f"arXiv check failed, so this email has no arXiv papers: {arxiv_error}")
+    arxiv = arxiv_groups([p for ident, p in found.items() if ident not in delivered], today)
     announced = sum((groups[name] for name in ("new", "revised", "related", "older")), [])
+    announced += sum((arxiv[name] for name in ARXIV_GROUPS), [])
     if not args.no_affiliations:
         annotate(announced)
-    print("Found:", {group: len(items) for group, items in groups.items()})
-    msg = digest_message(today, begin, groups["new"], groups["revised"],
-                         groups["related"], groups["older"], checked_at, weekly)
+    print("Found:", {group: len(items) for group, items in groups.items()},
+          "arXiv:", {group: len(items) for group, items in arxiv.items()})
+    msg = digest_message(today, begin, groups["new"], groups["revised"], groups["related"], groups["older"],
+                         checked_at, weekly, arxiv=arxiv, arxiv_start=arxiv_begin, arxiv_error=arxiv_error)
     if args.dry_run:
         print(msg.get_body(preferencelist=("plain",)).get_content())
         return
@@ -540,6 +812,9 @@ def main(argv=None):
         delivered[version_id(paper)] = paper.get("date") or today.isoformat()
     state["last_successful_date"] = today.isoformat()
     state["monitoring_start_date"] = monitoring_start.isoformat()
+    if not arxiv_error:
+        state["arxiv"] = {"last_successful_date": today.isoformat(),
+                          "monitoring_start_date": arxiv_monitoring_start.isoformat()}
     state["last_check_uk"] = checked_at.isoformat()
     state_write(state)
     print(f"One email accepted by SMTP. Permanently recorded {len(announced)} new DOI/version IDs.")

@@ -1,4 +1,4 @@
-name: bioRxiv Bioinformatics — one daily email at 5 PM UK
+name: bioRxiv & arXiv — one daily email at 5 PM UK
 
 on:
   schedule:
@@ -44,7 +44,7 @@ jobs:
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add state.json
-            git commit -m 'Save delivered bioRxiv paper versions [skip ci]'
+            git commit -m 'Save delivered bioRxiv and arXiv paper versions [skip ci]'
             git push
           else
             echo 'State file unchanged.'

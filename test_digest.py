@@ -1,4 +1,4 @@
-"""Offline tests for API paging, date windows, saved state, sending and the daily run.
+"""Offline tests for bioRxiv and arXiv paging, date windows, saved state, sending and the daily run.
 
 Run every test with: python -m unittest
 """
@@ -13,7 +13,8 @@ import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
+import xml.etree.ElementTree as ET
 
 import biorxiv_digest as bd
 
@@ -37,6 +38,30 @@ def fake_api(rows, total=None, ignore_cursor=False):
         return json.dumps({"messages": [{"status": "ok", "total": str(reported or len(rows))}],
                            "collection": rows[first:first + 30]}).encode()
     return fetch, offsets
+
+
+OAI_HEAD = '<?xml version="1.0" encoding="UTF-8"?><OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">'
+
+
+def oai_record(n, versions=("Mon, 16 Nov 2026 10:00:00 GMT",), stamp="2026-11-17", categories="q-bio.BM",
+               title="A protein paper", abstract="An abstract."):
+    """One record as arXiv's OAI-PMH interface lists it in arXivRaw format."""
+    listed = "".join(f'<version version="v{i}"><date>{when}</date><size>1kb</size></version>'
+                     for i, when in enumerate(versions, 1))
+    return (f'<record xmlns="http://www.openarchives.org/OAI/2.0/"><header>'
+            f'<identifier>oai:arXiv.org:2611.{n:05d}</identifier><datestamp>{stamp}</datestamp></header>'
+            f'<metadata><arXivRaw xmlns="http://arxiv.org/OAI/arXivRaw/"><id>2611.{n:05d}</id>{listed}'
+            f'<title>{title}</title><authors>A. Author, B. Author</authors><categories>{categories}</categories>'
+            f'<abstract>{abstract}</abstract></arXivRaw></metadata></record>')
+
+
+def oai_page(records, token=""):
+    return (OAI_HEAD + "<ListRecords>" + "".join(records) +
+            f"<resumptionToken>{token}</resumptionToken></ListRecords></OAI-PMH>").encode()
+
+
+def oai_error(code):
+    return (OAI_HEAD + f'<error code="{code}">Explanation</error></OAI-PMH>').encode()
 
 
 class ApiRecordsTests(unittest.TestCase):
@@ -102,7 +127,7 @@ class HttpTests(unittest.TestCase):
 
     def setUp(self):
         patcher = patch.object(bd.time, "sleep")
-        patcher.start()
+        self.sleep = patcher.start()
         self.addCleanup(patcher.stop)
 
     def test_only_https_is_allowed(self):
@@ -115,6 +140,12 @@ class HttpTests(unittest.TestCase):
         with patch.object(bd, "urlopen", side_effect=[busy, URLError("reset"), io.BytesIO(b"ok")]) as urlopen:
             self.assertEqual(bd.http_bytes(self.URL), b"ok")
         self.assertEqual(urlopen.call_count, 3)
+
+    def test_waits_as_long_as_a_busy_server_asks(self):
+        busy = HTTPError(self.URL, 503, "busy", {"Retry-After": "20"}, None)
+        with patch.object(bd, "urlopen", side_effect=[busy, io.BytesIO(b"ok")]):
+            self.assertEqual(bd.http_bytes(self.URL), b"ok")
+        self.sleep.assert_called_once_with(20)
 
     def test_does_not_retry_permanent_errors(self):
         missing = HTTPError(self.URL, 404, "not found", {}, None)
@@ -161,12 +192,124 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(api.call_count, 3 * len(bd.CATEGORIES + bd.RELATED))
 
 
+class OaiRecordsTests(unittest.TestCase):
+    def fetch(self, *responses):
+        self.urls = []
+
+        def fake(url, **_):
+            self.urls.append(url)
+            return responses[len(self.urls) - 1]
+        with patch.object(bd, "http_bytes", fake), patch.object(bd.time, "sleep"):
+            return bd.oai_records("q-bio.BM", "2026-11-11", "2026-11-17")
+
+    def test_reads_every_page(self):
+        records = self.fetch(oai_page([oai_record(1), oai_record(2)], token="page-2"), oai_page([oai_record(3)]))
+        self.assertEqual([bd.arxiv_paper(r)["arxiv_id"] for r in records], ["2611.00001", "2611.00002", "2611.00003"])
+        first, second = (parse_qs(urlparse(url).query) for url in self.urls)
+        self.assertEqual(first, {"verb": ["ListRecords"], "metadataPrefix": ["arXivRaw"], "set": ["q-bio:q-bio:BM"],
+                                 "from": ["2026-11-11"], "until": ["2026-11-17"]})
+        self.assertEqual(second, {"verb": ["ListRecords"], "resumptionToken": ["page-2"]})
+
+    def test_empty_date_range(self):
+        self.assertEqual(self.fetch(oai_error("noRecordsMatch")), [])
+
+    def test_errors_and_malformed_responses_fail(self):
+        for responses in ([oai_error("badArgument")], [oai_page([oai_record(1)], token="t"), oai_error("noRecordsMatch")],
+                          [b"<html>busy</html>"], [b"<OAI-PMH"]):
+            with self.subTest(responses=responses), self.assertRaises(RuntimeError):
+                self.fetch(*responses)
+
+    def test_repeated_page_fails(self):
+        page = oai_page([oai_record(1)], token="same")
+        with self.assertRaisesRegex(RuntimeError, "repeated a page"):
+            self.fetch(page, page)
+
+    def test_category_sets(self):
+        self.assertEqual([bd.arxiv_set(c) for c in ("q-bio.BM", "cs.LG", "stat.ML", "physics.chem-ph", "cond-mat.soft")],
+                         ["q-bio:q-bio:BM", "cs:cs:LG", "stat:stat:ML", "physics:physics:chem-ph", "physics:cond-mat:soft"])
+
+
+class ArxivPaperTests(unittest.TestCase):
+    def test_record_becomes_a_paper(self):
+        record = oai_record(27058, versions=("Wed, 19 Aug 2026 14:48:19 GMT", "Fri, 13 Nov 2026 10:34:45 GMT"),
+                            categories="cs.LG q-bio.BM", title="Co-folding\n  accuracy",
+                            abstract="  First paragraph that\nwraps.\n  Second paragraph.\n")
+        self.assertEqual(bd.arxiv_paper(ET.fromstring(record)), {
+            "server": "arXiv", "arxiv_id": "2611.27058", "doi": "10.48550/arXiv.2611.27058", "version": "2",
+            "date": "2026-11-17", "submitted": "2026-11-13", "category": "cs.LG", "categories": ["cs.LG", "q-bio.BM"],
+            "title": "Co-folding accuracy", "authors": "A. Author, B. Author",
+            "abstract": "First paragraph that wraps.\nSecond paragraph."})
+
+    def test_deleted_record(self):
+        deleted = ('<record xmlns="http://www.openarchives.org/OAI/2.0/"><header status="deleted">'
+                   '<identifier>oai:arXiv.org:2611.00001</identifier><datestamp>2026-11-17</datestamp></header></record>')
+        self.assertIsNone(bd.arxiv_paper(ET.fromstring(deleted)))
+
+    def test_record_without_version_fails(self):
+        with self.assertRaisesRegex(RuntimeError, "missing ID or version"):
+            bd.arxiv_paper(ET.fromstring(oai_record(1, versions=())))
+
+
+class ArxivCandidateTests(unittest.TestCase):
+    def candidates(self, by_category):
+        def records(category, start, end):
+            return [ET.fromstring(r) for r in by_category.get(category, [])]
+        with patch.object(bd, "oai_records", side_effect=records) as oai:
+            found = bd.arxiv_candidates(date(2026, 11, 11), date(2026, 11, 17), date(2026, 10, 28))
+        return found, oai
+
+    def test_main_categories_in_full_and_related_by_keyword(self):
+        cross = oai_record(2, categories="cs.LG q-bio.BM", title="A transformer")
+        found, oai = self.candidates({
+            "q-bio.BM": [oai_record(1, title="Membrane potentials"), cross],
+            "cs.LG": [cross,
+                      oai_record(3, categories="cs.LG", title="Antibody design by diffusion"),
+                      oai_record(4, categories="cs.LG", title="Graph learning",
+                                 abstract="Applied to proteins and single-cell data."),
+                      oai_record(5, categories="cs.LG", title="Faster adapters", abstract="Uses include proteins."),
+                      oai_record(6, categories="cs.LG", title="Alternative internal journals"),
+                      oai_record(7, categories="cs.LG", title="Denoising RNAseq counts")],
+        })
+        self.assertEqual(sorted(found), [f"10.48550/arXiv.2611.0000{n}@v1" for n in (1, 2, 3, 4, 7)])
+        self.assertEqual([c.args for c in oai.call_args_list],
+                         [(c, "2026-11-11", "2026-11-17") for c in bd.ARXIV_CATEGORIES + bd.ARXIV_RELATED])
+
+    def test_dna_and_rna_count_only_in_capitals(self):
+        for title, expected in (("Language models of mRNA", True), ("Sequence models of DNA", True),
+                                ("Alternative internal journals", False)):
+            with self.subTest(title):
+                self.assertEqual(bd.arxiv_related_match({"title": title, "abstract": ""}), expected)
+
+    def test_metadata_only_updates_of_old_versions_are_skipped(self):
+        # OAI-PMH re-dates a record when, say, a journal reference is added years later.
+        found, _ = self.candidates({"q-bio.BM": [oai_record(8, versions=("Wed, 30 Nov 2022 10:00:00 GMT",)),
+                                                 oai_record(9)]})
+        self.assertEqual(list(found), ["10.48550/arXiv.2611.00009@v1"])
+
+
+class ArxivGroupTests(unittest.TestCase):
+    def test_sections_follow_arxiv_listings(self):
+        def p(n, categories, version="1", posted="2026-11-17"):
+            return {"title": f"Paper {n}", "category": categories[0], "categories": categories,
+                    "version": version, "date": posted}
+        papers = [p(1, ["q-bio.BM"]), p(2, ["cs.LG", "q-bio.QM"]), p(3, ["q-bio.BM"], version="2"),
+                  p(4, ["cs.LG", "q-bio.BM"], version="3"), p(5, ["cs.LG"]), p(6, ["q-bio.BM"], posted="2026-11-16")]
+        groups = bd.arxiv_groups(papers, date(2026, 11, 17))
+        self.assertEqual({name: [x["title"] for x in items] for name, items in groups.items()},
+                         {"new": ["Paper 1"], "cross": ["Paper 2"], "replaced": ["Paper 3", "Paper 4"],
+                          "related": ["Paper 5"], "older": ["Paper 6"]})
+
+
 class RangeStartTests(unittest.TestCase):
     STATE = {"last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-01"}
 
     def test_weekday_rechecks_last_fourteen_days(self):
         self.assertEqual(bd.range_start(date(2026, 11, 17), self.STATE, False),
                          (date(2026, 11, 4), date(2026, 11, 1)))
+
+    def test_arxiv_rechecks_last_seven_days(self):
+        self.assertEqual(bd.range_start(date(2026, 11, 17), self.STATE, False, bd.ARXIV_RECHECK_DAYS),
+                         (date(2026, 11, 11), date(2026, 11, 1)))
 
     def test_never_starts_before_monitoring_began(self):
         state = dict(self.STATE, monitoring_start_date="2026-11-10")
@@ -258,8 +401,15 @@ def frozen_at(*when):
 SEEN = paper(9, posted="2026-11-10", title="Already emailed")
 
 
+def arxiv_paper(n, version=1, posted="2026-11-17", categories=("q-bio.BM",)):
+    return {"server": "arXiv", "arxiv_id": f"2611.{n:05d}", "doi": f"10.48550/arXiv.2611.{n:05d}",
+            "version": str(version), "date": posted, "submitted": posted, "category": categories[0],
+            "categories": list(categories), "title": f"arXiv paper {n}", "authors": "A. Author",
+            "abstract": "An abstract."}
+
+
 class DailyRunTests(unittest.TestCase):
-    """main() end to end, with bioRxiv, SMTP, the clock and state.json faked."""
+    """main() end to end, with bioRxiv, arXiv, SMTP, the clock and state.json faked."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -269,9 +419,11 @@ class DailyRunTests(unittest.TestCase):
             "delivered": {bd.version_id(SEEN): "2026-11-10"},
             "last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-02"}))
         self.get_candidates = MagicMock(return_value=({}, {}))
+        self.arxiv_candidates = MagicMock(return_value={})
         self.send = MagicMock()
         self.lookup = MagicMock(return_value=([], [], "unavailable"))
         for target, name, fake in ((bd, "STATE_PATH", self.state_path), (bd, "get_candidates", self.get_candidates),
+                                   (bd, "arxiv_candidates", self.arxiv_candidates),
                                    (bd, "send", self.send), (bd, "affiliation_lookup", self.lookup),
                                    (bd.time, "sleep", MagicMock())):
             patcher = patch.object(target, name, fake)
@@ -281,6 +433,12 @@ class DailyRunTests(unittest.TestCase):
     def offer(self, primary=(), related=()):
         self.get_candidates.return_value = ({bd.version_id(p): p for p in primary},
                                             {bd.version_id(p): p for p in related})
+
+    def offer_arxiv(self, *papers):
+        self.arxiv_candidates.return_value = {bd.version_id(p): p for p in papers}
+
+    def save_state(self, **fields):
+        self.state_path.write_text(json.dumps(dict(self.state(), **fields)))
 
     def run_digest(self, *argv, now=(2026, 11, 17, 17, 5)):
         with patch.object(bd, "datetime", frozen_at(*now)), redirect_stdout(io.StringIO()) as out:
@@ -302,8 +460,11 @@ class DailyRunTests(unittest.TestCase):
         self.run_digest()
         self.get_candidates.assert_called_once_with(date(2026, 11, 4), date(2026, 11, 17), full_history=False)
         subject, body = self.sent()
-        self.assertEqual(subject, "bioRxiv Bioinformatics & Biophysics — 2026-11-17 — "
-                                  "0 flagged, 1 new, 1 revised, 1 related, 2 catch-up")
+        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 5 bioRxiv, 0 arXiv")
+        for section in ("bioRxiv: New submissions (1)", "bioRxiv: Revisions (1)",
+                        "bioRxiv: Related from other categories (approximate keyword matches) (1)",
+                        "bioRxiv: Late / previously missed papers (2)"):
+            self.assertIn(section, body)
         self.assertNotIn(SEEN["title"], body)
         state = self.state()
         self.assertEqual(state["delivered"], {bd.version_id(SEEN): "2026-11-10",
@@ -315,7 +476,7 @@ class DailyRunTests(unittest.TestCase):
     def test_nothing_new_still_sends_a_no_new_papers_email(self):
         self.offer([SEEN])
         self.run_digest()
-        self.assertEqual(self.sent()[0], "bioRxiv Bioinformatics & Biophysics — 2026-11-17 — No new papers")
+        self.assertEqual(self.sent()[0], "bioRxiv & arXiv — 2026-11-17 — No new papers")
         self.assertEqual(self.state()["last_successful_date"], "2026-11-17")
 
     def test_dry_run_sends_nothing_and_keeps_state(self):
@@ -340,15 +501,60 @@ class DailyRunTests(unittest.TestCase):
     def test_backfill_start_extends_monitoring(self):
         self.run_digest("--start", "2026-10-20")
         self.get_candidates.assert_called_once_with(date(2026, 10, 20), date(2026, 11, 17), full_history=False)
+        self.arxiv_candidates.assert_called_once_with(date(2026, 10, 20), date(2026, 11, 17), date(2026, 10, 6))
         self.assertEqual(self.state()["monitoring_start_date"], "2026-10-20")
+        self.assertEqual(self.state()["arxiv"]["monitoring_start_date"], "2026-10-20")
+
+    def test_arxiv_papers_are_emailed_once_and_recorded(self):
+        seen = arxiv_paper(9, posted="2026-11-12")
+        self.save_state(delivered={**self.state()["delivered"], bd.version_id(seen): "2026-11-12"})
+        self.offer_arxiv(arxiv_paper(1), arxiv_paper(2, categories=("cs.LG", "q-bio.BM")),
+                         arxiv_paper(3, posted="2026-11-13"), seen)
+        self.run_digest()
+        # The first arXiv check covers today, skipping versions submitted long before.
+        self.arxiv_candidates.assert_called_once_with(date(2026, 11, 17), date(2026, 11, 17), date(2026, 11, 3))
+        subject, body = self.sent()
+        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 0 bioRxiv, 3 arXiv")
+        for section in ("arXiv: New submissions (1)", "arXiv: Cross-lists (1)", "arXiv: Late / previously missed papers (1)"):
+            self.assertIn(section, body)
+        self.assertNotIn(seen["title"], body)
+        state = self.state()
+        self.assertEqual({ident: day for ident, day in state["delivered"].items() if "arXiv" in ident}, {
+            "10.48550/arXiv.2611.00001@v1": "2026-11-17", "10.48550/arXiv.2611.00002@v1": "2026-11-17",
+            "10.48550/arXiv.2611.00003@v1": "2026-11-13", "10.48550/arXiv.2611.00009@v1": "2026-11-12"})
+        self.assertEqual(state["arxiv"], {"last_successful_date": "2026-11-17", "monitoring_start_date": "2026-11-17"})
+
+    def test_arxiv_rechecks_a_week_even_on_sundays(self):
+        self.save_state(arxiv={"last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-10"})
+        for now, start in (((2026, 11, 17, 17, 5), date(2026, 11, 11)), ((2026, 11, 22, 17, 5), date(2026, 11, 15))):
+            with self.subTest(now=now):
+                self.arxiv_candidates.reset_mock()
+                self.run_digest(now=now)
+                self.arxiv_candidates.assert_called_once_with(start, date(*now[:3]), date(2026, 10, 27))
+                self.save_state(arxiv={"last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-10"})
+
+    def test_failed_arxiv_check_still_sends_biorxiv_papers(self):
+        self.offer([paper(1)])
+        self.arxiv_candidates.side_effect = RuntimeError("Couldn't retrieve https://oaipmh.arxiv.org/oai")
+        arxiv_state = {"last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-10"}
+        self.save_state(arxiv=arxiv_state)
+        log = self.run_digest()
+        subject, body = self.sent()
+        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 1 bioRxiv, arXiv check failed")
+        self.assertIn("arXiv check FAILED (RuntimeError: Couldn't retrieve", body)
+        self.assertIn("arXiv check failed", log)
+        state = self.state()
+        self.assertIn(bd.version_id(paper(1)), state["delivered"])
+        self.assertEqual(state["last_successful_date"], "2026-11-17")
+        # Unchanged, so the next run checks arXiv from before this one.
+        self.assertEqual(state["arxiv"], arxiv_state)
 
     def test_affiliation_matches_reach_the_email(self):
         self.offer([paper(1)])
         self.lookup.return_value = (["Oxford"], ["Statistics"], "full")
         self.run_digest()
         subject, body = self.sent()
-        self.assertEqual(subject, "bioRxiv Bioinformatics & Biophysics — 2026-11-17 — "
-                                  "1 flagged, 0 new, 0 revised, 0 related, 0 catch-up")
+        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 1 flagged, 1 bioRxiv, 0 arXiv")
         self.assertIn("★ Matching institutions: Oxford", body)
         self.assertIn("◆ Matching departments: Statistics", body)
 
