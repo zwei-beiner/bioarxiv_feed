@@ -206,7 +206,7 @@ def render(new=(), revised=(), related=(), older=()):
 class EmailTests(unittest.TestCase):
     def test_subject_counts_each_section(self):
         subject, plain, _ = render(new=[PAPER], revised=[PAPER], related=[PAPER], older=[PAPER])
-        self.assertEqual(subject, "bioRxiv Bioinformatics — 2026-11-17 — "
+        self.assertEqual(subject, "bioRxiv Bioinformatics & Biophysics — 2026-11-17 — "
                                   "0 flagged, 1 new, 1 revised, 1 related, 1 catch-up")
         for section in ("New submissions (1)", "Revisions (1)", "Late / previously missed papers (1)"):
             self.assertIn(section, plain)
@@ -216,7 +216,7 @@ class EmailTests(unittest.TestCase):
         diamond = dict(PAPER, title="Diamond paper", _uni=[], _dept=["Physics"], _aff_status="full")
         other = dict(PAPER, title="Unflagged paper", _uni=[], _dept=[], _aff_status="full")
         subject, plain, html = render(new=[star, other], older=[diamond])
-        self.assertEqual(subject, "bioRxiv Bioinformatics — 2026-11-17 — "
+        self.assertEqual(subject, "bioRxiv Bioinformatics & Biophysics — 2026-11-17 — "
                                   "2 flagged, 1 new, 0 revised, 0 related, 0 catch-up")
         flagged_at = plain.index("Flagged: matching institution or department (2)")
         new_at = plain.index("New submissions (1)")
@@ -228,7 +228,7 @@ class EmailTests(unittest.TestCase):
 
     def test_empty_digest_says_so(self):
         subject, plain, html = render()
-        self.assertEqual(subject, "bioRxiv Bioinformatics — 2026-11-17 — No new papers")
+        self.assertEqual(subject, "bioRxiv Bioinformatics & Biophysics — 2026-11-17 — No new papers")
         self.assertIn("No new papers to email today.", plain)
         self.assertIn("No new papers to email today.", html)
 
@@ -250,6 +250,17 @@ class EmailTests(unittest.TestCase):
         self.assertIn("(? Full author affiliations could not be checked.)", plain)
         self.assertIn("Only corresponding-author affiliation checked", html)
         self.assertIn("Full author affiliations unavailable", html)
+
+    def test_each_paper_is_labelled_with_its_category(self):
+        biophysics = dict(PAPER, title="Membrane tension", category="biophysics")
+        related = dict(PAPER, title="Chromatin loops", category="systems biology")
+        _, plain, html = render(new=[PAPER, biophysics], related=[related])
+        for label, title in (("Bioinformatics", PAPER["title"]), ("Biophysics", "Membrane tension"),
+                             ("Systems Biology", "Chromatin loops")):
+            with self.subTest(label):
+                self.assertIn(f"[{label}] {title}", plain)
+                self.assertIn(f">{label}</span><a href=", html)
+        self.assertNotIn("| bioinformatics", plain)
 
     def test_paper_metadata_is_escaped_in_html(self):
         p = dict(PAPER, title='<img src=x onerror="alert(1)"> & co', authors="<b>Eve</b>")

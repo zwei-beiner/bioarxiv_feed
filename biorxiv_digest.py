@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One consolidated bioRxiv Bioinformatics email, scheduled at 17:00 UK time.
+"""One consolidated bioRxiv Bioinformatics and Biophysics email, scheduled at 17:00 UK time.
 
 Standard-library-only Python 3.10+ script. The accompanying GitHub Actions
 workflow supplies SMTP credentials and commits state.json after sending.
@@ -35,6 +35,8 @@ HISTORY_CHUNK_DAYS = 7
 PAGE_SIZE = 30
 MAX_EMAIL_BYTES = 22_000_000
 
+# Every paper in these categories is emailed.
+CATEGORIES = ("bioinformatics", "biophysics")
 # There is no official bioRxiv cross-list; this is an approximate extra section.
 RELATED = ("genomics", "genetics", "systems_biology")
 RELATED_WORDS = (
@@ -153,6 +155,11 @@ def article_link(p):
     return "https://www.biorxiv.org/content/" + quote(str(p["doi"]), safe="/") + "v" + quote(str(p["version"]), safe="")
 
 
+def category_name(category):
+    """A bioRxiv category as a label, e.g. 'systems biology' or 'systems_biology' -> 'Systems Biology'."""
+    return str(category or "").replace("_", " ").title()
+
+
 def intervals(begin, finish, days=HISTORY_CHUNK_DAYS):
     current = begin
     while current <= finish:
@@ -170,13 +177,13 @@ def get_candidates(begin, finish, full_history=False):
     main, extra = {}, {}
     windows = intervals(begin, finish) if full_history else [(begin, finish)]
     for first, last in windows:
-        for category in ("bioinformatics",) + RELATED:
+        for category in CATEGORIES + RELATED:
             records = api_records(first.isoformat(), last.isoformat(), category)
             for paper in records:
                 ident = version_id(paper)
-                if category == "bioinformatics":
+                if category in CATEGORIES:
                     main[ident] = paper
-                elif related_match(paper) and str(paper.get("category", "")).lower().replace(" ", "_") != "bioinformatics":
+                elif related_match(paper) and str(paper.get("category", "")).lower().replace(" ", "_") not in CATEGORIES:
                     extra[ident] = paper
     for ident in main:
         extra.pop(ident, None)
@@ -341,8 +348,8 @@ def abstract(p):
 
 
 def plain_entry(p, number):
-    result = [f"{number}. {p.get('title', '(Untitled)')} (v{p['version']})",
-              f"{p.get('authors', '')} | posted {p.get('date', '')} | {p.get('category', '')}"]
+    result = [f"{number}. [{category_name(p.get('category'))}] {p.get('title', '(Untitled)')} (v{p['version']})",
+              f"{p.get('authors', '')} | posted {p.get('date', '')}"]
     if p.get("_uni"):
         result.append("★ Matching institutions: " + ", ".join(p["_uni"]))
     if p.get("_dept"):
@@ -357,7 +364,9 @@ def plain_entry(p, number):
 def html_entry(p):
     title = escape(str(p.get("title") or "(Untitled)"))
     link = escape(article_link(p), quote=True)
-    meta = escape(f"{p.get('authors', '')} · {p.get('date', '')} · {p.get('category', '')}")
+    meta = escape(f"{p.get('authors', '')} · {p.get('date', '')}")
+    label = ('<span style="display:inline-block;background:#e8e8e8;padding:1px 6px;border-radius:4px;'
+             'margin-right:6px;font-size:12px">' + escape(category_name(p.get("category"))) + "</span>")
     badges = []
     for name in p.get("_uni", []):
         badges.append('<span style="display:inline-block;background:#ffebaa;padding:3px 7px;'
@@ -371,7 +380,7 @@ def html_entry(p):
     elif p.get("_aff_status") == "unavailable":
         note = "<div style='color:#666;font-size:12px'>Full author affiliations unavailable</div>"
     abs_html = escape(abstract(p)).replace("\n\n", "<br><br>")
-    return (f'<li style="margin-bottom:22px"><a href="{link}"><b>{title}</b></a> '
+    return (f'<li style="margin-bottom:22px">{label}<a href="{link}"><b>{title}</b></a> '
             f'(v{escape(str(p["version"]))})<div style="color:#555">{meta}</div>'
             f'<div>{" ".join(badges)}</div>{note}'
             f'<p style="line-height:1.45"><b>Abstract:</b> {abs_html}</p></li>')
@@ -385,10 +394,11 @@ def digest_message(today, start, new, revised, related, older, checked_at, sunda
     new, revised, related, older = ([p for p in group if p not in flagged]
                                     for group in (new, revised, related, older))
     n = len(all_papers)
-    heading = (f"bioRxiv Bioinformatics — {today} — {len(flagged)} flagged, "
+    name = "bioRxiv " + " & ".join(category_name(c) for c in CATEGORIES)
+    heading = (f"{name} — {today} — {len(flagged)} flagged, "
                f"{len(new)} new, {len(revised)} revised, {len(related)} related, {len(older)} catch-up")
     if n == 0:
-        heading = f"bioRxiv Bioinformatics — {today} — No new papers"
+        heading = f"{name} — {today} — No new papers"
     groups = [("Flagged: matching institution or department", flagged), ("New submissions", new),
               ("Revisions", revised),
               ("Related from other categories (approximate keyword matches)", related),

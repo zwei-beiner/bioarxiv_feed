@@ -1,6 +1,6 @@
-# Daily bioRxiv Bioinformatics email (arXiv-style)
+# Daily bioRxiv Bioinformatics & Biophysics email (arXiv-style)
 
-Send yourself an **unlimited daily list** of every bioRxiv **Bioinformatics** preprint, separated into **new submissions** (version 1), **revisions** (version 2+), **related posts in other categories** (approximate keyword matches; bioRxiv does not have arXiv's formal cross-listings) and **late / previously missed papers** (versions with an earlier posting date that haven't been emailed yet). Papers with a matching institution or department (below) are moved into a **Flagged** section at the top of the email.
+Send yourself an **unlimited daily list** of every bioRxiv **Bioinformatics** and **Biophysics** preprint in one email, each labelled with its category (e.g. `[Biophysics]`) and separated into **new submissions** (version 1), **revisions** (version 2+), **related posts in other categories** (approximate keyword matches; bioRxiv does not have arXiv's formal cross-listings) and **late / previously missed papers** (versions with an earlier posting date that haven't been emailed yet). Papers with a matching institution or department (below) are moved into a **Flagged** section at the top of the email.
 
 This package uses only Python's standard library, bioRxiv's public API, and an SMTP mailbox. It includes a GitHub Actions schedule to send email without leaving a computer running.
 
@@ -62,20 +62,22 @@ The script makes one Crossref request for **each emailed paper**, one at a time 
 
 A sample paper with Harvard and Cambridge coauthors could appear like this in an HTML email:
 
-> **A sample computational genomics paper** (v1)  
-> A. Researcher, B. Investigator · 2026-11-01 · bioinformatics  
+> `Bioinformatics` **A sample computational genomics paper** (v1)  
+> A. Researcher, B. Investigator · 2026-11-01  
 > ★ Cambridge ★ Harvard ◆ Statistics  
 > **Abstract:** …
 
 ## Categories and cross-lists
 
-bioRxiv authors pick **one** category for each preprint, so there is no official equivalent to arXiv's cross-lists. The third section searches **Genomics**, **Genetics**, and **Systems Biology** using phrases in `RELATED_WORDS` inside `biorxiv_digest.py`. These are **heuristic matches**; they are neither exhaustive nor officially cross-listed. You can edit `RELATED` (the categories) and `RELATED_WORDS`, or set `RELATED = ()` to stop searching other categories.
+Every paper in the categories listed in `CATEGORIES` (Bioinformatics and Biophysics) is emailed. To follow another category, add its bioRxiv name there with underscores for spaces (e.g. `cell_biology`). Its papers since monitoring began haven't been emailed yet, so the next runs will send them as catch-up.
+
+bioRxiv authors pick **one** category for each preprint, so there is no official equivalent to arXiv's cross-lists. The related section searches **Genomics**, **Genetics**, and **Systems Biology** using phrases in `RELATED_WORDS` inside `biorxiv_digest.py`. These are **heuristic matches**; they are neither exhaustive nor officially cross-listed. You can edit `RELATED` (the categories) and `RELATED_WORDS`, or set `RELATED = ()` to stop searching other categories.
 
 ## Important limitations
 
 - Weekday runs recheck 14 days and Sunday runs rescan everything since monitoring began, so papers that bioRxiv indexes late are still emailed, under "Late / previously missed papers". Posting dates before monitoring began are only checked if you backfill with `--start`.
 - GitHub scheduled actions can be delayed (often by hours) or occasionally dropped. The persisted success date lets a subsequent run catch up; check the Actions tab periodically.
-- When a paper is initially posted to another category, but doesn't match your related keywords, it won't be included as Bioinformatics. This is a feature of bioRxiv's category scheme, not an API pagination limit.
+- A paper posted to any other category is only included if that category is in `RELATED` and the paper matches your related keywords. This is a feature of bioRxiv's category scheme, not an API pagination limit.
 - The API was documented as returning **30 papers per page** on the bioRxiv API site when this was written. The script increments by the actual number of records and checks `messages.total` to ensure full pagination. bioRxiv occasionally lists the same paper version twice (counting both in `messages.total`); the script keeps one copy and notes it in the log.
 - Affiliation checks are best-effort; Crossref and the JATS XML can both lack affiliations or fail to respond. A matching corresponding-author institution is still shown, explicitly marked as partial. A paper without a highlighted affiliation may simply lack full metadata.
 - `test_affiliations.py` (highlighting and email rendering) and `test_digest.py` (API paging, date windows, saved state, sending and the daily run) are offline tests: they make no network requests, send no email and never touch `state.json`. Run `python -m unittest`. `.github/workflows/tests.yml` also runs them on Python 3.10 and 3.12 whenever you push.

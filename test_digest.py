@@ -135,10 +135,11 @@ class HttpTests(unittest.TestCase):
 
 
 class CandidateTests(unittest.TestCase):
-    def test_related_categories_need_keywords_and_skip_main_papers(self):
+    def test_main_categories_in_full_and_related_by_keyword(self):
         main = paper(1, title="Machine learning for variant calling")
         by_category = {
             "bioinformatics": [main],
+            "biophysics": [paper(5, category="biophysics", title="Membrane tension in motile cells")],
             "genomics": [paper(2, category="genomics", title="Deep learning for chromatin"),
                          paper(3, category="genomics", title="Chromatin loops in yeast"),
                          dict(main, category="genomics")],
@@ -147,17 +148,17 @@ class CandidateTests(unittest.TestCase):
         }
         with patch.object(bd, "api_records", side_effect=lambda s, e, c: by_category[c]) as api:
             primary, related = bd.get_candidates(date(2026, 11, 4), date(2026, 11, 17))
-        self.assertEqual(list(primary), [bd.version_id(main)])
+        self.assertEqual(list(primary), [bd.version_id(main), bd.version_id(paper(5))])
         self.assertEqual(sorted(related), [bd.version_id(paper(2)), bd.version_id(paper(4))])
         self.assertEqual([c.args for c in api.call_args_list],
-                         [("2026-11-04", "2026-11-17", c) for c in ("bioinformatics",) + bd.RELATED])
+                         [("2026-11-04", "2026-11-17", c) for c in bd.CATEGORIES + bd.RELATED])
 
     def test_full_history_reads_weekly_windows(self):
         with patch.object(bd, "api_records", return_value=[]) as api:
             bd.get_candidates(date(2026, 11, 2), date(2026, 11, 17), full_history=True)
         self.assertEqual(sorted({c.args[:2] for c in api.call_args_list}), [
             ("2026-11-02", "2026-11-08"), ("2026-11-09", "2026-11-15"), ("2026-11-16", "2026-11-17")])
-        self.assertEqual(api.call_count, 3 * (1 + len(bd.RELATED)))
+        self.assertEqual(api.call_count, 3 * len(bd.CATEGORIES + bd.RELATED))
 
 
 class RangeStartTests(unittest.TestCase):
@@ -301,7 +302,7 @@ class DailyRunTests(unittest.TestCase):
         self.run_digest()
         self.get_candidates.assert_called_once_with(date(2026, 11, 4), date(2026, 11, 17), full_history=False)
         subject, body = self.sent()
-        self.assertEqual(subject, "bioRxiv Bioinformatics — 2026-11-17 — "
+        self.assertEqual(subject, "bioRxiv Bioinformatics & Biophysics — 2026-11-17 — "
                                   "0 flagged, 1 new, 1 revised, 1 related, 2 catch-up")
         self.assertNotIn(SEEN["title"], body)
         state = self.state()
@@ -314,7 +315,7 @@ class DailyRunTests(unittest.TestCase):
     def test_nothing_new_still_sends_a_no_new_papers_email(self):
         self.offer([SEEN])
         self.run_digest()
-        self.assertEqual(self.sent()[0], "bioRxiv Bioinformatics — 2026-11-17 — No new papers")
+        self.assertEqual(self.sent()[0], "bioRxiv Bioinformatics & Biophysics — 2026-11-17 — No new papers")
         self.assertEqual(self.state()["last_successful_date"], "2026-11-17")
 
     def test_dry_run_sends_nothing_and_keeps_state(self):
@@ -346,7 +347,7 @@ class DailyRunTests(unittest.TestCase):
         self.lookup.return_value = (["Oxford"], ["Statistics"], "full")
         self.run_digest()
         subject, body = self.sent()
-        self.assertEqual(subject, "bioRxiv Bioinformatics — 2026-11-17 — "
+        self.assertEqual(subject, "bioRxiv Bioinformatics & Biophysics — 2026-11-17 — "
                                   "1 flagged, 0 new, 0 revised, 0 related, 0 catch-up")
         self.assertIn("★ Matching institutions: Oxford", body)
         self.assertIn("◆ Matching departments: Statistics", body)
