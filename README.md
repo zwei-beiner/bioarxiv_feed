@@ -4,7 +4,7 @@ Send yourself an **unlimited daily list** of every bioRxiv **Bioinformatics** an
 
 This package uses only Python's standard library, bioRxiv's public API, and an SMTP mailbox. It includes a GitHub Actions schedule to send email without leaving a computer running.
 
-**Affiliation highlighting.** Every emailed paper gets a gold `★ Cambridge`, `★ MIT`, etc. badge if an author affiliation names one or more of **University of Cambridge, University of Oxford, Harvard, MIT, Yale, Princeton, Stanford, Caltech, the Broad Institute, the Kempner Institute, ETH Zurich, EMBL (including EMBL-EBI), the Max Planck institutes, the Weizmann Institute, the Wellcome Sanger Institute, the MRC Laboratory of Molecular Biology, the Francis Crick Institute or Google DeepMind**, and a blue `◆ Statistics`-style badge if an author's department is in **Mathematics, Statistics, Computer Science or Physics**. All matches are shown, and matching papers are counted and listed first.
+**Affiliation highlighting.** Every emailed paper gets a gold `★ Cambridge`, `★ MIT`, etc. badge if an author affiliation names one or more of **University of Cambridge, University of Oxford, Harvard, MIT, Yale, Princeton, Stanford, Caltech, the Broad Institute, the Kempner Institute, ETH Zurich, EMBL (including EMBL-EBI), the Max Planck institutes, the Weizmann Institute, the Wellcome Sanger Institute, the MRC Laboratory of Molecular Biology, the Francis Crick Institute, Google DeepMind or Isomorphic Labs**, and a blue `◆ Statistics`-style badge if an author's department is in **Mathematics, Statistics, Computer Science or Physics**. All matches are shown, and matching papers are counted and listed first.
 
 ## Get started with GitHub Actions
 

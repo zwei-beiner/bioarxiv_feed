@@ -59,10 +59,10 @@ class InstitutionTests(unittest.TestCase):
             "Kempner Institute for the Study of Natural and Artificial Intelligence", "ETH Zurich",
             "European Molecular Biology Laboratory", "Max Planck Institute of Biochemistry",
             "Weizmann Institute of Science", "Wellcome Sanger Institute", "MRC Laboratory of Molecular Biology",
-            "The Francis Crick Institute", "Google DeepMind",
+            "The Francis Crick Institute", "Google DeepMind", "Isomorphic Labs, London, United Kingdom",
         ]), ["Cambridge", "Oxford", "Harvard", "MIT", "Yale", "Princeton", "Stanford", "Caltech",
              "Broad Institute", "Kempner Institute", "ETH Zurich", "EMBL", "Max Planck", "Weizmann Institute",
-             "Sanger Institute", "MRC LMB", "Francis Crick Institute", "DeepMind"])
+             "Sanger Institute", "MRC LMB", "Francis Crick Institute", "DeepMind", "Isomorphic Labs"])
 
     def test_spelling_variants(self):
         cases = {

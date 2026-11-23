@@ -70,6 +70,7 @@ INSTITUTIONS = {
     # Not "Francis Crick Avenue", the MRC LMB's street address.
     "Francis Crick Institute": (r"\b(?:francis\s+)?crick\s+institute\b",),
     "DeepMind": (r"\bdeepmind\b",),
+    "Isomorphic Labs": (r"\bisomorphic\s+labs?\b",),
 }
 BROAD_NAME = re.compile(r"\bbroad\s+institute\s+of\s+(?:mit\s+and\s+harvard|harvard\s+and\s+mit)\b", re.I)
 DEPARTMENTS = {
