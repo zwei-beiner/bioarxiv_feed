@@ -64,6 +64,12 @@ INSTITUTIONS = {
     # Any Max Planck institute or centre, but not a street such as Max-Planck-Straße.
     "Max Planck": (r"\bmax[\s-]+planck\b(?![\s-]*(?:stra(?:ß|ss)e|str\b|ring\b|weg\b|platz\b|allee\b))",),
     "Weizmann Institute": (r"\bweizmann\s+institute\b",),
+    "Sanger Institute": (r"\bsanger\s+institute\b",),
+    "MRC LMB": (r"\b(?:MRC|medical\s+research\s+council(?:\s+\(MRC\))?)\s+laboratory\s+of\s+molecular\s+biology\b",
+                r"\bMRC[\s-]+LMB\b"),
+    # Not "Francis Crick Avenue", the MRC LMB's street address.
+    "Francis Crick Institute": (r"\b(?:francis\s+)?crick\s+institute\b",),
+    "DeepMind": (r"\bdeepmind\b",),
 }
 BROAD_NAME = re.compile(r"\bbroad\s+institute\s+of\s+(?:mit\s+and\s+harvard|harvard\s+and\s+mit)\b", re.I)
 DEPARTMENTS = {

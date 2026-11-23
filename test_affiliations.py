@@ -58,12 +58,19 @@ class InstitutionTests(unittest.TestCase):
             "California Institute of Technology", "Broad Institute of MIT and Harvard",
             "Kempner Institute for the Study of Natural and Artificial Intelligence", "ETH Zurich",
             "European Molecular Biology Laboratory", "Max Planck Institute of Biochemistry",
-            "Weizmann Institute of Science",
+            "Weizmann Institute of Science", "Wellcome Sanger Institute", "MRC Laboratory of Molecular Biology",
+            "The Francis Crick Institute", "Google DeepMind",
         ]), ["Cambridge", "Oxford", "Harvard", "MIT", "Yale", "Princeton", "Stanford", "Caltech",
-             "Broad Institute", "Kempner Institute", "ETH Zurich", "EMBL", "Max Planck", "Weizmann Institute"])
+             "Broad Institute", "Kempner Institute", "ETH Zurich", "EMBL", "Max Planck", "Weizmann Institute",
+             "Sanger Institute", "MRC LMB", "Francis Crick Institute", "DeepMind"])
 
-    def test_spelling_variants_seen_on_biorxiv(self):
+    def test_spelling_variants(self):
         cases = {
+            "Wellcome Trust Sanger Institute, Hinxton, UK": "Sanger Institute",
+            "Neurobiology Division, Medical Research Council (MRC) Laboratory of Molecular Biology": "MRC LMB",
+            "MRC Laboratory of Molecular Biology, Francis Crick Avenue, Cambridge CB2 0QH, UK": "MRC LMB",
+            "MRC-LMB, Cambridge, UK": "MRC LMB",
+            "Google DeepMind, London, UK": "DeepMind",
             "Swiss Federal Institute of Technology (ETH) Zurich, Zurich, Switzerland": "ETH Zurich",
             "Department of Biology, Swiss Federal Institute of Technology, Zürich, Switzerland": "ETH Zurich",
             "Future Health Technologies, Singapore-ETH Centre, Singapore": "ETH Zurich",
@@ -81,7 +88,11 @@ class InstitutionTests(unittest.TestCase):
                      "Swiss Federal Institute of Technology Lausanne (EPFL) and University of Zurich",
                      "Swiss Federal Institute of Aquatic Science and Technology (Eawag), Dübendorf, Switzerland",
                      "Heinrich Heine University, Max-Planck-Straße 1, Düsseldorf, Germany",
-                     "European Molecular Biology Organization (EMBO), Heidelberg, Germany"):
+                     "European Molecular Biology Organization (EMBO), Heidelberg, Germany",
+                     "AstraZeneca, 1 Francis Crick Avenue, Cambridge Biomedical Campus, Cambridge, UK",
+                     "Crick-GSK Biomedical LinkLabs, GSK, Gunnels Wood Road, Stevenage, UK",
+                     "MRC Laboratory of Medical Sciences, London, UK",
+                     "Laboratory of Molecular Biology, National Cancer Institute, Bethesda, MD, USA"):
             with self.subTest(text):
                 self.assertEqual(institution_labels([text]), [])
 
@@ -180,7 +191,7 @@ class AffiliationLookupTests(unittest.TestCase):
                          (["Princeton"], [], "corresponding_only"))
 
     def test_malformed_responses_are_marked_unavailable(self):
-        paper = dict(PAPER, author_corresponding_institution="Wellcome Sanger Institute")
+        paper = dict(PAPER, author_corresponding_institution="Karolinska Institutet")
         self.assertEqual(self.lookup(paper, crossref=b'{"message": []}', xml=b"<article><aff>"),
                          ([], [], "unavailable"))
 
