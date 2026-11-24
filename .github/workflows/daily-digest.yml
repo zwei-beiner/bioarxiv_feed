@@ -1,8 +1,9 @@
-name: bioRxiv & arXiv — one daily email at 5 PM UK
+name: bioRxiv & arXiv — one daily email at 16:47 UK
 
 on:
   schedule:
-    - cron: '0 17 * * *'
+    # Off the hour: GitHub delays scheduled runs most at the start of each hour.
+    - cron: '47 16 * * *'
       timezone: 'Europe/London'
   workflow_dispatch:
 
