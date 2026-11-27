@@ -1,9 +1,10 @@
-name: bioRxiv & arXiv — one daily email at 16:47 UK
+name: bioRxiv & arXiv — one daily email
 
 on:
   schedule:
-    # Off the hour: GitHub delays scheduled runs most at the start of each hour.
-    - cron: '47 16 * * *'
+    # GitHub started every scheduled run in November 2026 between 3.6 and 10 hours late (mostly
+    # 5-8), so this asks for 11:17 to get the email in the late afternoon or evening.
+    - cron: '17 11 * * *'
       timezone: 'Europe/London'
   workflow_dispatch:
 
@@ -36,6 +37,8 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           SMTP_HOST: smtp.gmail.com
           SMTP_PORT: '465'
+          # Log each line as it happens, so the run's log shows how long each step took.
+          PYTHONUNBUFFERED: '1'
         run: python biorxiv_digest.py
 
       - name: Save delivered-paper state

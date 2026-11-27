@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One consolidated bioRxiv and arXiv email, scheduled daily at 16:47 UK time.
+"""One consolidated bioRxiv and arXiv email a day, scheduled for 11:17 UK time.
 
 It covers bioRxiv Bioinformatics and Biophysics, and arXiv's biomolecular and
 quantitative-biology papers plus related machine-learning ones. Standard-library-only
@@ -36,6 +36,11 @@ ARXIV_OAI = "https://oaipmh.arxiv.org/oai"
 OAI = "{http://www.openarchives.org/OAI/2.0/}"
 RAW = "{http://arxiv.org/OAI/arXivRaw/}"
 LOOKUP_BUDGET_SECONDS = 15 * 60
+# bioRxiv papers posted this many days ago or less are only emailed once bioRxiv's website shows them.
+BIORXIV_CHECK_DAYS = 7
+BIORXIV_CHECK_BUDGET_SECONDS = 15 * 60
+BIORXIV_CHECK_ROUNDS = 10
+BIORXIV_CHECK_PAUSE = 3
 RECHECK_DAYS = 14
 ARXIV_RECHECK_DAYS = 7
 # arXiv announces most versions within days of submission, though moderation can hold one longer.
@@ -140,14 +145,14 @@ AI_METHODS = {
 }
 
 
-def http_bytes(url, timeout=40, max_size=12_000_000, final_url=False):
+def http_bytes(url, timeout=40, max_size=12_000_000, final_url=False, attempts=4):
     """Retried, size-bounded HTTPS fetch. Failure aborts the full API check.
 
     With final_url, returns the body and the URL it came from after any redirects.
     """
     if urlparse(url).scheme != "https":
         raise ValueError("Only HTTPS endpoints are allowed")
-    for attempt in range(4):
+    for attempt in range(attempts):
         try:
             req = Request(url, headers={"User-Agent": "biorxiv-personal-digest/2.0",
                                         "Accept": "application/json, application/xml, text/xml"})
@@ -160,11 +165,12 @@ def http_bytes(url, timeout=40, max_size=12_000_000, final_url=False):
         except (HTTPError, URLError, TimeoutError, OSError) as exc:
             if isinstance(exc, HTTPError) and exc.code not in (429, 500, 502, 503, 504):
                 raise
-            if attempt == 3:
+            if attempt == attempts - 1:
                 raise RuntimeError(f"Couldn't retrieve {url}") from exc
-            # arXiv's OAI-PMH interface says how long to wait when it's busy.
+            # Wait as long as a busy server asks, as arXiv's OAI-PMH interface does, but never less
+            # than the back-off: bioRxiv's website asks for 0 seconds yet keeps refusing for a while.
             wait = exc.headers.get("Retry-After", "") if isinstance(exc, HTTPError) and exc.headers else ""
-            time.sleep(min(int(wait), 300) if wait.isdigit() else 2 ** attempt)
+            time.sleep(min(max(int(wait) if wait.isdigit() else 0, 2 ** attempt), 300))
     raise RuntimeError("Unreachable retry state")
 
 
@@ -278,14 +284,14 @@ def get_candidates(begin, finish, full_history=False):
 
 
 def biorxiv_shows(p):
-    """Whether bioRxiv's website shows this paper version yet, or None if it couldn't tell.
+    """Whether bioRxiv's website shows this paper version yet, or None if one try couldn't tell.
 
-    bioRxiv's API and Crossref can list a paper many hours before its page appears; until then
-    the paper's link redirects to an empty page at /node/.
+    bioRxiv's API and Crossref can list a paper days before its page appears; until then the
+    paper's link redirects to an empty page at /node/.
     """
     link = article_link(p)
     try:
-        _, landed = http_bytes(link, timeout=30, max_size=8_000_000, final_url=True)
+        _, landed = http_bytes(link, timeout=30, max_size=8_000_000, final_url=True, attempts=1)
     except HTTPError as exc:
         return False if exc.code == 404 else None
     except (URLError, TimeoutError, OSError, ValueError, RuntimeError):
@@ -293,23 +299,38 @@ def biorxiv_shows(p):
     return urlparse(landed).path == urlparse(link).path
 
 
-def biorxiv_through(papers, today):
-    """The newest posting date whose bioRxiv papers can be emailed now.
+def biorxiv_held(papers, today):
+    """The papers to leave for a later email because bioRxiv's website doesn't show them yet.
 
-    That's today, unless bioRxiv's website doesn't show the newest days' papers yet. One paper a
-    day is checked, newest day first, for at most three days.
+    bioRxiv puts papers on its website one by one, up to several days after its API lists them,
+    so every paper posted in the last BIORXIV_CHECK_DAYS days is checked; older ones go out
+    unchecked. bioRxiv's website turns away many requests from GitHub's servers (429), in
+    bursts, so each paper gets one try a round, and the rounds repeat until every paper is
+    answered or the time is up. A paper still unanswered goes out too, marked so the email says so.
     """
-    held = []
-    for day in sorted({p["date"] for p in papers}, reverse=True)[:3]:
-        shown = biorxiv_shows(min((p for p in papers if p["date"] == day), key=version_id))
-        if shown is None:
-            print("Couldn't check bioRxiv's website, so no bioRxiv papers are held back")
-            return today
-        if shown:
+    recent = (today - timedelta(days=BIORXIV_CHECK_DAYS)).isoformat()
+    pending, shown = [p for p in papers if p.get("date", "") >= recent], {}
+    deadline = time.monotonic() + BIORXIV_CHECK_BUDGET_SECONDS
+    for _ in range(BIORXIV_CHECK_ROUNDS):
+        unanswered = []
+        for p in pending:
+            answer = biorxiv_shows(p) if time.monotonic() < deadline else None
+            if answer is None:
+                unanswered.append(p)
+            else:
+                shown[version_id(p)] = answer
+            if time.monotonic() < deadline:
+                time.sleep(BIORXIV_CHECK_PAUSE)
+        pending = unanswered
+        if not pending or time.monotonic() >= deadline:
             break
-        held.append(day)
-        time.sleep(5)  # bioRxiv's website rate-limits quickly
-    return date.fromisoformat(held[-1]) - timedelta(days=1) if held else today
+    for p in pending:
+        p["_link_unchecked"] = True
+    held = [p for p in papers if shown.get(version_id(p)) is False]
+    if shown or pending:
+        print(f"bioRxiv's website shows {sum(shown.values())} of {len(shown) + len(pending)} recent papers; "
+              f"{len(held)} held back for a later email, {len(pending)} couldn't be checked")
+    return held
 
 
 def arxiv_set(category):
@@ -644,6 +665,8 @@ def plain_entry(p, number):
         result.append("(Only corresponding-author affiliation could be checked.)")
     elif p.get("_aff_status") == "unavailable":
         result.append("(? Full author affiliations could not be checked.)")
+    if p.get("_link_unchecked"):
+        result.append("(bioRxiv's website couldn't be checked for this paper, so its link may not work for a day or two.)")
     return "\n".join(result + ["Abstract: " + abstract(p), article_link(p)])
 
 
@@ -668,6 +691,9 @@ def html_entry(p):
         note = "<div style='color:#666;font-size:12px'>Only corresponding-author affiliation checked</div>"
     elif p.get("_aff_status") == "unavailable":
         note = "<div style='color:#666;font-size:12px'>Full author affiliations unavailable</div>"
+    if p.get("_link_unchecked"):
+        note += ("<div style='color:#666;font-size:12px'>bioRxiv's website couldn't be checked for this paper, "
+                 "so its link may not work for a day or two</div>")
     abs_html = escape(abstract(p)).replace("\n\n", "<br><br>")
     return (f'<li style="margin-bottom:22px">{label}<a href="{link}"><b>{title}</b></a> '
             f'(v{escape(str(p["version"]))})<div style="color:#555">{meta}</div>'
@@ -714,15 +740,18 @@ def digest_message(today, start, new, revised, related, older, checked_at, sunda
     unsure = sum(p.get("_aff_status") == "unavailable" for p in all_papers)
     arxiv_checked = (f"arXiv check FAILED ({arxiv_error}); its papers will come after its next successful check."
                      if arxiv_error else f"arXiv announcement dates checked: {arxiv_start or today} to {today}")
-    held_note = (f"{len(held)} bioRxiv paper(s) posted {', '.join(sorted({p['date'] for p in held}))} aren't on "
-                 "bioRxiv's website yet, so they'll come in a later email." if held else "")
+    unchecked = sum(bool(p.get("_link_unchecked")) for p in biorxiv_papers)
+    link_notes = ([f"{len(held)} bioRxiv paper(s) aren't on bioRxiv's website yet, so they'll come in a later email."]
+                  if held else [])
+    link_notes += ([f"{unchecked} bioRxiv paper(s) couldn't be checked on bioRxiv's website, so their links may not "
+                    "work for a day or two."] if unchecked else [])
     header = [
         heading,
         "",
         f"Checked at: {checked_at.strftime('%Y-%m-%d %H:%M %Z')}",
         f"bioRxiv posting dates checked: {start.isoformat()} to {today.isoformat()}",
         "bioRxiv Sunday full-history reconciliation: " + ("yes" if sunday else "no"),
-        *([held_note] if held else []),
+        *link_notes,
         arxiv_checked,
         f"★ {marked_uni} papers with matching institutional affiliations ({', '.join(INSTITUTIONS)}).",
         f"◆ {marked_dept} papers with matching author departments ({', '.join(DEPARTMENTS)}); "
@@ -739,7 +768,7 @@ def digest_message(today, start, new, revised, related, older, checked_at, sunda
             f"<p>Checked at {escape(checked_at.strftime('%Y-%m-%d %H:%M %Z'))}. "
             f"bioRxiv posting date range: {start} to {today}. "
             f"bioRxiv Sunday full-history reconciliation: {'yes' if sunday else 'no'}."
-            + (f" {escape(held_note)}" if held else "")
+            + "".join(f" {escape(line)}" for line in link_notes)
             + ("" if arxiv_error else f" arXiv announcement date range: {arxiv_start or today} to {today}.") + "</p>",
             f"<p><b>★ {marked_uni}</b> papers with matching institutional affiliations "
             f"({escape(', '.join(INSTITUTIONS))}).<br>"
@@ -759,11 +788,11 @@ def digest_message(today, start, new, revised, related, older, checked_at, sunda
                  "<ol>" + "".join(html_entry(p) for p in items) + "</ol>" if items else "<p>None</p>"]
     plain += ["", "Notes: bioRxiv does not provide arXiv-style formal cross-listings; related items are keyword matches.",
               "Full author affiliation retrieval sometimes fails; an unmarked paper is not proof of no match.",
-              "bioRxiv gives a posting DATE, not a guaranteed 16:47 timestamp cutoff.",
+              "bioRxiv gives posting dates, not times, so one day's papers can arrive over two emails.",
               "arXiv affiliations come from each paper's HTML version, which some papers lack."]
     html.append("<p style='font-size:12px;color:#555'>Related papers are keyword matches, not official "
                 "cross-listings. Unavailable affiliations are not verified non-matches. "
-                "The API supplies posting dates, not exact 16:47 cutoffs. "
+                "bioRxiv gives posting dates, not times, so one day's papers can arrive over two emails. "
                 "arXiv affiliations come from each paper's HTML version, which some papers lack.</p></body></html>")
     msg = EmailMessage()
     msg["Subject"] = heading
@@ -818,28 +847,29 @@ def main(argv=None):
     delivered = state["delivered"]
     primary = {ident: p for ident, p in primary.items() if ident not in delivered}
     related_records = {ident: p for ident, p in related_records.items() if ident not in delivered}
-    # bioRxiv's API can list papers hours before its website shows them, so the newest days'
-    # papers wait for a later email until their links work.
-    through = biorxiv_through(list(primary.values()) + list(related_records.values()), today).isoformat()
-    held = [p for p in {**primary, **related_records}.values() if p.get("date", "") > through]
-    primary = {ident: p for ident, p in primary.items() if p.get("date", "") <= through}
-    related_records = {ident: p for ident, p in related_records.items() if p.get("date", "") <= through}
-    if held:
-        print(f"Holding {len(held)} bioRxiv paper(s) posted after {through}; bioRxiv's website doesn't show them yet")
+    # bioRxiv's API can list papers days before its website shows them, so those wait for a later
+    # email until their links work.
+    held = biorxiv_held(list(primary.values()) + list(related_records.values()), today)
+    held_ids = {version_id(p) for p in held}
+    primary = {ident: p for ident, p in primary.items() if ident not in held_ids}
+    related_records = {ident: p for ident, p in related_records.items() if ident not in held_ids}
 
-    # Papers posted since the last email are new to its reader, even when a late run or a
-    # held-back day makes them a day or two old.
-    since = state.get("biorxiv_through") or state.get("last_successful_date") or today.isoformat()
+    # Papers posted since the last email, or held back from it, are new to its reader. bioRxiv
+    # dates papers by US time, so a day's slack keeps ones posted after a late email new too.
+    last = state.get("last_successful_date")
+    since = (date.fromisoformat(last) - timedelta(days=1)).isoformat() if last else today.isoformat()
+    was_held = set(state.get("biorxiv_held", ()))
     groups = {name: [] for name in ("new", "revised", "related", "older")}
-    for p in primary.values():
-        if p.get("date", "") < since:
+    for ident, p in primary.items():
+        if p.get("date", "") < since and ident not in was_held:
             groups["older"].append(p)
         elif int(p["version"]) == 1:
             groups["new"].append(p)
         else:
             groups["revised"].append(p)
-    for p in related_records.values():
-        groups["related" if p.get("date", "") >= since else "older"].append(p)
+    for ident, p in related_records.items():
+        current = p.get("date", "") >= since or ident in was_held
+        groups["related" if current else "older"].append(p)
     for papers in groups.values():
         papers.sort(key=lambda p: (p.get("date", ""), str(p.get("title", "")).casefold()))
     print(f"Checking arXiv {arxiv_begin} through {today}")
@@ -873,7 +903,8 @@ def main(argv=None):
         delivered[version_id(paper)] = paper.get("date") or today.isoformat()
     state["last_successful_date"] = today.isoformat()
     state["monitoring_start_date"] = monitoring_start.isoformat()
-    state["biorxiv_through"] = through
+    state["biorxiv_held"] = sorted(held_ids)
+    state.pop("biorxiv_through", None)
     if not arxiv_error:
         state["arxiv"] = {"last_successful_date": today.isoformat(),
                           "monitoring_start_date": arxiv_monitoring_start.isoformat()}

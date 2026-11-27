@@ -158,6 +158,17 @@ class HttpTests(unittest.TestCase):
             self.assertEqual(bd.http_bytes(self.URL), b"ok")
         self.sleep.assert_called_once_with(20)
 
+    def test_backs_off_even_when_told_to_retry_at_once(self):
+        busy = HTTPError(self.URL, 429, "busy", {"Retry-After": "0"}, None)
+        with patch.object(bd, "urlopen", side_effect=[busy, busy, io.BytesIO(b"ok")]):
+            self.assertEqual(bd.http_bytes(self.URL), b"ok")
+        self.assertEqual([c.args for c in self.sleep.call_args_list], [(1,), (2,)])
+
+    def test_can_try_more_often(self):
+        with patch.object(bd, "urlopen", side_effect=TimeoutError()) as urlopen, self.assertRaises(RuntimeError):
+            bd.http_bytes(self.URL, attempts=7)
+        self.assertEqual(urlopen.call_count, 7)
+
     def test_does_not_retry_permanent_errors(self):
         missing = HTTPError(self.URL, 404, "not found", {}, None)
         with patch.object(bd, "urlopen", side_effect=missing) as urlopen, self.assertRaises(HTTPError):
@@ -211,7 +222,7 @@ class BiorxivWebsiteTests(unittest.TestCase):
     LINK = "https://www.biorxiv.org/content/10.1101/2026.11.01.000001v1"
 
     def shows(self, *responses):
-        with patch.object(bd, "urlopen", side_effect=responses), patch.object(bd.time, "sleep"):
+        with patch.object(bd, "urlopen", side_effect=responses), patch.object(bd.time, "sleep") as self.sleep:
             return bd.biorxiv_shows(paper(1))
 
     def test_a_shown_paper_keeps_its_link(self):
@@ -222,42 +233,65 @@ class BiorxivWebsiteTests(unittest.TestCase):
         self.assertIs(self.shows(Page(b"<html>", "https://www.biorxiv.org/node/")), False)
         self.assertIs(self.shows(HTTPError(self.LINK, 404, "not found", {}, None)), False)
 
-    def test_unknown_when_the_website_cant_be_checked(self):
-        busy = HTTPError(self.LINK, 429, "busy", {}, None)
-        self.assertIsNone(self.shows(busy, busy, busy, busy))
+    def test_one_try_cant_always_tell(self):
+        # As from GitHub's servers on 27 November 2026: about two in three requests got 429, "retry after 0".
+        busy = HTTPError(self.LINK, 429, "busy", {"Retry-After": "0"}, None)
+        self.assertIsNone(self.shows(busy, Page(b"<html>", self.LINK)))
+        self.sleep.assert_not_called()
         self.assertIsNone(self.shows(HTTPError(self.LINK, 403, "forbidden", {}, None)))
 
-    def through(self, papers, shown):
-        """biorxiv_through with the website faked: `shown` maps a posting date to what checking it finds."""
+    def held(self, papers, shown):
+        """biorxiv_held with the website faked: `shown` maps a paper's title to what checking it finds,
+        or to a list of what each try finds."""
         checked = []
 
         def shows(p):
-            checked.append(p["date"])
-            return shown[p["date"]]
-        with patch.object(bd, "biorxiv_shows", side_effect=shows), patch.object(bd.time, "sleep"), \
-                redirect_stdout(io.StringIO()):
-            return bd.biorxiv_through(papers, date(2026, 11, 17)), checked
+            checked.append(p["title"])
+            answer = shown[p["title"]]
+            return answer.pop(0) if isinstance(answer, list) else answer
+        with patch.object(bd, "biorxiv_shows", side_effect=shows), patch.object(bd.time, "sleep") as self.sleep, \
+                redirect_stdout(io.StringIO()) as out:
+            held = bd.biorxiv_held(papers, date(2026, 11, 17))
+        return [p["title"] for p in held], checked, out.getvalue()
 
-    def test_newest_days_wait_until_the_website_shows_them(self):
-        papers = [paper(1), paper(2), paper(3, posted="2026-11-16"), paper(4, posted="2026-11-15")]
-        self.assertEqual(self.through(papers, {"2026-11-17": False, "2026-11-16": True}),
-                         (date(2026, 11, 16), ["2026-11-17", "2026-11-16"]))
+    def test_unanswered_papers_are_tried_again_each_round(self):
+        papers = [paper(1), paper(2)]
+        held, checked, _ = self.held(papers, {"Paper 1": [None, True], "Paper 2": [None, None, False]})
+        self.assertEqual(held, ["Paper 2"])
+        self.assertEqual(checked, ["Paper 1", "Paper 2", "Paper 1", "Paper 2", "Paper 2"])
+        self.assertEqual(self.sleep.call_count, 5)
+        self.assertFalse(any("_link_unchecked" in p for p in papers))
 
-    def test_nothing_is_held_when_the_newest_day_is_shown(self):
-        self.assertEqual(self.through([paper(1), paper(3, posted="2026-11-16")], {"2026-11-17": True}),
-                         (date(2026, 11, 17), ["2026-11-17"]))
+    def test_gives_up_after_ten_rounds(self):
+        papers = [paper(1)]
+        _, checked, log = self.held(papers, {"Paper 1": None})
+        self.assertEqual(len(checked), bd.BIORXIV_CHECK_ROUNDS)
+        self.assertTrue(papers[0]["_link_unchecked"])
+        self.assertIn("0 held back for a later email, 1 couldn't be checked", log)
 
-    def test_nothing_is_held_when_the_website_cant_be_checked(self):
-        self.assertEqual(self.through([paper(1)], {"2026-11-17": None})[0], date(2026, 11, 17))
+    def test_each_paper_waits_until_the_website_shows_it(self):
+        # As on 27 November 2026, when one paper from a day was on the website and another wasn't.
+        papers = [paper(1), paper(2), paper(3, posted="2026-11-16")]
+        held, checked, log = self.held(papers, {"Paper 1": True, "Paper 2": False, "Paper 3": True})
+        self.assertEqual((held, checked), (["Paper 2"], ["Paper 1", "Paper 2", "Paper 3"]))
+        self.assertIn("shows 2 of 3 recent papers; 1 held back for a later email, 0 couldn't be checked", log)
 
-    def test_checks_at_most_three_days(self):
-        papers = [paper(n, posted=f"2026-11-{17 - n}") for n in range(5)]
-        through, checked = self.through(papers, dict.fromkeys(("2026-11-17", "2026-11-16", "2026-11-15"), False))
-        self.assertEqual(checked, ["2026-11-17", "2026-11-16", "2026-11-15"])
-        self.assertEqual(through, date(2026, 11, 14))
+    def test_papers_that_cant_be_checked_are_sent_marked(self):
+        papers = [paper(1)]
+        self.assertEqual(self.held(papers, {"Paper 1": None})[0], [])
+        self.assertTrue(papers[0]["_link_unchecked"])
 
-    def test_no_papers_means_nothing_to_check(self):
-        self.assertEqual(self.through([], {}), (date(2026, 11, 17), []))
+    def test_papers_older_than_a_week_are_not_checked(self):
+        old = paper(4, posted="2026-11-09")
+        held, checked, _ = self.held([old, paper(5, posted="2026-11-10")], {"Paper 5": False})
+        self.assertEqual((held, checked), (["Paper 5"], ["Paper 5"]))
+        self.assertNotIn("_link_unchecked", old)
+
+    def test_checks_stop_after_the_time_budget(self):
+        papers = [paper(1), paper(2)]
+        with patch.object(bd, "BIORXIV_CHECK_BUDGET_SECONDS", 0):
+            self.assertEqual(self.held(papers, {})[:2], ([], []))
+        self.assertTrue(all(p["_link_unchecked"] for p in papers))
 
 
 class OaiRecordsTests(unittest.TestCase):
@@ -489,12 +523,12 @@ class DailyRunTests(unittest.TestCase):
             "delivered": {bd.version_id(SEEN): "2026-11-10"},
             "last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-02"}))
         self.get_candidates = MagicMock(return_value=({}, {}))
-        self.biorxiv_through = MagicMock(side_effect=lambda papers, today: today)
+        self.biorxiv_held = MagicMock(return_value=[])
         self.arxiv_candidates = MagicMock(return_value={})
         self.send = MagicMock()
         self.lookup = MagicMock(return_value=([], [], "unavailable"))
         for target, name, fake in ((bd, "STATE_PATH", self.state_path), (bd, "get_candidates", self.get_candidates),
-                                   (bd, "biorxiv_through", self.biorxiv_through),
+                                   (bd, "biorxiv_held", self.biorxiv_held),
                                    (bd, "arxiv_candidates", self.arxiv_candidates),
                                    (bd, "send", self.send), (bd, "affiliation_lookup", self.lookup),
                                    (bd.time, "sleep", MagicMock())):
@@ -526,7 +560,7 @@ class DailyRunTests(unittest.TestCase):
         return json.loads(self.state_path.read_text())
 
     def test_emails_unseen_versions_once_and_records_them(self):
-        primary = [paper(1), paper(2, version=2), paper(3, posted="2026-11-15")]
+        primary = [paper(1), paper(2, version=2), paper(3, posted="2026-11-14")]
         related = [paper(4, category="genomics"), paper(5, category="genetics", posted="2026-11-16")]
         self.offer(primary + [SEEN], related)
         self.run_digest()
@@ -543,7 +577,7 @@ class DailyRunTests(unittest.TestCase):
         self.assertEqual(state["delivered"], {bd.version_id(SEEN): "2026-11-10",
                                               **{bd.version_id(p): p["date"] for p in primary + related}})
         self.assertEqual(state["last_successful_date"], "2026-11-17")
-        self.assertEqual(state["biorxiv_through"], "2026-11-17")
+        self.assertEqual(state["biorxiv_held"], [])
         self.assertEqual(state["monitoring_start_date"], "2026-11-02")
         self.assertEqual(state["last_check_uk"], "2026-11-17T17:05:00+00:00")
 
@@ -580,28 +614,29 @@ class DailyRunTests(unittest.TestCase):
         self.assertEqual(self.state()["arxiv"]["monitoring_start_date"], "2026-10-20")
 
     def test_papers_biorxiv_doesnt_show_yet_wait_for_a_later_email(self):
-        self.biorxiv_through.side_effect = lambda papers, today: date(2026, 11, 16)
+        self.biorxiv_held.side_effect = lambda papers, today: [p for p in papers if p["title"] == "Paper 1"]
         self.offer([paper(1), paper(3, posted="2026-11-16")])
         self.run_digest()
         subject, body = self.sent()
         self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 1 bioRxiv, 0 arXiv")
-        self.assertIn("1 bioRxiv paper(s) posted 2026-11-17 aren't on bioRxiv's website yet, "
-                      "so they'll come in a later email.", body)
+        self.assertIn("1 bioRxiv paper(s) aren't on bioRxiv's website yet, so they'll come in a later email.", body)
         self.assertIn("Paper 3", body)
         self.assertNotIn("Paper 1", body)
         state = self.state()
         self.assertNotIn(bd.version_id(paper(1)), state["delivered"])
-        self.assertEqual(state["biorxiv_through"], "2026-11-16")
+        self.assertEqual(state["biorxiv_held"], [bd.version_id(paper(1))])
+        self.assertNotIn("biorxiv_through", state)
 
-    def test_papers_posted_since_the_last_email_count_as_new(self):
-        # Held back last time, then emailed by a run GitHub started after midnight: new, not late.
-        self.save_state(biorxiv_through="2026-11-16")
-        self.offer([paper(1, posted="2026-11-16"), paper(2, posted="2026-11-15")])
+    def test_papers_posted_since_the_last_email_or_held_back_count_as_new(self):
+        # The last email went out on 11-16. bioRxiv dates papers by US time, so 11-15 still counts as
+        # new; paper 2 is older but was held back from that email. This run GitHub started after midnight.
+        self.save_state(biorxiv_held=[bd.version_id(paper(2))])
+        self.offer([paper(1, posted="2026-11-15"), paper(2, posted="2026-11-12"), paper(3, posted="2026-11-14")])
         self.run_digest(now=(2026, 11, 18, 3, 7))
         _, body = self.sent()
-        self.assertIn("bioRxiv: New submissions (1)", body)
+        self.assertIn("bioRxiv: New submissions (2)", body)
         self.assertIn("bioRxiv: Late / previously missed papers (1)", body)
-        self.assertLess(body.index("Paper 1"), body.index("bioRxiv: Revisions"))
+        self.assertGreater(body.index("Paper 3"), body.index("bioRxiv: Late / previously missed papers"))
 
     def test_arxiv_papers_announced_since_the_last_email_count_as_new(self):
         self.save_state(arxiv={"last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-10"})

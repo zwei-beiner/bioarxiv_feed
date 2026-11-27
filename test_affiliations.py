@@ -415,6 +415,14 @@ class EmailTests(unittest.TestCase):
         self.assertNotIn("arXiv: New submissions", plain)
         self.assertIn("bioRxiv: New submissions (1)", plain)
 
+    def test_unchecked_biorxiv_links_are_marked(self):
+        _, plain, html = render(new=[dict(PAPER, _link_unchecked=True), dict(PAPER, title="Checked paper")])
+        self.assertIn("1 bioRxiv paper(s) couldn't be checked on bioRxiv's website, so their links may not work "
+                      "for a day or two.", plain)
+        self.assertEqual(plain.count("(bioRxiv's website couldn't be checked for this paper, so its link may not "
+                                     "work for a day or two.)"), 1)
+        self.assertIn("so its link may not work for a day or two</div>", html)
+
     def test_paper_metadata_is_escaped_in_html(self):
         p = dict(PAPER, title='<img src=x onerror="alert(1)"> & co', authors="<b>Eve</b>")
         _, _, html = render(new=[p])
