@@ -1,10 +1,8 @@
-name: bioRxiv & arXiv — one daily email
+name: bioRxiv & arXiv — one daily email at 5 PM UK
 
 on:
   schedule:
-    # GitHub started every scheduled run in November 2026 between 3.6 and 10 hours late (mostly
-    # 5-8), so this asks for 11:17 to get the email in the late afternoon or evening.
-    - cron: '17 11 * * *'
+    - cron: '0 17 * * *'
       timezone: 'Europe/London'
   workflow_dispatch:
 

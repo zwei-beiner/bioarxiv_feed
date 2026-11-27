@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One consolidated bioRxiv and arXiv email a day, scheduled for 11:17 UK time.
+"""One consolidated bioRxiv and arXiv email, scheduled at 17:00 UK time.
 
 It covers bioRxiv Bioinformatics and Biophysics, and arXiv's biomolecular and
 quantitative-biology papers plus related machine-learning ones. Standard-library-only
