@@ -32,14 +32,14 @@ NO_AFFILIATIONS = json.dumps({"message": {"author": [{"family": "A"}, {"family":
 
 ARXIV_PAPER = {
     "server": "arXiv", "arxiv_id": "2611.27058", "doi": "10.48550/arXiv.2611.27058", "version": "1",
-    "title": "Structural agreement indicates co-folding accuracy", "authors": "J. H. Broster, C. M. Deane",
+    "title": "Structural agreement indicates docking accuracy", "authors": "J. H. Broster, C. M. Deane",
     "category": "cs.LG", "categories": ["cs.LG", "q-bio.BM"], "date": "2026-11-17", "submitted": "2026-11-16",
-    "abstract": "Co-folding models predict protein-ligand structures.\nWe show p < 0.05 where x<y.",
+    "abstract": "Docking tools predict protein-ligand structures.\nWe show p < 0.05 where x<y.",
 }
 ARXIV_HTML_URL = "https://arxiv.org/html/2611.27058v1"
 # The start of an arXiv HTML paper, as LaTeXML writes it.
 ARXIV_HTML = b"""<!DOCTYPE html><html><body><article class="ltx_document">
-<h1 class="ltx_title ltx_title_document">Structural agreement indicates co-folding accuracy</h1>
+<h1 class="ltx_title ltx_title_document">Structural agreement indicates docking accuracy</h1>
 <div class="ltx_authors">
  <span class="ltx_creator ltx_role_author"><span class="ltx_personname">J. Henry Broster<br class="ltx_break"/>
   Department of Statistics, University of Oxford</span></span>
@@ -289,7 +289,7 @@ class AbstractTests(unittest.TestCase):
 
     def test_arxiv_abstracts_are_plain_text(self):
         self.assertEqual(abstract(ARXIV_PAPER),
-                         "Co-folding models predict protein-ligand structures.\n\nWe show p < 0.05 where x<y.")
+                         "Docking tools predict protein-ligand structures.\n\nWe show p < 0.05 where x<y.")
 
 
 def render(new=(), revised=(), related=(), older=(), arxiv=None, arxiv_error=None):
@@ -388,6 +388,23 @@ class EmailTests(unittest.TestCase):
         self.assertIn("▲ 1 papers naming AI methods", plain)
         for badge in ("▲ Language model", "▲ Machine learning"):
             self.assertIn(badge, html)
+
+    def test_ai_papers_get_their_own_section_after_flagged(self):
+        method = "<p>We train a protein language model.</p>"
+        flagged_ai = dict(PAPER, title="Flagged AI paper", abstract=method, _uni=["Oxford"], _dept=[], _aff_status="full")
+        biorxiv_ai = dict(PAPER, title="bioRxiv AI paper", abstract=method)
+        arxiv_ai = dict(ARXIV_PAPER, title="arXiv AI paper", abstract="A diffusion model for binder design.")
+        _, plain, html = render(new=[flagged_ai, biorxiv_ai, PAPER], arxiv={"cross": [arxiv_ai, ARXIV_PAPER]})
+        flagged_at = plain.index("Flagged: matching institution or department (1)")
+        ai_at = plain.index("AI methods: papers naming an AI method (2)")
+        new_at = plain.index("bioRxiv: New submissions (1)")
+        # A flagged paper stays in Flagged; the others come from both servers, ahead of each server's sections.
+        self.assertTrue(flagged_at < plain.index("Flagged AI paper") < ai_at < plain.index("bioRxiv AI paper")
+                        < plain.index("arXiv AI paper") < new_at < plain.index(PAPER["title"]))
+        for title in ("Flagged AI paper", "bioRxiv AI paper", "arXiv AI paper"):
+            self.assertEqual(plain.count(title), 1)
+        self.assertIn("arXiv: Cross-lists (1)", plain)
+        self.assertLess(html.index("AI methods: papers naming an AI method (2)"), html.index("bioRxiv: New submissions (1)"))
 
     def test_failed_arxiv_check_is_announced(self):
         error = "RuntimeError: Couldn't retrieve https://oaipmh.arxiv.org/oai"

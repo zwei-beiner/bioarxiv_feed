@@ -687,15 +687,19 @@ def digest_message(today, start, new, revised, related, older, checked_at, sunda
     # Papers with a matching institution, or bioRxiv ones with a matching department, move into their
     # own first section. Most arXiv authors work in those departments, so for arXiv they're only badges.
     flagged = [p for p in all_papers if p.get("_uni") or (p.get("_dept") and p.get("server") != "arXiv")]
-    new, revised, related, older = ([p for p in group if p not in flagged]
+    # Then papers naming an AI method get their own section, from both servers.
+    ai = [p for p in all_papers if p not in flagged and ai_labels(p)]
+    top = flagged + ai
+    new, revised, related, older = ([p for p in group if p not in top]
                                     for group in (new, revised, related, older))
-    arxiv = {name: [p for p in items if p not in flagged] for name, items in arxiv.items()}
+    arxiv = {name: [p for p in items if p not in top] for name, items in arxiv.items()}
     n = len(all_papers)
     heading = (f"bioRxiv & arXiv — {today} — {len(flagged)} flagged, {len(biorxiv_papers)} bioRxiv, "
                + ("arXiv check failed" if arxiv_error else f"{len(arxiv_papers)} arXiv"))
     if n == 0 and not arxiv_error:
         heading = f"bioRxiv & arXiv — {today} — No new papers"
-    groups = [("Flagged: matching institution or department", flagged), ("bioRxiv: New submissions", new),
+    groups = [("Flagged: matching institution or department", flagged),
+              ("AI methods: papers naming an AI method", ai), ("bioRxiv: New submissions", new),
               ("bioRxiv: Revisions", revised),
               ("bioRxiv: Related from other categories (approximate keyword matches)", related),
               ("bioRxiv: Late / previously missed papers", older)]
