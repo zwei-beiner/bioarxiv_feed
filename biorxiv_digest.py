@@ -35,12 +35,8 @@ CROSSREF = "https://api.crossref.org/works/"
 ARXIV_OAI = "https://oaipmh.arxiv.org/oai"
 OAI = "{http://www.openarchives.org/OAI/2.0/}"
 RAW = "{http://arxiv.org/OAI/arXivRaw/}"
-LOOKUP_BUDGET_SECONDS = 15 * 60
-# arXiv's affiliation lookups have their own budget: at 15 seconds a paper, 45 minutes covers about 170.
-ARXIV_LOOKUP_BUDGET_SECONDS = 45 * 60
 # bioRxiv papers posted this many days ago or less are only emailed once bioRxiv's website shows them.
 BIORXIV_CHECK_DAYS = 7
-BIORXIV_CHECK_BUDGET_SECONDS = 15 * 60
 BIORXIV_CHECK_ROUNDS = 10
 BIORXIV_CHECK_PAUSE = 3
 RECHECK_DAYS = 14
@@ -307,24 +303,23 @@ def biorxiv_held(papers, today):
     bioRxiv puts papers on its website one by one, up to several days after its API lists them,
     so every paper posted in the last BIORXIV_CHECK_DAYS days is checked; older ones go out
     unchecked. bioRxiv's website turns away many requests from GitHub's servers (429), in
-    bursts, so each paper gets one try a round, and the rounds repeat until every paper is
-    answered or the time is up. A paper still unanswered goes out too, marked so the email says so.
+    bursts, so each paper gets one try a round, and the rounds repeat, up to BIORXIV_CHECK_ROUNDS
+    of them, until every paper is answered. A paper still unanswered goes out too, marked so the
+    email says so.
     """
     recent = (today - timedelta(days=BIORXIV_CHECK_DAYS)).isoformat()
     pending, shown = [p for p in papers if p.get("date", "") >= recent], {}
-    deadline = time.monotonic() + BIORXIV_CHECK_BUDGET_SECONDS
     for _ in range(BIORXIV_CHECK_ROUNDS):
         unanswered = []
         for p in pending:
-            answer = biorxiv_shows(p) if time.monotonic() < deadline else None
+            answer = biorxiv_shows(p)
             if answer is None:
                 unanswered.append(p)
             else:
                 shown[version_id(p)] = answer
-            if time.monotonic() < deadline:
-                time.sleep(BIORXIV_CHECK_PAUSE)
+            time.sleep(BIORXIV_CHECK_PAUSE)
         pending = unanswered
-        if not pending or time.monotonic() >= deadline:
+        if not pending:
             break
     for p in pending:
         p["_link_unchecked"] = True
@@ -575,13 +570,13 @@ def arxiv_affiliations(paper):
     return ([text] if AFFILIATION_WORDS.search(text) or institution_labels([text]) else []), []
 
 
-def affiliation_lookup(paper, online=True):
+def affiliation_lookup(paper):
     corresponding = str(paper.get("author_corresponding_institution") or "")
     # bioRxiv rate-limits its XML heavily, so it is only asked when Crossref has nothing. arXiv
     # has neither, nor a corresponding institution, but most of its papers' HTML versions list affiliations.
     sources = ((arxiv_affiliations,) if paper.get("server") == "arXiv"
                else (crossref_affiliations, biorxiv_affiliations))
-    for source in sources if online else ():
+    for source in sources:
         try:
             affiliations, explicit = source(paper)
         except (ET.ParseError, HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError,
@@ -597,29 +592,16 @@ def affiliation_lookup(paper, online=True):
 
 
 def annotate(papers):
-    # One lookup at a time: for bioRxiv at most 5 a second, as Crossref asks of clients without an
-    # API key, and for arXiv one every 15 seconds, as arxiv.org asks. Each server's lookups get
-    # their own time budget from their first paper; once it's spent only the corresponding-author
-    # institution is checked, so an outage can't hold up the email.
-    deadlines, offline = {}, {}
+    # One lookup at a time, with no overall time limit: for bioRxiv at most 5 a second, as
+    # Crossref asks of clients without an API key, and for arXiv one every 15 seconds, as
+    # arxiv.org asks, so a day with many arXiv papers simply takes longer.
     for paper in papers:
-        server = paper.get("server") or "bioRxiv"
-        budget = ARXIV_LOOKUP_BUDGET_SECONDS if server == "arXiv" else LOOKUP_BUDGET_SECONDS
-        deadline = deadlines.setdefault(server, time.monotonic() + budget)
-        online = time.monotonic() < deadline
-        offline[server] = offline.get(server, 0) + (not online)
         try:
-            uni, dept, status = affiliation_lookup(paper, online)
+            uni, dept, status = affiliation_lookup(paper)
         except Exception:
             uni, dept, status = [], [], "unavailable"
         paper["_uni"], paper["_dept"], paper["_aff_status"] = uni, dept, status
-        if online:
-            time.sleep(ARXIV_CRAWL_DELAY if server == "arXiv" else 0.2)
-    for server, count in offline.items():
-        if count:
-            budget = ARXIV_LOOKUP_BUDGET_SECONDS if server == "arXiv" else LOOKUP_BUDGET_SECONDS
-            print(f"{server} affiliation lookups hit their {budget // 60}-minute limit; "
-                  f"{count} paper(s) were checked against the corresponding author only")
+        time.sleep(ARXIV_CRAWL_DELAY if paper.get("server") == "arXiv" else 0.2)
 
 
 class StripMarkup(HTMLParser):

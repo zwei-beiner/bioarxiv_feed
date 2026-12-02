@@ -287,12 +287,6 @@ class BiorxivWebsiteTests(unittest.TestCase):
         self.assertEqual((held, checked), (["Paper 5"], ["Paper 5"]))
         self.assertNotIn("_link_unchecked", old)
 
-    def test_checks_stop_after_the_time_budget(self):
-        papers = [paper(1), paper(2)]
-        with patch.object(bd, "BIORXIV_CHECK_BUDGET_SECONDS", 0):
-            self.assertEqual(self.held(papers, {})[:2], ([], []))
-        self.assertTrue(all(p["_link_unchecked"] for p in papers))
-
 
 class OaiRecordsTests(unittest.TestCase):
     def fetch(self, *responses):

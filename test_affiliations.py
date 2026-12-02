@@ -2,9 +2,7 @@
 
 Run every test with: python -m unittest
 """
-from contextlib import redirect_stdout
 from datetime import date, datetime
-import io
 import json
 import unittest
 from unittest.mock import patch
@@ -268,28 +266,15 @@ class AnnotateTests(unittest.TestCase):
             annotate(papers)
         self.assertEqual([papers[0][k] for k in ("_uni", "_dept", "_aff_status")], [[], [], "unavailable"])
 
-    def test_only_corresponding_author_checked_after_time_budget(self):
-        papers = [dict(PAPER), dict(PAPER)]
-        with patch("biorxiv_digest.LOOKUP_BUDGET_SECONDS", 0), patch("biorxiv_digest.http_bytes") as fetch, \
-                redirect_stdout(io.StringIO()) as out:
+    def test_every_paper_is_looked_up_however_long_it_takes(self):
+        # On 1 December 2026 a time limit left the last 20 of 154 papers, an Oxford one among
+        # them, unchecked; 200 arXiv papers at 15 seconds each now just take 50 minutes.
+        papers = [dict(PAPER) for _ in range(3)] + [dict(ARXIV_PAPER) for _ in range(200)]
+        with patch("biorxiv_digest.affiliation_lookup", return_value=(["Oxford"], [], "full")) as lookup:
             annotate(papers)
-        fetch.assert_not_called()
-        self.assertEqual([p["_aff_status"] for p in papers], ["corresponding_only"] * 2)
-        self.assertIn("2 paper(s) were checked against the corresponding author only", out.getvalue())
-
-    def test_each_server_has_its_own_time_budget(self):
-        # On 1 December 2026, 78 arXiv papers at 15 seconds each outlasted a budget shared with
-        # 76 bioRxiv ones, and the last 20 (an Oxford paper among them) went unchecked.
-        for spent, expected in (("LOOKUP_BUDGET_SECONDS", [False, True]),
-                                ("ARXIV_LOOKUP_BUDGET_SECONDS", [True, False])):
-            with self.subTest(spent), patch(f"biorxiv_digest.{spent}", 0), \
-                    patch("biorxiv_digest.affiliation_lookup", return_value=([], [], "full")) as lookup, \
-                    redirect_stdout(io.StringIO()) as out:
-                annotate([dict(PAPER), dict(ARXIV_PAPER)])
-            self.assertEqual([c.args[1] for c in lookup.call_args_list], expected)
-            server = "bioRxiv" if spent == "LOOKUP_BUDGET_SECONDS" else "arXiv"
-            self.assertEqual(out.getvalue().strip(), f"{server} affiliation lookups hit their 0-minute limit; "
-                                                     "1 paper(s) were checked against the corresponding author only")
+        self.assertEqual(lookup.call_count, 203)
+        self.assertTrue(all(p["_uni"] == ["Oxford"] for p in papers))
+        self.assertEqual(sum(c.args[0] for c in self.sleep.call_args_list), 3 * 0.2 + 200 * 15)
 
 
 class AbstractTests(unittest.TestCase):
