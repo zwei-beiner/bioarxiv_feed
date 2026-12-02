@@ -2,7 +2,9 @@
 
 Run every test with: python -m unittest
 """
+from contextlib import redirect_stdout
 from datetime import date, datetime
+import io
 import json
 import unittest
 from unittest.mock import patch
@@ -275,6 +277,16 @@ class AnnotateTests(unittest.TestCase):
         self.assertEqual(lookup.call_count, 203)
         self.assertTrue(all(p["_uni"] == ["Oxford"] for p in papers))
         self.assertEqual(sum(c.args[0] for c in self.sleep.call_args_list), 3 * 0.2 + 200 * 15)
+
+    def test_only_corresponding_author_checked_after_the_run_deadline(self):
+        papers = [dict(PAPER), dict(ARXIV_PAPER)]
+        with patch("biorxiv_digest.http_bytes") as fetch, redirect_stdout(io.StringIO()) as out:
+            annotate(papers, deadline=0)
+        fetch.assert_not_called()
+        self.sleep.assert_not_called()
+        self.assertEqual([p["_aff_status"] for p in papers], ["corresponding_only", "unavailable"])
+        self.assertIn("The run reached its 5-hour limit; 2 paper(s) were checked against the corresponding "
+                      "author only", out.getvalue())
 
 
 class AbstractTests(unittest.TestCase):

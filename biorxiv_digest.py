@@ -35,6 +35,8 @@ CROSSREF = "https://api.crossref.org/works/"
 ARXIV_OAI = "https://oaipmh.arxiv.org/oai"
 OAI = "{http://www.openarchives.org/OAI/2.0/}"
 RAW = "{http://arxiv.org/OAI/arXivRaw/}"
+# GitHub stops a job after 6 hours, losing its email; after 5 the run stops checking and sends what it has.
+RUN_BUDGET_SECONDS = 5 * 60 * 60
 # bioRxiv papers posted this many days ago or less are only emailed once bioRxiv's website shows them.
 BIORXIV_CHECK_DAYS = 7
 BIORXIV_CHECK_ROUNDS = 10
@@ -297,29 +299,30 @@ def biorxiv_shows(p):
     return urlparse(landed).path == urlparse(link).path
 
 
-def biorxiv_held(papers, today):
+def biorxiv_held(papers, today, deadline=float("inf")):
     """The papers to leave for a later email because bioRxiv's website doesn't show them yet.
 
     bioRxiv puts papers on its website one by one, up to several days after its API lists them,
     so every paper posted in the last BIORXIV_CHECK_DAYS days is checked; older ones go out
     unchecked. bioRxiv's website turns away many requests from GitHub's servers (429), in
     bursts, so each paper gets one try a round, and the rounds repeat, up to BIORXIV_CHECK_ROUNDS
-    of them, until every paper is answered. A paper still unanswered goes out too, marked so the
-    email says so.
+    of them, until every paper is answered or time.monotonic() passes `deadline`. A paper still
+    unanswered goes out too, marked so the email says so.
     """
     recent = (today - timedelta(days=BIORXIV_CHECK_DAYS)).isoformat()
     pending, shown = [p for p in papers if p.get("date", "") >= recent], {}
     for _ in range(BIORXIV_CHECK_ROUNDS):
         unanswered = []
         for p in pending:
-            answer = biorxiv_shows(p)
+            answer = biorxiv_shows(p) if time.monotonic() < deadline else None
             if answer is None:
                 unanswered.append(p)
             else:
                 shown[version_id(p)] = answer
-            time.sleep(BIORXIV_CHECK_PAUSE)
+            if time.monotonic() < deadline:
+                time.sleep(BIORXIV_CHECK_PAUSE)
         pending = unanswered
-        if not pending:
+        if not pending or time.monotonic() >= deadline:
             break
     for p in pending:
         p["_link_unchecked"] = True
@@ -570,13 +573,13 @@ def arxiv_affiliations(paper):
     return ([text] if AFFILIATION_WORDS.search(text) or institution_labels([text]) else []), []
 
 
-def affiliation_lookup(paper):
+def affiliation_lookup(paper, online=True):
     corresponding = str(paper.get("author_corresponding_institution") or "")
     # bioRxiv rate-limits its XML heavily, so it is only asked when Crossref has nothing. arXiv
     # has neither, nor a corresponding institution, but most of its papers' HTML versions list affiliations.
     sources = ((arxiv_affiliations,) if paper.get("server") == "arXiv"
                else (crossref_affiliations, biorxiv_affiliations))
-    for source in sources:
+    for source in sources if online else ():
         try:
             affiliations, explicit = source(paper)
         except (ET.ParseError, HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError,
@@ -591,17 +594,25 @@ def affiliation_lookup(paper):
     return institutions, departments, status
 
 
-def annotate(papers):
-    # One lookup at a time, with no overall time limit: for bioRxiv at most 5 a second, as
-    # Crossref asks of clients without an API key, and for arXiv one every 15 seconds, as
-    # arxiv.org asks, so a day with many arXiv papers simply takes longer.
+def annotate(papers, deadline=float("inf")):
+    # One lookup at a time: for bioRxiv at most 5 a second, as Crossref asks of clients without an
+    # API key, and for arXiv one every 15 seconds, as arxiv.org asks, so a day with many arXiv
+    # papers simply takes longer. Only once time.monotonic() passes `deadline` (the run's own
+    # limit) are the papers left checked against the corresponding author alone.
+    late = 0
     for paper in papers:
+        online = time.monotonic() < deadline
+        late += not online
         try:
-            uni, dept, status = affiliation_lookup(paper)
+            uni, dept, status = affiliation_lookup(paper, online)
         except Exception:
             uni, dept, status = [], [], "unavailable"
         paper["_uni"], paper["_dept"], paper["_aff_status"] = uni, dept, status
-        time.sleep(ARXIV_CRAWL_DELAY if paper.get("server") == "arXiv" else 0.2)
+        if online:
+            time.sleep(ARXIV_CRAWL_DELAY if paper.get("server") == "arXiv" else 0.2)
+    if late:
+        print(f"The run reached its {RUN_BUDGET_SECONDS // 3600}-hour limit; "
+              f"{late} paper(s) were checked against the corresponding author only")
 
 
 class StripMarkup(HTMLParser):
@@ -692,9 +703,10 @@ def html_entry(p):
 
 
 def digest_message(today, start, new, revised, related, older, checked_at, sunday,
-                   arxiv=None, arxiv_start=None, arxiv_error=None, held=()):
+                   arxiv=None, arxiv_start=None, arxiv_error=None, held=(), out_of_time=False):
     """The email. `arxiv` maps ARXIV_GROUPS to papers; `arxiv_error` says why arXiv couldn't be checked;
-    `held` are bioRxiv papers left for a later email because bioRxiv's website doesn't show them yet."""
+    `held` are bioRxiv papers left for a later email because bioRxiv's website doesn't show them yet;
+    `out_of_time` says the run reached RUN_BUDGET_SECONDS before checking everything."""
     arxiv = {name: list((arxiv or {}).get(name, [])) for name in ARXIV_GROUPS}
     # All groups are newly unreported DOI/version pairs, including historical additions.
     biorxiv_papers = new + revised + related + older
@@ -735,6 +747,8 @@ def digest_message(today, start, new, revised, related, older, checked_at, sunda
                   if held else [])
     link_notes += ([f"{unchecked} bioRxiv paper(s) couldn't be checked on bioRxiv's website, so their links may not "
                     "work for a day or two."] if unchecked else [])
+    link_notes += ([f"This run reached its {RUN_BUDGET_SECONDS // 3600}-hour limit, so it stopped checking and sent "
+                    "what it had; papers it didn't get to are marked as not fully checked."] if out_of_time else [])
     header = [
         heading,
         "",
@@ -821,6 +835,8 @@ def main(argv=None):
     cli.add_argument("--start", help="Optional earlier posting date for manual backfill (YYYY-MM-DD)")
     args = cli.parse_args(argv)
 
+    # After this the run stops checking and sends what it has, well before GitHub's 6-hour limit.
+    deadline = time.monotonic() + RUN_BUDGET_SECONDS
     checked_at = datetime.now(LONDON)
     today = checked_at.date()
     state = state_read()
@@ -839,7 +855,7 @@ def main(argv=None):
     related_records = {ident: p for ident, p in related_records.items() if ident not in delivered}
     # bioRxiv's API can list papers days before its website shows them, so those wait for a later
     # email until their links work.
-    held = biorxiv_held(list(primary.values()) + list(related_records.values()), today)
+    held = biorxiv_held(list(primary.values()) + list(related_records.values()), today, deadline)
     held_ids = {version_id(p) for p in held}
     primary = {ident: p for ident, p in primary.items() if ident not in held_ids}
     related_records = {ident: p for ident, p in related_records.items() if ident not in held_ids}
@@ -865,6 +881,8 @@ def main(argv=None):
     print(f"Checking arXiv {arxiv_begin} through {today}")
     arxiv_error = None
     try:
+        if time.monotonic() >= deadline:
+            raise RuntimeError(f"the run reached its {RUN_BUDGET_SECONDS // 3600}-hour limit first")
         found = arxiv_candidates(arxiv_begin, today, arxiv_monitoring_start - timedelta(days=ARXIV_ANNOUNCE_DAYS))
     except Exception as exc:
         # Don't hold up bioRxiv's papers; arXiv's are caught up after its next successful check.
@@ -875,12 +893,12 @@ def main(argv=None):
     announced = sum((groups[name] for name in ("new", "revised", "related", "older")), [])
     announced += sum((arxiv[name] for name in ARXIV_GROUPS), [])
     if not args.no_affiliations:
-        annotate(announced)
+        annotate(announced, deadline)
     print("Found:", {group: len(items) for group, items in groups.items()},
           "arXiv:", {group: len(items) for group, items in arxiv.items()})
     msg = digest_message(today, begin, groups["new"], groups["revised"], groups["related"], groups["older"],
                          checked_at, weekly, arxiv=arxiv, arxiv_start=arxiv_begin, arxiv_error=arxiv_error,
-                         held=held)
+                         held=held, out_of_time=time.monotonic() >= deadline)
     if args.dry_run:
         print(msg.get_body(preferencelist=("plain",)).get_content())
         return
