@@ -36,6 +36,8 @@ ARXIV_OAI = "https://oaipmh.arxiv.org/oai"
 OAI = "{http://www.openarchives.org/OAI/2.0/}"
 RAW = "{http://arxiv.org/OAI/arXivRaw/}"
 LOOKUP_BUDGET_SECONDS = 15 * 60
+# arXiv's affiliation lookups have their own budget: at 15 seconds a paper, 45 minutes covers about 170.
+ARXIV_LOOKUP_BUDGET_SECONDS = 45 * 60
 # bioRxiv papers posted this many days ago or less are only emailed once bioRxiv's website shows them.
 BIORXIV_CHECK_DAYS = 7
 BIORXIV_CHECK_BUDGET_SECONDS = 15 * 60
@@ -596,22 +598,28 @@ def affiliation_lookup(paper, online=True):
 
 def annotate(papers):
     # One lookup at a time: for bioRxiv at most 5 a second, as Crossref asks of clients without an
-    # API key, and for arXiv one every 15 seconds, as arxiv.org asks. Once the time budget is spent
-    # only the corresponding-author institution is checked, so an outage can't hold up the email.
-    deadline, offline = time.monotonic() + LOOKUP_BUDGET_SECONDS, 0
+    # API key, and for arXiv one every 15 seconds, as arxiv.org asks. Each server's lookups get
+    # their own time budget from their first paper; once it's spent only the corresponding-author
+    # institution is checked, so an outage can't hold up the email.
+    deadlines, offline = {}, {}
     for paper in papers:
+        server = paper.get("server") or "bioRxiv"
+        budget = ARXIV_LOOKUP_BUDGET_SECONDS if server == "arXiv" else LOOKUP_BUDGET_SECONDS
+        deadline = deadlines.setdefault(server, time.monotonic() + budget)
         online = time.monotonic() < deadline
-        offline += not online
+        offline[server] = offline.get(server, 0) + (not online)
         try:
             uni, dept, status = affiliation_lookup(paper, online)
         except Exception:
             uni, dept, status = [], [], "unavailable"
         paper["_uni"], paper["_dept"], paper["_aff_status"] = uni, dept, status
         if online:
-            time.sleep(ARXIV_CRAWL_DELAY if paper.get("server") == "arXiv" else 0.2)
-    if offline:
-        print(f"Affiliation lookups hit the {LOOKUP_BUDGET_SECONDS // 60}-minute limit; "
-              f"{offline} paper(s) were checked against the corresponding author only")
+            time.sleep(ARXIV_CRAWL_DELAY if server == "arXiv" else 0.2)
+    for server, count in offline.items():
+        if count:
+            budget = ARXIV_LOOKUP_BUDGET_SECONDS if server == "arXiv" else LOOKUP_BUDGET_SECONDS
+            print(f"{server} affiliation lookups hit their {budget // 60}-minute limit; "
+                  f"{count} paper(s) were checked against the corresponding author only")
 
 
 class StripMarkup(HTMLParser):
