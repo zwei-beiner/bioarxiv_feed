@@ -26,5 +26,8 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Install pypdf, for the PDF affiliation tests
+        run: python -m pip install pypdf==7.2.0
+
       - name: Run the offline tests
         run: python -m unittest -v

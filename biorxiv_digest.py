@@ -13,6 +13,7 @@ from email.message import EmailMessage
 from email.utils import parsedate_to_datetime
 from html import escape
 from html.parser import HTMLParser
+import io
 import json
 import os
 from pathlib import Path
@@ -113,6 +114,8 @@ INSTITUTIONS = {
     "Microsoft Research": (r"\bmicrosoft\s+(?:research|ai\s+for\s+science)\b",),
     "Arc Institute": (r"\barc\s+institute\b",),
     "Institute for Protein Design": (r"\binstitute\s+for\s+protein\s+design\b",),
+    # The Simons Foundation's institute, not Flatiron Health, an oncology-data company.
+    "Flatiron Institute": (r"\bflatiron\s+institute\b",),
 }
 BROAD_NAME = re.compile(r"\bbroad\s+institute\s+of\s+(?:mit\s+and\s+harvard|harvard\s+and\s+mit)\b", re.I)
 DEPARTMENTS = {
@@ -573,11 +576,44 @@ def arxiv_affiliations(paper):
     return ([text] if AFFILIATION_WORDS.search(text) or institution_labels([text]) else []), []
 
 
+def pdf_front_matter(text):
+    """The title block of a PDF's first page, up to its abstract or introduction, and any footnote
+    lines on that page naming affiliations; not the paper's text, which can name other institutions."""
+    head = re.split(r"\n\s*(?:abstract|introduction|summary)\b", text, maxsplit=1, flags=re.I)[0][:3000]
+    notes = [line for line in text[len(head):].splitlines()
+             if re.match(r"\s*[\d*†‡§¶]", line) and AFFILIATION_WORDS.search(line)]
+    # PDFs run footnote marks into the next word ("1Department of ..."), which would hide it.
+    front = re.sub(r"(?<![\w.])([\d*†‡§¶]+)(?=[A-Za-z])", r"\1 ", " ".join([head] + notes))
+    return " ".join(front.split())
+
+
+def arxiv_pdf_affiliations(paper):
+    """Author affiliations from the first page of the paper's PDF on arxiv.org.
+
+    For papers without an HTML version (arXiv makes those only from LaTeX, so not for papers
+    written in Word, say) or whose HTML author list gives none. Reading PDFs needs pypdf; without
+    it this finds nothing.
+    """
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        return [], []
+    time.sleep(ARXIV_CRAWL_DELAY)  # this always follows a request for the HTML version
+    pdf = http_bytes(arxiv_url(paper, "pdf"), timeout=60, max_size=50_000_000)
+    try:
+        text = PdfReader(io.BytesIO(pdf)).pages[0].extract_text() or ""
+    except Exception:  # pypdf has many error types, and a broken PDF just has no affiliations to read
+        return [], []
+    front = pdf_front_matter(text)
+    return ([front] if AFFILIATION_WORDS.search(front) or institution_labels([front]) else []), []
+
+
 def affiliation_lookup(paper, online=True):
     corresponding = str(paper.get("author_corresponding_institution") or "")
     # bioRxiv rate-limits its XML heavily, so it is only asked when Crossref has nothing. arXiv
-    # has neither, nor a corresponding institution, but most of its papers' HTML versions list affiliations.
-    sources = ((arxiv_affiliations,) if paper.get("server") == "arXiv"
+    # has neither, nor a corresponding institution, but its papers list affiliations in their HTML
+    # version or, failing that, on the first page of their PDF.
+    sources = ((arxiv_affiliations, arxiv_pdf_affiliations) if paper.get("server") == "arXiv"
                else (crossref_affiliations, biorxiv_affiliations))
     for source in sources if online else ():
         try:

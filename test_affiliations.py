@@ -4,16 +4,38 @@ Run every test with: python -m unittest
 """
 from contextlib import redirect_stdout
 from datetime import date, datetime
+import importlib.util
 import io
 import json
+import sys
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
 from biorxiv_digest import (
     LONDON, abstract, affiliation_lookup, annotate, article_link,
-    department_labels, digest_message, institution_labels, jats_affiliations,
+    department_labels, digest_message, institution_labels, jats_affiliations, pdf_front_matter,
 )
+
+HAVE_PYPDF = importlib.util.find_spec("pypdf") is not None
+
+
+def tiny_pdf(*lines):
+    """A one-page PDF with these lines of text, as a word processor might save it."""
+    text = "BT /F1 11 Tf 72 720 Td 14 TL " + " ".join(f"({line}) Tj T*" for line in lines) + " ET"
+    objects = ["<< /Type /Catalog /Pages 2 0 R >>", "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+               "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> "
+               "/Contents 5 0 R >>",
+               "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+               f"<< /Length {len(text)} >>\nstream\n{text}\nendstream"]
+    pdf, offsets = "%PDF-1.4\n", []
+    for number, body in enumerate(objects, 1):
+        offsets.append(len(pdf))
+        pdf += f"{number} 0 obj\n{body}\nendobj\n"
+    xref = len(pdf)
+    pdf += (f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n" + "".join(f"{o:010d} 00000 n \n" for o in offsets)
+            + f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n")
+    return pdf.encode("latin-1")
 
 PAPER = {
     "doi": "10.1101/2026.10.29.123456", "version": "2",
@@ -82,10 +104,11 @@ class InstitutionTests(unittest.TestCase):
             "The Francis Crick Institute", "Google DeepMind", "Isomorphic Labs, London, United Kingdom",
             "Microsoft Research AI for Science", "Arc Institute, Palo Alto, CA",
             "Institute for Protein Design, University of Washington, Seattle, WA",
+            "Center for Computational Biology, Flatiron Institute, New York, NY",
         ]), ["Cambridge", "Oxford", "Harvard", "MIT", "Yale", "Princeton", "Stanford", "Caltech",
              "Broad Institute", "Kempner Institute", "ETH Zurich", "EMBL", "Max Planck", "Weizmann Institute",
              "Sanger Institute", "MRC LMB", "Francis Crick Institute", "DeepMind", "Isomorphic Labs",
-             "Microsoft Research", "Arc Institute", "Institute for Protein Design"])
+             "Microsoft Research", "Arc Institute", "Institute for Protein Design", "Flatiron Institute"])
 
     def test_spelling_variants(self):
         cases = {
@@ -117,7 +140,8 @@ class InstitutionTests(unittest.TestCase):
                      "MRC Laboratory of Medical Sciences, London, UK",
                      "Laboratory of Molecular Biology, National Cancer Institute, Bethesda, MD, USA",
                      "ARC Centre of Excellence in Synthetic Biology, Macquarie University, Sydney, Australia",
-                     "Microsoft Corporation, Redmond, WA, USA"):
+                     "Microsoft Corporation, Redmond, WA, USA",
+                     "Flatiron Health, New York, NY, USA"):
             with self.subTest(text):
                 self.assertEqual(institution_labels([text]), [])
 
@@ -222,16 +246,17 @@ class AffiliationLookupTests(unittest.TestCase):
 
 
 class ArxivAffiliationTests(unittest.TestCase):
-    def lookup(self, html=ARXIV_HTML):
-        """affiliation_lookup for an arXiv paper with arxiv.org faked; the response may be an exception to raise."""
+    def lookup(self, html=ARXIV_HTML, pdf=b"not a PDF"):
+        """affiliation_lookup for an arXiv paper with arxiv.org faked; a response may be an exception to raise."""
         self.fetched = []
 
         def fetch(url, **_):
             self.fetched.append(url)
-            if isinstance(html, Exception):
-                raise html
-            return html
-        with patch("biorxiv_digest.http_bytes", fetch):
+            response = pdf if "/pdf/" in url else html
+            if isinstance(response, Exception):
+                raise response
+            return response
+        with patch("biorxiv_digest.http_bytes", fetch), patch("biorxiv_digest.time.sleep") as self.sleep:
             return affiliation_lookup(dict(ARXIV_PAPER))
 
     def test_reads_only_the_author_list_of_the_html_version(self):
@@ -246,8 +271,47 @@ class ArxivAffiliationTests(unittest.TestCase):
         names_only = b'<div class="ltx_authors">Ada Lovelace, Alan Turing. Correspondence to ada@example.com</div>'
         self.assertEqual(self.lookup(names_only), ([], [], "unavailable"))
 
-    def test_paper_without_an_html_version_is_unavailable(self):
+    def test_paper_without_an_html_version_or_readable_pdf_is_unavailable(self):
         self.assertEqual(self.lookup(HTTPError(ARXIV_HTML_URL, 404, "not found", {}, None)), ([], [], "unavailable"))
+
+    @unittest.skipUnless(HAVE_PYPDF, "reading PDFs needs pypdf")
+    def test_paper_without_an_html_version_falls_back_to_its_pdf(self):
+        # As for arXiv 2612.06250 on 4 December 2026, written in Word: no HTML version, affiliations in the PDF.
+        pdf = tiny_pdf("A conservative scheme for the Nernst-Planck-Poisson equations", "Zakharov A.V.1,2",
+                       "1Department of Mathematics, University of Oxford, UK", "2Kazan state medical university",
+                       "Abstract. We compare with a method from Stanford University.")
+        self.assertEqual(self.lookup(HTTPError(ARXIV_HTML_URL, 404, "not found", {}, None), pdf),
+                         (["Oxford"], ["Mathematics"], "full"))
+        self.assertEqual(self.fetched, [ARXIV_HTML_URL, "https://arxiv.org/pdf/2611.27058v1"])
+        self.sleep.assert_called_once_with(15)  # arxiv.org asks for 15 seconds between requests
+
+    def test_without_pypdf_there_is_no_pdf_fallback(self):
+        with patch.dict(sys.modules, {"pypdf": None}):
+            self.assertEqual(self.lookup(HTTPError(ARXIV_HTML_URL, 404, "not found", {}, None)),
+                             ([], [], "unavailable"))
+        self.assertEqual(self.fetched, [ARXIV_HTML_URL])
+
+
+class PdfFrontMatterTests(unittest.TestCase):
+    def test_stops_at_the_abstract(self):
+        text = ("A conservative scheme for the Nernst-Planck-Poisson \nequations \nZakharov A.V.1,2 \n"
+                "1Kazan federal university, Kazan, Russia \n2 Kazan state medical university, Kazan, Russia \n \n"
+                "Abstract. In this work a numerical electrodiffusion model has been created.")
+        front = pdf_front_matter(text)
+        self.assertIn("1 Kazan federal university, Kazan, Russia 2 Kazan state medical university", front)
+        self.assertNotIn("electrodiffusion", front)
+
+    def test_keeps_affiliation_footnotes_but_not_the_paper(self):
+        text = ("Protein design with diffusion\nAda Lovelace 1 Alan Turing 2\nAbstract\n"
+                "We use data from the Wellcome Sanger Institute.\n1 Introduction\nProteins fold.\n"
+                "1Department of Statistics, University of Oxford, UK. 2Google DeepMind, London.\n")
+        front = pdf_front_matter(text)
+        self.assertEqual((institution_labels([front]), department_labels([front])),
+                         (["Oxford", "DeepMind"], ["Statistics"]))
+
+    def test_footnote_marks_dont_hide_the_word_after_them(self):
+        front = pdf_front_matter("Title\nA. Author1\n1University of Cambridge, 2Department of Physics\nAbstract")
+        self.assertEqual((institution_labels([front]), department_labels([front])), (["Cambridge"], ["Physics"]))
 
 
 class AnnotateTests(unittest.TestCase):

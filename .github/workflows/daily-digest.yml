@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install pypdf, for reading affiliations from arXiv PDFs
+        run: python -m pip install pypdf==7.2.0
+
       - name: Send the single consolidated digest
         env:
           SMTP_USER: ${{ secrets.SMTP_USER }}
