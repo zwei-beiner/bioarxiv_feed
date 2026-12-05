@@ -500,19 +500,12 @@ class EmailTests(unittest.TestCase):
         self.assertNotIn("arXiv: New submissions", plain)
         self.assertIn("bioRxiv: New submissions (1)", plain)
 
-    def test_unchecked_biorxiv_links_get_one_line_in_the_header(self):
-        unchecked = [dict(PAPER, title=f"Unchecked {n}", _link_unchecked=True) for n in range(3)]
-        _, plain, html = render(new=unchecked + [dict(PAPER, title="Checked paper")])
-        line = ("bioRxiv's website refuses automated checks, so links to 3 new bioRxiv paper(s) may not open for "
-                "a day or two.")
-        self.assertEqual((plain.count(line), html.count(escape(line))), (1, 1))
-        self.assertNotIn("couldn't be checked for this paper", plain + html)
-
     def test_the_queue_gets_one_line_in_the_header(self):
-        queued = [(PAPER, "affiliations"), (PAPER, "not_shown"), (ARXIV_PAPER, "affiliations")]
+        queued = [(PAPER, "affiliations"), (PAPER, "not_shown"), (PAPER, "link"), (ARXIV_PAPER, "affiliations")]
         _, plain, html = render(new=[PAPER], queued=queued)
-        line = ("3 paper(s) wait in the queue to be checked again for a later email: 1 not on bioRxiv's website "
-                "yet, 2 whose affiliations couldn't be looked up.")
+        line = ("4 paper(s) wait in the queue to be checked again for a later email: 1 not on bioRxiv's website "
+                "yet, 1 posted on bioRxiv less than 3 days ago, whose links couldn't be checked, 2 whose "
+                "affiliations couldn't be looked up.")
         self.assertEqual((plain.count(line), html.count(escape(line))), (1, 1))
 
     def test_paper_metadata_is_escaped_in_html(self):

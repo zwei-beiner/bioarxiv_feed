@@ -258,7 +258,7 @@ class BiorxivWebsiteTests(unittest.TestCase):
             return answer
         with patch.object(bd, "biorxiv_shows", side_effect=shows), patch.object(bd.time, "sleep") as self.sleep, \
                 redirect_stdout(io.StringIO()) as out:
-            held = bd.biorxiv_held(papers, deadline)
+            held = bd.biorxiv_held(papers, date(2026, 11, 17), deadline)
         titles = {bd.version_id(p): p["title"] for p in papers}
         return {titles[ident]: reason for ident, reason in held.items()}, checked, out.getvalue()
 
@@ -268,14 +268,14 @@ class BiorxivWebsiteTests(unittest.TestCase):
         self.assertEqual(held, {"Paper 2": "not_shown"})
         self.assertEqual(checked, ["Paper 1", "Paper 2", "Paper 1", "Paper 2", "Paper 2"])
         self.assertEqual(self.sleep.call_count, 5)
-        self.assertFalse(any("_link_unchecked" in p for p in papers))
 
     def test_gives_up_after_ten_rounds(self):
         papers = [paper(1)]
         held, checked, log = self.held(papers, {"Paper 1": None})
         self.assertEqual(len(checked), bd.BIORXIV_CHECK_ROUNDS)
         self.assertEqual(held, {"Paper 1": "link"})  # queued, to be checked again next run
-        self.assertIn("1 queued for a later run, 1 couldn't be checked", log)
+        self.assertIn("1 queued for a later run, 1 couldn't be checked (0 of them posted at least 3 days ago, so sent)",
+                      log)
 
     def test_each_paper_waits_until_the_website_shows_it(self):
         # As on 27 November 2026, when one paper from a day was on the website and another wasn't.
@@ -293,10 +293,22 @@ class BiorxivWebsiteTests(unittest.TestCase):
         papers = [paper(1), paper(2), paper(3)]
         challenge = HTTPError(self.LINK, 403, "Forbidden", {"cf-mitigated": "challenge"}, None)
         held, checked, log = self.held(papers, {"Paper 1": challenge})
-        # No later check could succeed either, so they go out, marked for a line in the email.
-        self.assertEqual((held, checked), ({}, ["Paper 1"]))
-        self.assertTrue(all(p["_link_unchecked"] for p in papers))
+        self.assertEqual((held, checked), ({"Paper 1": "link", "Paper 2": "link", "Paper 3": "link"}, ["Paper 1"]))
         self.assertIn("challenging automated requests (HTTP 403), so links weren't checked", log)
+
+    def test_papers_that_cant_be_checked_wait_three_days_after_posting(self):
+        # By then nearly every paper could be opened, in the runs where the check still worked
+        # (on 2 and 3 December 2026, all 152).
+        papers = [paper(1, posted="2026-11-15"), paper(2, posted="2026-11-14"), paper(3, posted="2026-09-01")]
+        challenge = HTTPError(self.LINK, 403, "Forbidden", {"cf-mitigated": "challenge"}, None)
+        held, _, log = self.held(papers, {"Paper 1": challenge})
+        self.assertEqual(held, {"Paper 1": "link"})
+        self.assertIn("1 queued for a later run, 3 couldn't be checked (2 of them posted at least 3 days ago, so sent)",
+                      log)
+
+    def test_no_wait_when_switched_off(self):
+        with patch.object(bd, "BIORXIV_WAIT_DAYS", 0):
+            self.assertEqual(self.held([paper(1)], {"Paper 1": None})[0], {})
 
     def test_stops_checking_at_the_run_deadline(self):
         papers = [paper(1), paper(2)]
@@ -534,6 +546,7 @@ class DailyRunTests(unittest.TestCase):
             "delivered": {bd.version_id(SEEN): "2026-11-10"},
             "last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-02"}))
         self.get_candidates = MagicMock(return_value=({}, {}))
+        self.real_biorxiv_held = bd.biorxiv_held
         self.biorxiv_held = MagicMock(return_value={})
         self.arxiv_candidates = MagicMock(return_value={})
         self.send = MagicMock()
@@ -641,6 +654,24 @@ class DailyRunTests(unittest.TestCase):
                                                                      "since": "2026-11-17"}})
         self.assertNotIn("biorxiv_through", state)
 
+    def test_papers_wait_three_days_while_biorxivs_website_cant_be_checked(self):
+        self.biorxiv_held.side_effect = self.real_biorxiv_held
+        challenge = HTTPError("https://www.biorxiv.org/", 403, "Forbidden", {"cf-mitigated": "challenge"}, None)
+        self.addCleanup(challenge.close)
+        self.offer([paper(1), paper(2, posted="2026-11-14")])
+        with patch.object(bd, "biorxiv_shows", side_effect=challenge):
+            self.run_digest()
+            _, body = self.sent()
+            self.assertIn("Paper 2", body)
+            self.assertNotIn("Paper 1", body)
+            self.assertEqual(self.state()["queue"][bd.version_id(paper(1))]["reason"], "link")
+            # Three days after posting it goes out, as new.
+            self.send.reset_mock()
+            self.offer()
+            self.run_digest(now=(2026, 11, 20, 17, 5))
+        self.assertIn("bioRxiv: New submissions (1)", self.sent()[1])
+        self.assertEqual(self.state()["queue"], {})
+
     def test_queued_papers_are_checked_again_and_sent_however_old(self):
         # Paper 2 is older than any run's window on bioRxiv's API, so only the queue still has it.
         queued = {"paper": paper(2, posted="2026-10-01"), "reason": "affiliations", "since": "2026-10-01"}
@@ -717,7 +748,7 @@ class DailyRunTests(unittest.TestCase):
         self.assertIn("arXiv check FAILED (RuntimeError: the run reached its 0-hour limit first)", body)
         self.arxiv_candidates.assert_not_called()
         self.assertEqual([c.args[1] for c in self.lookup.call_args_list], [False, False])
-        self.assertLessEqual(self.biorxiv_held.call_args.args[1], bd.time.monotonic())  # the link check's deadline
+        self.assertLessEqual(self.biorxiv_held.call_args.args[2], bd.time.monotonic())  # the link check's deadline
         state = self.state()
         self.assertEqual(sorted(state["queue"]), sorted(bd.version_id(p) for p in (paper(1), paper(2))))
         self.assertNotIn(bd.version_id(paper(1)), state["delivered"])

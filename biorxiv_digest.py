@@ -38,10 +38,13 @@ OAI = "{http://www.openarchives.org/OAI/2.0/}"
 RAW = "{http://arxiv.org/OAI/arXivRaw/}"
 # GitHub stops a job after 6 hours, losing its email; after 5 the run stops checking and sends what it has.
 RUN_BUDGET_SECONDS = 5 * 60 * 60
+# When bioRxiv's website can't be checked, a paper waits this long after posting, by when nearly all can be opened
+# (0 sends them at once).
+BIORXIV_WAIT_DAYS = 3
 # Why a paper waits in the queue (state.json's "queue") for a later run to check it again, as the email puts it.
 QUEUE_REASONS = {
     "not_shown": "not on bioRxiv's website yet",
-    "link": "whose bioRxiv link couldn't be checked",
+    "link": f"posted on bioRxiv less than {BIORXIV_WAIT_DAYS} days ago, whose links couldn't be checked",
     "affiliations": "whose affiliations couldn't be looked up",
 }
 BIORXIV_CHECK_ROUNDS = 10
@@ -310,7 +313,7 @@ def biorxiv_shows(p):
     return urlparse(landed).path == urlparse(link).path
 
 
-def biorxiv_held(papers, deadline=float("inf")):
+def biorxiv_held(papers, today, deadline=float("inf")):
     """The bioRxiv papers to queue for a later run, as {version id: QUEUE_REASONS key}, because
     bioRxiv's website doesn't show them yet or couldn't be asked about them this run.
 
@@ -318,8 +321,9 @@ def biorxiv_held(papers, deadline=float("inf")):
     Its website turns away many requests from GitHub's servers (429), in bursts, so each paper
     gets one try a round, and the rounds repeat, up to BIORXIV_CHECK_ROUNDS of them, until every
     paper is answered or time.monotonic() passes `deadline`. When the website challenges automated
-    requests altogether (403), as it has since about 4 December 2026, no later check could
-    succeed either, so the papers left aren't queued but marked, for one line in the email.
+    requests altogether (403), as it has since about 4 December 2026, checking stops at once.
+    Papers left unanswered wait until BIORXIV_WAIT_DAYS after posting, by when nearly all can
+    be opened.
     """
     pending, shown, challenged = list(papers), {}, False
     for _ in range(BIORXIV_CHECK_ROUNDS):
@@ -340,16 +344,15 @@ def biorxiv_held(papers, deadline=float("inf")):
         if not pending or challenged or time.monotonic() >= deadline:
             break
     held = {version_id(p): "not_shown" for p in papers if shown.get(version_id(p)) is False}
-    for p in pending:
-        if challenged:
-            p["_link_unchecked"] = True
-        else:
-            held[version_id(p)] = "link"
+    settled = (today - timedelta(days=BIORXIV_WAIT_DAYS)).isoformat()
+    held.update({version_id(p): "link" for p in pending if p.get("date", "") > settled})
     if challenged:
         print("bioRxiv's website is challenging automated requests (HTTP 403), so links weren't checked")
     if shown or pending:
         print(f"bioRxiv's website shows {sum(shown.values())} of {len(shown) + len(pending)} papers; "
-              f"{len(held)} queued for a later run, {len(pending)} couldn't be checked")
+              f"{len(held)} queued for a later run, {len(pending)} couldn't be checked "
+              f"({len(pending) - sum(reason == 'link' for reason in held.values())} of them posted at least "
+              f"{BIORXIV_WAIT_DAYS} days ago, so sent)")
     return held
 
 
@@ -803,13 +806,10 @@ def digest_message(today, start, new, revised, related, older, checked_at, sunda
     unsure = sum(p.get("_aff_status") == "unavailable" for p in all_papers)
     arxiv_checked = (f"arXiv check FAILED ({arxiv_error}); its papers will come after its next successful check."
                      if arxiv_error else f"arXiv announcement dates checked: {arxiv_start or today} to {today}")
-    unchecked = sum(bool(p.get("_link_unchecked")) for p in biorxiv_papers)
     reasons = [QUEUE_REASONS[reason] for _, reason in queued]
     link_notes = ([f"{len(queued)} paper(s) wait in the queue to be checked again for a later email: "
                    + ", ".join(f"{reasons.count(r)} {r}" for r in QUEUE_REASONS.values() if r in reasons) + "."]
                   if queued else [])
-    link_notes += ([f"bioRxiv's website refuses automated checks, so links to {unchecked} new bioRxiv paper(s) may "
-                    "not open for a day or two."] if unchecked else [])
     link_notes += ([f"This run reached its {RUN_BUDGET_SECONDS // 3600}-hour limit, so it stopped checking and sent "
                     "what it had; papers it didn't get to wait in the queue."] if out_of_time else [])
     header = [
@@ -925,10 +925,10 @@ def main(argv=None):
     primary = {ident: p for ident, p in primary.items() if ident not in delivered}
     related_records = {ident: p for ident, p in related_records.items() if ident not in delivered}
     # bioRxiv's API can list papers days before its website shows them, so those wait in the
-    # queue until their links work.
+    # queue until their links work, or, when the website can't be checked, for BIORXIV_WAIT_DAYS.
     candidates = {**primary, **related_records}
     waiting = {ident: (candidates[ident], reason)
-               for ident, reason in biorxiv_held(candidates.values(), deadline).items()}
+               for ident, reason in biorxiv_held(candidates.values(), today, deadline).items()}
     primary = {ident: p for ident, p in primary.items() if ident not in waiting}
     related_records = {ident: p for ident, p in related_records.items() if ident not in waiting}
 
