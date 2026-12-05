@@ -290,12 +290,16 @@ def biorxiv_shows(p):
     """Whether bioRxiv's website shows this paper version yet, or None if one try couldn't tell.
 
     bioRxiv's API and Crossref can list a paper days before its page appears; until then the
-    paper's link redirects to an empty page at /node/.
+    paper's link redirects to an empty page at /node/. Raises HTTPError 403 when bioRxiv's website
+    challenges automated requests altogether, as it has done for every one since about 4 December
+    2026, so that the caller can stop asking.
     """
     link = article_link(p)
     try:
         _, landed = http_bytes(link, timeout=30, max_size=8_000_000, final_url=True, attempts=1)
     except HTTPError as exc:
+        if exc.code == 403:
+            raise
         return False if exc.code == 404 else None
     except (URLError, TimeoutError, OSError, ValueError, RuntimeError):
         return None
@@ -309,27 +313,34 @@ def biorxiv_held(papers, today, deadline=float("inf")):
     so every paper posted in the last BIORXIV_CHECK_DAYS days is checked; older ones go out
     unchecked. bioRxiv's website turns away many requests from GitHub's servers (429), in
     bursts, so each paper gets one try a round, and the rounds repeat, up to BIORXIV_CHECK_ROUNDS
-    of them, until every paper is answered or time.monotonic() passes `deadline`. A paper still
-    unanswered goes out too, marked so the email says so.
+    of them, until every paper is answered or time.monotonic() passes `deadline`. When the
+    website challenges automated requests altogether (403), checking stops at once. Papers left
+    unanswered go out straight away, marked so the email can count them in one line.
     """
     recent = (today - timedelta(days=BIORXIV_CHECK_DAYS)).isoformat()
-    pending, shown = [p for p in papers if p.get("date", "") >= recent], {}
+    pending, shown, challenged = [p for p in papers if p.get("date", "") >= recent], {}, False
     for _ in range(BIORXIV_CHECK_ROUNDS):
         unanswered = []
         for p in pending:
-            answer = biorxiv_shows(p) if time.monotonic() < deadline else None
+            answer = None
+            if time.monotonic() < deadline and not challenged:
+                try:
+                    answer = biorxiv_shows(p)
+                except HTTPError:
+                    challenged = True
+                time.sleep(BIORXIV_CHECK_PAUSE)
             if answer is None:
                 unanswered.append(p)
             else:
                 shown[version_id(p)] = answer
-            if time.monotonic() < deadline:
-                time.sleep(BIORXIV_CHECK_PAUSE)
         pending = unanswered
-        if not pending or time.monotonic() >= deadline:
+        if not pending or challenged or time.monotonic() >= deadline:
             break
     for p in pending:
         p["_link_unchecked"] = True
     held = [p for p in papers if shown.get(version_id(p)) is False]
+    if challenged:
+        print("bioRxiv's website is challenging automated requests (HTTP 403), so links weren't checked")
     if shown or pending:
         print(f"bioRxiv's website shows {sum(shown.values())} of {len(shown) + len(pending)} recent papers; "
               f"{len(held)} held back for a later email, {len(pending)} couldn't be checked")
@@ -702,8 +713,6 @@ def plain_entry(p, number):
         result.append("(Only corresponding-author affiliation could be checked.)")
     elif p.get("_aff_status") == "unavailable":
         result.append("(? Full author affiliations could not be checked.)")
-    if p.get("_link_unchecked"):
-        result.append("(bioRxiv's website couldn't be checked for this paper, so its link may not work for a day or two.)")
     return "\n".join(result + ["Abstract: " + abstract(p), article_link(p)])
 
 
@@ -728,9 +737,6 @@ def html_entry(p):
         note = "<div style='color:#666;font-size:12px'>Only corresponding-author affiliation checked</div>"
     elif p.get("_aff_status") == "unavailable":
         note = "<div style='color:#666;font-size:12px'>Full author affiliations unavailable</div>"
-    if p.get("_link_unchecked"):
-        note += ("<div style='color:#666;font-size:12px'>bioRxiv's website couldn't be checked for this paper, "
-                 "so its link may not work for a day or two</div>")
     abs_html = escape(abstract(p)).replace("\n\n", "<br><br>")
     return (f'<li style="margin-bottom:22px">{label}<a href="{link}"><b>{title}</b></a> '
             f'(v{escape(str(p["version"]))})<div style="color:#555">{meta}</div>'
@@ -781,8 +787,8 @@ def digest_message(today, start, new, revised, related, older, checked_at, sunda
     unchecked = sum(bool(p.get("_link_unchecked")) for p in biorxiv_papers)
     link_notes = ([f"{len(held)} bioRxiv paper(s) aren't on bioRxiv's website yet, so they'll come in a later email."]
                   if held else [])
-    link_notes += ([f"{unchecked} bioRxiv paper(s) couldn't be checked on bioRxiv's website, so their links may not "
-                    "work for a day or two."] if unchecked else [])
+    link_notes += ([f"bioRxiv's website couldn't be checked for {unchecked} recent bioRxiv paper(s), so some links to "
+                    "the newest ones may not work for a day or two."] if unchecked else [])
     link_notes += ([f"This run reached its {RUN_BUDGET_SECONDS // 3600}-hour limit, so it stopped checking and sent "
                     "what it had; papers it didn't get to are marked as not fully checked."] if out_of_time else [])
     header = [

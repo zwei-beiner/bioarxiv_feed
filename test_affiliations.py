@@ -4,6 +4,7 @@ Run every test with: python -m unittest
 """
 from contextlib import redirect_stdout
 from datetime import date, datetime
+from html import escape
 import importlib.util
 import io
 import json
@@ -490,13 +491,13 @@ class EmailTests(unittest.TestCase):
         self.assertNotIn("arXiv: New submissions", plain)
         self.assertIn("bioRxiv: New submissions (1)", plain)
 
-    def test_unchecked_biorxiv_links_are_marked(self):
-        _, plain, html = render(new=[dict(PAPER, _link_unchecked=True), dict(PAPER, title="Checked paper")])
-        self.assertIn("1 bioRxiv paper(s) couldn't be checked on bioRxiv's website, so their links may not work "
-                      "for a day or two.", plain)
-        self.assertEqual(plain.count("(bioRxiv's website couldn't be checked for this paper, so its link may not "
-                                     "work for a day or two.)"), 1)
-        self.assertIn("so its link may not work for a day or two</div>", html)
+    def test_unchecked_biorxiv_links_get_one_line_in_the_header(self):
+        unchecked = [dict(PAPER, title=f"Unchecked {n}", _link_unchecked=True) for n in range(3)]
+        _, plain, html = render(new=unchecked + [dict(PAPER, title="Checked paper")])
+        line = ("bioRxiv's website couldn't be checked for 3 recent bioRxiv paper(s), so some links to the newest "
+                "ones may not work for a day or two.")
+        self.assertEqual((plain.count(line), html.count(escape(line))), (1, 1))
+        self.assertNotIn("couldn't be checked for this paper", plain + html)
 
     def test_paper_metadata_is_escaped_in_html(self):
         p = dict(PAPER, title='<img src=x onerror="alert(1)"> & co', authors="<b>Eve</b>")

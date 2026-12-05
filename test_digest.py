@@ -238,17 +238,24 @@ class BiorxivWebsiteTests(unittest.TestCase):
         busy = HTTPError(self.LINK, 429, "busy", {"Retry-After": "0"}, None)
         self.assertIsNone(self.shows(busy, Page(b"<html>", self.LINK)))
         self.sleep.assert_not_called()
-        self.assertIsNone(self.shows(HTTPError(self.LINK, 403, "forbidden", {}, None)))
+
+    def test_a_challenge_for_every_automated_request_is_raised(self):
+        # As from GitHub's servers, and this Mac, since about 4 December 2026: 403, "Just a moment...".
+        with self.assertRaises(HTTPError):
+            self.shows(HTTPError(self.LINK, 403, "Forbidden", {"cf-mitigated": "challenge"}, None))
 
     def held(self, papers, shown, deadline=float("inf")):
-        """biorxiv_held with the website faked: `shown` maps a paper's title to what checking it finds,
-        or to a list of what each try finds."""
+        """biorxiv_held with the website faked: `shown` maps a paper's title to what checking it finds
+        (an exception to raise, or a list of what each try finds)."""
         checked = []
 
         def shows(p):
             checked.append(p["title"])
             answer = shown[p["title"]]
-            return answer.pop(0) if isinstance(answer, list) else answer
+            answer = answer.pop(0) if isinstance(answer, list) else answer
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
         with patch.object(bd, "biorxiv_shows", side_effect=shows), patch.object(bd.time, "sleep") as self.sleep, \
                 redirect_stdout(io.StringIO()) as out:
             held = bd.biorxiv_held(papers, date(2026, 11, 17), deadline)
@@ -286,6 +293,14 @@ class BiorxivWebsiteTests(unittest.TestCase):
         held, checked, _ = self.held([old, paper(5, posted="2026-11-10")], {"Paper 5": False})
         self.assertEqual((held, checked), (["Paper 5"], ["Paper 5"]))
         self.assertNotIn("_link_unchecked", old)
+
+    def test_stops_at_once_when_challenged(self):
+        papers = [paper(1), paper(2), paper(3)]
+        challenge = HTTPError(self.LINK, 403, "Forbidden", {"cf-mitigated": "challenge"}, None)
+        held, checked, log = self.held(papers, {"Paper 1": challenge})
+        self.assertEqual((held, checked), ([], ["Paper 1"]))
+        self.assertTrue(all(p["_link_unchecked"] for p in papers))
+        self.assertIn("challenging automated requests (HTTP 403), so links weren't checked", log)
 
     def test_stops_checking_at_the_run_deadline(self):
         papers = [paper(1), paper(2)]
