@@ -237,8 +237,17 @@ class AffiliationLookupTests(unittest.TestCase):
                 self.assertEqual(self.fetched, [CROSSREF_URL])
 
     def test_corresponding_author_fallback(self):
-        self.assertEqual(self.lookup(crossref=OSError("offline"), xml=OSError("offline")),
+        # Crossref answered and has none; bioRxiv refused (as its website now does every automated request).
+        forbidden = HTTPError(PAPER["jatsxml"], 403, "Forbidden", {}, None)
+        self.addCleanup(forbidden.close)
+        self.assertEqual(self.lookup(crossref=NO_AFFILIATIONS, xml=forbidden),
                          (["Princeton"], [], "corresponding_only"))
+
+    def test_unreachable_sources_mean_a_retry(self):
+        # A later run may reach them, so the paper waits in the queue rather than going out half-checked.
+        for crossref in (OSError("offline"), HTTPError(CROSSREF_URL, 404, "not found yet", {}, None)):
+            with self.subTest(crossref=crossref):
+                self.assertEqual(self.lookup(crossref=crossref, xml=OSError("offline")), (["Princeton"], [], "retry"))
 
     def test_malformed_responses_are_marked_unavailable(self):
         paper = dict(PAPER, author_corresponding_institution="Karolinska Institutet")
@@ -349,9 +358,9 @@ class AnnotateTests(unittest.TestCase):
             annotate(papers, deadline=0)
         fetch.assert_not_called()
         self.sleep.assert_not_called()
-        self.assertEqual([p["_aff_status"] for p in papers], ["corresponding_only", "unavailable"])
-        self.assertIn("The run reached its 5-hour limit; 2 paper(s) were checked against the corresponding "
-                      "author only", out.getvalue())
+        self.assertEqual([p["_aff_status"] for p in papers], ["retry", "retry"])
+        self.assertIn("The run reached its 5-hour limit; 2 paper(s) weren't looked up, so they wait in the queue",
+                      out.getvalue())
 
 
 class AbstractTests(unittest.TestCase):
@@ -368,10 +377,10 @@ class AbstractTests(unittest.TestCase):
                          "Docking tools predict protein-ligand structures.\n\nWe show p < 0.05 where x<y.")
 
 
-def render(new=(), revised=(), related=(), older=(), arxiv=None, arxiv_error=None):
+def render(new=(), revised=(), related=(), older=(), arxiv=None, arxiv_error=None, queued=()):
     msg = digest_message(date(2026, 11, 17), date(2026, 11, 4), list(new), list(revised),
                          list(related), list(older), datetime(2026, 11, 17, 17, 5, tzinfo=LONDON), False,
-                         arxiv=arxiv, arxiv_start=date(2026, 11, 11), arxiv_error=arxiv_error)
+                         arxiv=arxiv, arxiv_start=date(2026, 11, 11), arxiv_error=arxiv_error, queued=queued)
     return (msg["Subject"], msg.get_body(preferencelist=("plain",)).get_content(),
             msg.get_body(preferencelist=("html",)).get_content())
 
@@ -494,10 +503,17 @@ class EmailTests(unittest.TestCase):
     def test_unchecked_biorxiv_links_get_one_line_in_the_header(self):
         unchecked = [dict(PAPER, title=f"Unchecked {n}", _link_unchecked=True) for n in range(3)]
         _, plain, html = render(new=unchecked + [dict(PAPER, title="Checked paper")])
-        line = ("bioRxiv's website couldn't be checked for 3 bioRxiv paper(s); they were posted at least 3 days "
-                "ago, so they should open.")
+        line = ("bioRxiv's website refuses automated checks, so links to 3 new bioRxiv paper(s) may not open for "
+                "a day or two.")
         self.assertEqual((plain.count(line), html.count(escape(line))), (1, 1))
         self.assertNotIn("couldn't be checked for this paper", plain + html)
+
+    def test_the_queue_gets_one_line_in_the_header(self):
+        queued = [(PAPER, "affiliations"), (PAPER, "not_shown"), (ARXIV_PAPER, "affiliations")]
+        _, plain, html = render(new=[PAPER], queued=queued)
+        line = ("3 paper(s) wait in the queue to be checked again for a later email: 1 not on bioRxiv's website "
+                "yet, 2 whose affiliations couldn't be looked up.")
+        self.assertEqual((plain.count(line), html.count(escape(line))), (1, 1))
 
     def test_paper_metadata_is_escaped_in_html(self):
         p = dict(PAPER, title='<img src=x onerror="alert(1)"> & co', authors="<b>Eve</b>")
