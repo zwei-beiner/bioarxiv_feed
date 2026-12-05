@@ -494,8 +494,8 @@ class EmailTests(unittest.TestCase):
     def test_unchecked_biorxiv_links_get_one_line_in_the_header(self):
         unchecked = [dict(PAPER, title=f"Unchecked {n}", _link_unchecked=True) for n in range(3)]
         _, plain, html = render(new=unchecked + [dict(PAPER, title="Checked paper")])
-        line = ("bioRxiv's website couldn't be checked for 3 recent bioRxiv paper(s), so some links to the newest "
-                "ones may not work for a day or two.")
+        line = ("bioRxiv's website couldn't be checked for 3 bioRxiv paper(s); they were posted at least 3 days "
+                "ago, so they should open.")
         self.assertEqual((plain.count(line), html.count(escape(line))), (1, 1))
         self.assertNotIn("couldn't be checked for this paper", plain + html)
 

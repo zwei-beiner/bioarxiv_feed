@@ -271,10 +271,10 @@ class BiorxivWebsiteTests(unittest.TestCase):
 
     def test_gives_up_after_ten_rounds(self):
         papers = [paper(1)]
-        _, checked, log = self.held(papers, {"Paper 1": None})
+        held, checked, log = self.held(papers, {"Paper 1": None})
         self.assertEqual(len(checked), bd.BIORXIV_CHECK_ROUNDS)
-        self.assertTrue(papers[0]["_link_unchecked"])
-        self.assertIn("0 held back for a later email, 1 couldn't be checked", log)
+        self.assertEqual(held, ["Paper 1"])
+        self.assertIn("1 held back for a later email, 1 couldn't be checked (1 of them posted less than 3 days ago)", log)
 
     def test_each_paper_waits_until_the_website_shows_it(self):
         # As on 27 November 2026, when one paper from a day was on the website and another wasn't.
@@ -283,10 +283,11 @@ class BiorxivWebsiteTests(unittest.TestCase):
         self.assertEqual((held, checked), (["Paper 2"], ["Paper 1", "Paper 2", "Paper 3"]))
         self.assertIn("shows 2 of 3 recent papers; 1 held back for a later email, 0 couldn't be checked", log)
 
-    def test_papers_that_cant_be_checked_are_sent_marked(self):
-        papers = [paper(1)]
-        self.assertEqual(self.held(papers, {"Paper 1": None})[0], [])
-        self.assertTrue(papers[0]["_link_unchecked"])
+    def test_papers_that_cant_be_checked_wait_three_days_after_posting(self):
+        # By then nearly every paper could be opened, in the runs where the check still worked.
+        papers = [paper(1, posted="2026-11-15"), paper(2, posted="2026-11-14")]
+        self.assertEqual(self.held(papers, {"Paper 1": None, "Paper 2": None})[0], ["Paper 1"])
+        self.assertEqual(["_link_unchecked" in p for p in papers], [False, True])
 
     def test_papers_older_than_a_week_are_not_checked(self):
         old = paper(4, posted="2026-11-09")
@@ -298,15 +299,13 @@ class BiorxivWebsiteTests(unittest.TestCase):
         papers = [paper(1), paper(2), paper(3)]
         challenge = HTTPError(self.LINK, 403, "Forbidden", {"cf-mitigated": "challenge"}, None)
         held, checked, log = self.held(papers, {"Paper 1": challenge})
-        self.assertEqual((held, checked), ([], ["Paper 1"]))
-        self.assertTrue(all(p["_link_unchecked"] for p in papers))
+        self.assertEqual((held, checked), (["Paper 1", "Paper 2", "Paper 3"], ["Paper 1"]))
         self.assertIn("challenging automated requests (HTTP 403), so links weren't checked", log)
 
     def test_stops_checking_at_the_run_deadline(self):
         papers = [paper(1), paper(2)]
         held, checked, log = self.held(papers, {}, deadline=0)
-        self.assertEqual((held, checked), ([], []))
-        self.assertTrue(all(p["_link_unchecked"] for p in papers))
+        self.assertEqual((held, checked), (["Paper 1", "Paper 2"], []))
         self.assertIn("2 couldn't be checked", log)
 
 
@@ -542,7 +541,7 @@ class DailyRunTests(unittest.TestCase):
         self.biorxiv_held = MagicMock(return_value=[])
         self.arxiv_candidates = MagicMock(return_value={})
         self.send = MagicMock()
-        self.lookup = MagicMock(return_value=([], [], "unavailable"))
+        self.lookup = MagicMock(return_value=([], [], "full"))
         for target, name, fake in ((bd, "STATE_PATH", self.state_path), (bd, "get_candidates", self.get_candidates),
                                    (bd, "biorxiv_held", self.biorxiv_held),
                                    (bd, "arxiv_candidates", self.arxiv_candidates),
@@ -635,7 +634,8 @@ class DailyRunTests(unittest.TestCase):
         self.run_digest()
         subject, body = self.sent()
         self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 1 bioRxiv, 0 arXiv")
-        self.assertIn("1 bioRxiv paper(s) aren't on bioRxiv's website yet, so they'll come in a later email.", body)
+        self.assertIn("1 newer bioRxiv paper(s) will come in a later email, once they can be opened on bioRxiv's "
+                      "website.", body)
         self.assertIn("Paper 3", body)
         self.assertNotIn("Paper 1", body)
         state = self.state()
@@ -691,22 +691,41 @@ class DailyRunTests(unittest.TestCase):
                 self.save_state(arxiv={"last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-10"})
 
     def test_a_run_that_reaches_its_limit_still_sends_what_it_has(self):
-        # GitHub stops a job after 6 hours, losing its email, so the run stops itself after 5.
-        self.offer([paper(1)])
+        # GitHub stops a job after 6 hours, losing its email, so the run stops itself after 5. A recent
+        # bioRxiv paper it couldn't look up waits for the next run; an older one goes out as it is.
+        self.offer([paper(1), paper(2, posted="2026-11-09")])
+        self.lookup.side_effect = lambda paper, online=True: ([], [], "full" if online else "unavailable")
         with patch.object(bd, "RUN_BUDGET_SECONDS", 0):
             log = self.run_digest()
         subject, body = self.sent()
         self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 1 bioRxiv, arXiv check failed")
-        self.assertIn("Paper 1", body)
+        self.assertIn("Paper 2", body)
+        self.assertNotIn("Paper 1", body)
         self.assertIn("This run reached its 0-hour limit, so it stopped checking and sent what it had", body)
         self.assertIn("arXiv check FAILED (RuntimeError: the run reached its 0-hour limit first)", body)
-        self.assertIn("1 paper(s) were checked against the corresponding author only", log)
+        self.assertIn("2 paper(s) were checked against the corresponding author only", log)
         self.arxiv_candidates.assert_not_called()
-        self.assertEqual([c.args[1] for c in self.lookup.call_args_list], [False])
+        self.assertEqual([c.args[1] for c in self.lookup.call_args_list], [False, False])
         self.assertLessEqual(self.biorxiv_held.call_args.args[2], bd.time.monotonic())  # the link check's deadline
         state = self.state()
-        self.assertIn(bd.version_id(paper(1)), state["delivered"])
+        self.assertEqual((bd.version_id(paper(1)) in state["delivered"], bd.version_id(paper(2)) in state["delivered"]),
+                         (False, True))
+        self.assertEqual(state["biorxiv_held"], [bd.version_id(paper(1))])
         self.assertNotIn("arxiv", state)  # unchanged, so the next run checks arXiv from before this one
+
+    def test_papers_whose_affiliations_couldnt_be_looked_up_wait_for_the_next_run(self):
+        # Crossref failing for one paper would otherwise leave only its corresponding author checked.
+        self.offer([paper(1), paper(2), paper(3, posted="2026-11-09")])
+        self.lookup.side_effect = lambda p, online=True: ([], [], "full" if p["title"] == "Paper 2" else "unavailable")
+        self.run_digest()
+        subject, body = self.sent()
+        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 2 bioRxiv, 0 arXiv")
+        self.assertIn("1 bioRxiv paper(s) whose affiliations couldn't be looked up will be tried again", body)
+        self.assertNotIn("Paper 1", body)
+        self.assertIn("Paper 3", body)  # more than a week old, so it goes out as it is
+        state = self.state()
+        self.assertNotIn(bd.version_id(paper(1)), state["delivered"])
+        self.assertEqual(state["biorxiv_held"], [bd.version_id(paper(1))])
 
     def test_failed_arxiv_check_still_sends_biorxiv_papers(self):
         self.offer([paper(1)])
