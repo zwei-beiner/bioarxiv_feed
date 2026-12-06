@@ -1,6 +1,6 @@
 {
   "arxiv": {
-    "last_successful_date": "2026-12-05",
+    "last_successful_date": "2026-12-06",
     "monitoring_start_date": "2026-11-24"
   },
   "delivered": {
@@ -1725,8 +1725,8 @@
     "10.64898/2026.12.03.771131@v1": "2026-12-04",
     "10.64898/2026.12.03.771139@v1": "2026-12-04"
   },
-  "last_check_uk": "2026-12-05T22:54:24.840444+00:00",
-  "last_successful_date": "2026-12-05",
+  "last_check_uk": "2026-12-06T23:01:30.803294+00:00",
+  "last_successful_date": "2026-12-06",
   "monitoring_start_date": "2026-11-02",
   "queue": {
     "10.1101/2025.09.28.678708@v4": {
@@ -1949,6 +1949,26 @@
       "reason": "link",
       "since": "2026-12-05"
     },
+    "10.64898/2026.12.01.769846@v1": {
+      "paper": {
+        "abstract": "Summary: MitoDrift reconstructs single cell lineage trees from somatic mitochondrial DNA mutations with a Wright-Fisher hidden Markov tree. Its tree search and phylogenetic MCMC run on CPU and need tens of gigabytes of memory for a few thousand cells. HEIRLOOM is a GPU implementation of the same model. In compatibility mode it reproduces every step of MitoDrift. On a public dataset with lentiviral barcodes (1,362 cells) and on 12 simulated datasets of 1,000 to 16,000 cells, the starting tree, the fitted parameters (relative difference below 0.000005) and the final maximum likelihood tree are identical to those of MitoDrift. A full run is 2.2 to 5.5 times faster on one GPU than MitoDrift on 10 CPU cores (51 min instead of 4.7 h on 16,000 cells), and uses 0.8 to 8.6 GB of host memory instead of 11 to 137 GB. The speed can be spent on longer analyses. An MCMC ten times longer than the default of MitoDrift gives purer clades on the lentiviral barcodes than MitoDrift and than the published tree, and a deeper search by subtree pruning and regrafting with parallel tempering recovers true clades with higher precision on simulated data. Availability and implementation: HEIRLOOM is written in Python and CUDA. Source code and documentation are available at https://bioinfolita.itb.cnr.it/gitlab/custom/heirloom under the GPL-3.0 licence. The output includes a MitoDrift R object, so downstream MitoDrift functions run unchanged.",
+        "author_corresponding": "Ivan Merelli",
+        "author_corresponding_institution": "CNR-ITB",
+        "authors": "Merelli, I.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.01.769846",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.01.769846.source.xml",
+        "license": "cc_no",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "HEIRLOOM: GPU accelerated reconstruction of single cell lineage trees from mitochondrial heteroplasmy",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
     "10.64898/2026.12.02.770713@v1": {
       "paper": {
         "abstract": "Protein function arises at several scales: catalytic residues drive enzymatic reactions, binding pockets determine which ligands a protein recognizes, and together they define its overall activity. Computational methods, however, largely treat these levels as separate problems, with dedicated tools for active- and binding-site detection, ligand identification, and Enzyme Commission (EC) classification. Answering a single functional question therefore requires chaining several models, each trained and evaluated in isolation. This is most limiting for ligand prediction, where classifiers are usually evaluated on known pockets, even though, in practice, the pocket must first be found. We introduce ProtFunc, a unified sequence-structure model that predicts active-site residues, binding-site residues, ligand classes, and third-level EC (EC3) classes from a shared protein representation. Predicted active- and binding-site states feed directly into the enzyme and ligand classifiers, so no annotated sites are needed at inference. Compared with specialists retrained on the same data split, ProtFunc reaches F1 scores of 0.870 for active sites (approximately 0.1% higher than MERA), 0.730 for binding sites (1.3% higher than CLAPE-SMB and 1.2% lower than MPBind), and 0.831 for EC3 (1.4% higher than CLEAN). Site specialists achieve higher average precision. In end-to-end ligand prediction across 29 classes, where pockets must first be located, ProtFunc reaches a micro-F1 of 0.739 versus 0.602 for the MPBind-ErePOC cascade, an approximately 23% relative improvement under the same pocket-matching and error-counting rules. These results show that ProtFunc can provide all four functional outputs in a single model while improving end-to-end ligand prediction over the evaluated cascade of specialized models. By connecting site localization directly with functional classification, ProtFunc integrates prediction across residue, pocket, and protein scales without requiring annotated sites at inference.",
@@ -1969,6 +1989,66 @@
       "reason": "link",
       "since": "2026-12-05"
     },
+    "10.64898/2026.12.02.770764@v1": {
+      "paper": {
+        "abstract": "Records of scientific knowledge change as new evidence arrives, and each change can narrow, replace or leave intact earlier claims. Retrieval makes evidence accessible, but maintaining knowledge also requires preserving which claims a change replaces and which it leaves standing. We present Sage, an AI-driven system that builds and maintains an epistemic knowledge graph. Using language models, Sage interprets each new record against the claims already held, records the sources that support each claim, and adjudicates contradiction and supersession according to each claim's scope, valid time and source authority. These relationships persist across updates with their provenance, and each claim's standing is recorded with the claim. We compared Sage with five established baselines, from standard retrieval-augmented generation to graph-based systems, using a constructed record and real oncology clinical-trial and regulatory documents spanning multiple time points. Sage's comparative advantages extended from preserving revision scope and carrying forward unchanged values to ordering events across records and supplying evidence specific to the subject of each question. It also declined more reliably when the records held no answer, and its build used substantially fewer tokens than every graph baseline. The findings support maintaining the interpretation of evidence as knowledge that can be reused, inspected and revised as its sources change. Such knowledge could provide a traceable basis for AI-assisted decision-making systems.",
+        "author_corresponding": "Nima Nouri",
+        "author_corresponding_institution": "AstraZeneca",
+        "authors": "Nouri, N.; Cabaleiro, P.; Goldstein, B.; Jinkus, I.; Quiroga, G.; Holder, A.; Maniatis, L.; Artzi, R.; Cingolani, P.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.02.770764",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.02.770764.source.xml",
+        "license": "cc_by",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "An AI-driven epistemic knowledge graph maintains an adjudicated claim state, not just retrieved evidence, as clinical trial and regulatory records evolve",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.02.770866@v1": {
+      "paper": {
+        "abstract": "Background. Drug-induced transcriptional changes can be compared with disease expression signatures to prioritize compounds for repurposing. We assessed how gene-set weighting affects this approach in systemic sclerosis (SSc). Methods. We estimated weights for 43 Hallmark gene sets from five matched drug-response conditions across four studies and evaluated prediction by nested leave-one-study-out cross-validation. We ranked 136 OP3 and 1,802 hematopoietic LINCS compounds by reversal of case-control expression signatures from two SSc blood cohorts. An external transcriptome-wide association study (TWAS) informed post-ranking annotation. Results. Across held-out studies, mean squared error was 1.183 with weighting, 2.328 with unmodified reference profiles, and 1.000 with either scalar shrinkage or zero change. Weighting reduced intercohort rank concordance in both libraries. VS-5584 rose from ninth to first in OP3 and remained in the top five after omission of any single training study. Conclusions. Signature reversal identified candidates for experimental evaluation in SSc. Gene-set weighting changed which compounds were prioritized, with comparator-dependent performance in drug-response prediction.",
+        "author_corresponding": "Shuyan Guo",
+        "author_corresponding_institution": "Clarity AI",
+        "authors": "Guo, S.; Li, Z.; Zhang, W.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.02.770866",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.02.770866.source.xml",
+        "license": "cc_by_nc_nd",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "Drug Repurposing in Systemic Sclerosis",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.02.770895@v1": {
+      "paper": {
+        "abstract": "Converting spatial omics data into biological discovery requires an iterative process of exploration, hypothesis identification, and quantitative analysis. This process is supported by a constellation of community-developed methods and can be augmented by the use of artificial intelligence. Here, we introduce PointillViz, a scalable and extensible workbench designed to facilitate biological discovery by unifying interactive data visualization and quantitative analysis across spatial scales, tissue volumes and molecular modalities. PointillViz serves an open registry of community-driven tools that extend its built-in features and provides dedicated in-app support for AI agents to explore data, leverage existing methods and write new analyses. Together, these capabilities establish a platform that can evolve alongside the needs of the scientific community and advances in artificial intelligence. PointillViz is available at pointillviz.com.",
+        "author_corresponding": "Gioele La Manno",
+        "author_corresponding_institution": "Brain Mind Institute, School of Life Sciences, EPFL, Lausanne, Switzerland",
+        "authors": "Gargoori Motlagh, A.; Blaser, L. L.; Xu, E. C.; Cloud, J.; Kouame, E.; Valdez, O.; Erlebacher, A.; ImmGenMaps Group,  ; Reina-Campos, M.; La Manno, G.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.02.770895",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.02.770895.source.xml",
+        "license": "cc_by_nc_nd",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "PointillViz: an extensible workbench for dynamic exploration and AI-enhanced analysis of spatial omics data",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
     "10.64898/2026.12.02.770900@v1": {
       "paper": {
         "abstract": "Antimicrobial resistance is a major global health threat whose surveillance, under the One Health framework, requires integrating heterogeneous data across human, animal, and environmental reservoirs. However, the bioinformatics workflows used to analyse genomic and metagenomic sequences typically produce isolated, tabular outputs that are difficult to compare across samples, time, and environments. Here we present ABRomicsKG, a knowledge graph designed to represent multimodal data following the FAIR principles. We first collectively conducted a review of existing ontologies within a working group of biologists, bioinformaticians, and knowledge-graph experts, and selected a relevant subset meeting community needs. The resulting model is observation-centric and integrates both temporal and spatial dimensions. It captures the results of genomic and metagenomic analyses including quality control, taxonomic assignment, resistance-gene prediction, and supports reasoning over established ontologies. To validate the model, we selected three use cases covering several applications of the One Health approach ({\\em Acinetobacter baumannii}, ESBL-producing {\\em Escherichia coli}, and aquatic microbiomes), and qualitatively evaluated its capability to answer six biologist-defined competency questions through concrete SPARQL queries. These queries retrieve resistance genes within a given time frame or geographic area, filter predictions by quality, identify genes shared between human and animal samples, and exploit the ARO hierarchy to infer antibiotic classes likely to be ineffective. All data, source code, and a web demonstrator are openly available, providing a reusable foundation for interoperable data integration across the One Health continuum.",
@@ -1988,6 +2068,286 @@
       },
       "reason": "link",
       "since": "2026-12-05"
+    },
+    "10.64898/2026.12.02.770938@v1": {
+      "paper": {
+        "abstract": "Selecting compounds for experimental evaluation requires chemical identity, structural predictions and molecular properties to be considered together. We developed ASSIGN to integrate these evidence types into human-guided nomination of putative ROR1 small-molecule inhibitors. Among 18 chemically identified candidates, four parents (Current4: PV-ENT-004, -008, -012 and -013) met joint criteria for predicted potency, structural quality and reference contacts; only 008 also ranked among the four lowest predicted IC50 values. A Boltz-2 inference protocol combining affinity-stage physical guidance with post-cropping constraint remapping (D2) preserved source-defined stereochemistry in all nine selected structures across three compounds and three seeds, compared to none under the matched baseline protocol. Removing both contact criteria expanded the retained set from four to all 16 primary-eligible candidates. All eight registered SynCraft derivatives had lower molecular weights than their parents, while predicted potency and residue contacts changed differently across edits (derived compounds). Integrating these comparisons with property and ADMET predictions supported nomination of two parents and four derivatives for experimental evaluation. The six-compound set links pendant-group simplification, halogen substitution and furan deletion to defined parent-derivative comparisons. ASSIGN connects computational screening to experimental questions through chemistry-aware inference and reference-guided evidence integration.",
+        "author_corresponding": "Yang Wang",
+        "author_corresponding_institution": "University of China Academy of Science, Wenzhou Institute",
+        "authors": "XIAO, Y.; Wang, Y.; Zhang, M.; Zhong, J.; Gao, N.; Jiao, Y.; Piao, S.; Wu, M.; Shuai, J.; Zheng, Y.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.02.770938",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.02.770938.source.xml",
+        "license": "cc_no",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "ASSIGN: Agent-aSsisted, Structure-Informed and reference-Guided computational screeNing of small molecules",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.03.768729@v1": {
+      "paper": {
+        "abstract": "Multimodal single cell profiling can resolve engineered cell therapy heterogeneity, but reagent costs, sample throughput, and identification of cells within pooled preparations remain practical constraints. Here, we describe Hyperscaled CITE-SEQ (Hyper-CITE), a workflow that combines cell hashing before antibody-derived tag (ADT) staining with GEM-X Flex v2 (APEX) probe-based gene expression (GEX) profiling and plate-based sample barcoding. We evaluated the workflow using four unedited or genome-edited cell preparations generated from three leukopak donors. In a matched comparison, hashed and independently processed cells generated highly correlated pseudobulk GEX and ADT profiles (Pearson r = 0.96 and 0.99, respectively). Hashtag oligo (HTO) readouts supported sample demultiplexing, while ADT measurements recapitulated surface protein changes associated with TRAC and B2M disruption. Custom probe spike-ins detected enrichment of CD19- and BCMA-targeting chimeric antigen receptor (CAR) transcripts in the corresponding engineered samples alongside endogenous gene expression. To provide an additional donor identity readout, we designed 157 probes targeting polymorphic motifs across seven human leukocyte antigen (HLA) class I/II genes. Clustering of HLA probe expression identified three donor-associated populations, with 96.7-97.7% concordance between cluster membership and expected donor origin inferred from HTO assignments. Donor-associated HLA profiles remained detectable in B2M-disrupted cells despite reduced cell surface HLA class I expression. Cost modeling projected 72-83% lower per-sample reagent and sequencing costs than the specified conventional workflow, depending on sequencing platform. Together, these results demonstrate that Hyper-CITE combines multimodal phenotyping, custom transgene quantification, and complementary sample and donor identity readouts in a workflow designed to support scalable characterization of allogeneic cell therapies.",
+        "author_corresponding": "Ryan T Davis",
+        "author_corresponding_institution": "Caribou Biosciences",
+        "authors": "Davis, R. T.; Reyes, G. A.; Stawiski, E. W.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.03.768729",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.03.768729.source.xml",
+        "license": "cc_by_nc_nd",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "Hyper-CITE: a probe-augmented GEM-X Flex single-cell assay for joint transcriptome, protein, sample hashing, and HLA donor identity profiling",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.03.770868@v1": {
+      "paper": {
+        "abstract": "Existing AI scientist systems reason from scientific literature to generate hypotheses, but lack the ability to ground their findings in primary biological data. We present scAI Scientist, the first data-native AI scientist for single-cell RNA-seq biology. Given a plain English research question, scAI Scientist autonomously retrieves disease-relevant single-cell data, identifies rare disease-enriched cell clusters through statistically rigorous detection, and enters an iterative hypothesis-oracle-verification loop that refines biological hypotheses until convergence. The core contribution is a verification-gated loop: hypotheses cannot advance without passing a multi-component verification score that combines literature novelty, cluster rarity, hypothesis specificity, and falsifiability. Tested across 20 disease contexts spanning oncology, autoimmune, neurodegenerative, fibrotic, and metabolic disease, the system analyzed 83 rare clusters and converged on 51 distinct findings (61.4%). The highest-scoring result overall (score 0.921) identifies a rare FOXJ1-driven motile-cilia-enriched NSCLC subpopulation with validated TF drivers FOXJ1 and RFX3 (both [&le;]5 papers in EGFR-TKI resistance context), which co-activate a Hedgehog-cilia signaling axis; the ciliary structural protein CFAP276 supports this axis mechanistically but is not itself a transcription factor. The axis converges on anti-apoptotic effectors. To test whether hypothesis reliability depends on the underlying LLM rather than the verification-gated architecture itself, we further compared three model backends (gpt-oss-20b, gpt-4o, and claude-opus-4.7) on identical inputs across the original six disease questions: TF-driver validity, checked against a curated human transcription factor reference set, ranged from 0% (gpt-4o) to 52.9% (claude-opus-4.7), with convergence rate showing no consistent relationship to either model scale or TF-driver accuracy. Unlike text-native systems such as Kosmos, which synthesize hypotheses from existing literature, scAI Scientist discovers hypotheses from transcriptomic patterns that have never appeared in any paper, grounding each claim in real gene expression evidence with an attached falsifiable experiment design.",
+        "author_corresponding": "Vaibhava Lakshmi Ravideshik",
+        "author_corresponding_institution": "Massachusetts Institute of Technology",
+        "authors": "Ravideshik, V. L.; Kellis, M.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.03.770868",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.03.770868.source.xml",
+        "license": "cc_by",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "scAI Scientist: A Verification-Gated AI Scientist for Autonomous Rare Cell State Discovery in Single-Cell Biology",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.03.771124@v1": {
+      "paper": {
+        "abstract": "The hazard ratio (HR) is commonly used in survival analysis to compare the performance of biomarkers. We found two hacks that artificially inflate the statistic, prompting a change in how the second phase of the Biomarkers of Aging Challenge was scored. A rank-preserving transformation and blending scores with age can raise the HR of aging clocks by orders of magnitude without improving their prognostic power. We propose a robust transform that makes HR calculation resistant to the hacks. This is a cautionary analysis of the flaws of this widely used metric in the context of longevity research.",
+        "author_corresponding": "Lucas Paulo de Lima Camillo",
+        "author_corresponding_institution": "University of Cambridge",
+        "authors": "de Lima Camillo, L. P.; Reinhard, J.; Marella, W.; Ying, K.; Horvath, S.; Sehgal, R.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.03.771124",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.03.771124.source.xml",
+        "license": "cc_by",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "Hazard ratios can be gamed to inflate aging clock performance",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.03.771207@v1": {
+      "paper": {
+        "abstract": "Single molecule tracking (SMT) is a powerful tool to elucidate the rich dynamics of motor proteins in cells and has led to fascinating insights about the motion of kinesin motors over the last decades. A particular challenge is yet to understand the motors' transient dynamics as well as the stationary dynamics in the heterogeneous environment of the cell that strongly confines the motion of a motor protein. While the common practice of individual trajectory (segment) analyses enables to extract kinematic parameters at discrete time points, the full microscopic information about the ensemble behaviour can be provided via the van Hove correlation function (vHcf) of the SMT data. Here, we report the experimental determination and analysis of SMT data of the motor protein kinesin Kif5c in different cells as well as in glucose - supplemented or - depleted environments covering a large spatio-temporal range. For all considered cells, we find the vHcf and its second moment, the mean-squared displacement (MSD), to approach a stationary behaviour in the long-time limit. Here, the vHcf probability distribution exhibits cell-specific signatures of confinement, arising from the crowded cytoplasmic environment and the cellular boundary. The analysis of individual trajectories within the local tubulin network reveals tubulin-density-dependent motion characteristics in different cell lines: lower tubulin densities give rise to larger mean squared displacements and an increasing fraction of motors moving in a directed manner. Nutrient deprivation or surplus in the same cell leads to a slight decrease in motor mobility, with largest displacements and most efficient transport occurring in case of regular culture conditions. Hence, this multiscale analysis presents the benefits of extending individual trajectory analyses by the study of vHcf probability distributions and provides comprehensive insights into the effects of the local tubulin network or the subcellular confinement on the Kif5c motor dynamics.",
+        "author_corresponding": "Cornelia Monzel",
+        "author_corresponding_institution": "2nd Institute of Physics, University of Stuttgart, Pfaffenwaldring 57, 70569 Stuttgart, Germany",
+        "authors": "Wimmenauer, C.; Hagemann, P.; Heinzel, T.; Horbach, J.; Monzel, C.",
+        "category": "biophysics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.03.771207",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.03.771207.source.xml",
+        "license": "cc_by",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "Multiscale Analysis of Molecular Motor Dynamics - Probing Effects of Glucose Level and Cell Environment Changes",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.03.771225@v1": {
+      "paper": {
+        "abstract": "Motivation: Constraint-based metabolic modelling connects biological reconstructions, mathematical optimization problems and solver-specific implementations. How these representations are constructed, modified and reused affects both the persistence of modelling assumptions and computational cost. Results: We introduce STRATA, a Python framework for flux balance analysis (FBA) and thermodynamics-based flux analysis (TFA) that separates the metabolic model, stored optimization problem and solver model. Controlled edits establish which biological and mathematical records persist across these representations. Starting from identical saved formulations, STRATA shortened the jointly measured interface-preparation and solver-construction interval by 4.4-8.7-fold for FBA and 10.9-27.7-fold for TFA relative to the tested optlang route. Across 100 microbial reconstructions, complete analysis runtimes were 24.5-42.2% shorter than the faster tested COBRApy strategy. Lower construction overhead also changed the preferred solver-model reuse strategy under the evaluated workloads. Availability and Implementation: STRATA is implemented in Python and available under the Apache License 2.0 at https://github.com/EPFL-LCSB/stoika. Release v0.2.0 is archived with the reproducibility materials on Zenodo (https://doi.org/10.5281/zenodo.24800068). Contact: vassily.hatzimanikatis@epfl.ch Supplementary Information: Supplementary methods and results accompany this article.",
+        "author_corresponding": "Vassily Hatzimanikatis",
+        "author_corresponding_institution": "\u00c9cole Polytechnique F\u00e9d\u00e9rale de Lausanne",
+        "authors": "Joly, D.; Hatzimanikatis, V.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.03.771225",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.03.771225.source.xml",
+        "license": "cc_by",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "STRATA: explicit formulation and efficient solver model construction for genome-scale metabolic modelling",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.03.771269@v1": {
+      "paper": {
+        "abstract": "Spatial molecular measurements often combine signals from multiple cell populations, and differences in reference availability, tissue composition and assay properties make these mixtures difficult to resolve. Here, we introduce spDecon, a unified framework for reference-free, reference-based, histology-informed, multi-sample and paired multi-omics deconvolution. spDecon accounts for the total signal at each spot using a non-negative mixture model with a generalized Kullback-Leibler objective. Molecular profiles can be estimated from the data, fixed using references or linked across samples and modalities, with spatial regularization guiding reference-free inference. Across seven RNA pseudo-spot datasets, spDecon performed best overall among seven reference-free methods in recovering cell-type composition and expression profiles. Reference-based benchmarks also showed competitive accuracy using supplied cell-type profiles. Adding histology improved recovery of annotated tissue compartments, with effects on boundary delineation varying across sections. Independent protein deconvolution recovered spatial structures consistent with paired RNA measurements and pathology annotations, while chromatin-accessibility benchmarks showed recovery of known cell-type mixtures. Joint analysis of 102,544 spots from 12 colorectal liver metastasis sections across five patients recovered shared hepatic, immune and stromal programs and allowed their expression profiles to be compared across conditions. Joint RNA-protein and RNA-ATAC analyses also resolved tissue structures that were less apparent in protein-only or ATAC-only analyses. Together, these results support spDecon as a flexible framework for linking spatial mixture estimation to tissue organization and molecular variation across samples and modalities.",
+        "author_corresponding": "Dongyuan Song",
+        "author_corresponding_institution": "University of Connecticut Health Center",
+        "authors": "Xu, S.; Li, S.; Li, S.; Song, D.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.03.771269",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.03.771269.source.xml",
+        "license": "cc_by",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "spDecon: a simple, unified model for spatial omics deconvolution",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.04.771166@v1": {
+      "paper": {
+        "abstract": "Motivation: STAMP (Surveying Targets by APOBEC-Mediated Profiling) enables antibody-free, sequencing-based readout of RNA-protein interactions and translational activity by recording protein binding as C-to-U editing events in RNA. Analyzing STAMP data requires chaining several independent tools for alignment, edit calling, false-positive filtering, cluster identification, and meta-transcriptomic annotation. These tools were developed as standalone applications optimized for specific steps, which currently requires users to manually integrate them into a sequential workflow. Consolidating these steps into a unified workflow streamlines reproducible STAMP analysis. Results: We present nf-core/stampseq, a Nextflow pipeline that unifies the analysis of both RBP-STAMP and Ribo-STAMP datasets in bulk and single-cell modes. nf-core/stampseq integrates two orthogonal edit-calling strategies into a single interface, applies a common, fully configurable filtering framework to their output, and optionally identifies significant edit clusters. Availability and implementation: nf-core/stampseq is available under the MIT license from GitHub: https://github.com/nf-core/stampseq and the development version used to benchmark results is archived on Zenodo at https://doi.org/10.5281/zenodo.24605138. The pipeline has been accepted into the nf-core community project, where future releases will occur.",
+        "author_corresponding": "Kristopher W. Brannan",
+        "author_corresponding_institution": "Houston Methodist Research Institute",
+        "authors": "Sundaravadivelu, A.; Maniero, L. H.; Kofman, E. R.; Xu, S.; Yeo, G. W.; da Veiga Beltrame, E.; Brannan, K. W.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.04.771166",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.04.771166.source.xml",
+        "license": "cc_by",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "nf-core/stampseq: a Nextflow pipeline for STAMP analysis",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.04.771352@v1": {
+      "paper": {
+        "abstract": "Ranked predictions from cell-perturbation foundation models are scored against a thresholded gene list, and the threshold is rarely reported with the result. We audited CellGemma, an open model released in December 2026, in reproductive toxicology, a domain outside its training distribution. Nineteen local inferences covered two ground-truth systems, a mouse Sertoli-specific Invs knockout and an in vivo PFAS exposure study, with three unrelated genes as negative controls. The same predictions were scored against three defensible definitions of that signature. With three replicates per negative control, nine control runs in total, the matched perturbation fell below the control mean under every definition (by 0.053, 0.094 and 0.049) but no difference reached significance (z = -0.38, -1.45 and -1.39). Under the pre-specified definition only 13-27 predicted genes are evaluable and every interval spans 0.5; the same input scored 0.312, 0.743 and 0.528 across three seeds, so the threshold, not the model, dominates the result. The direction is constant, the magnitude is not, and the worst-scoring run changes with the definition. The mechanism is an input echo: in the genetic arm 68-87% of predicted down-regulated genes were already among the input's top-expressed genes, against a chance level of 5.5%; the output decomposes into 42% shared baseline, 31% input-specific and 27% non-reproducible signal. A single number quoted from this design is a statement about a threshold as much as about the model, so we propose that the threshold, the evaluable gene count and at least three negative controls be reported with it.",
+        "author_corresponding": "Linxi Li",
+        "author_corresponding_institution": "Zhejiang Engineering Research Center for Innovation and Application of Intelligent Radiotherapy Technology, The Second Affiliated Hospital and Yuying Children's",
+        "authors": "Dong, Y.; Yin, M.; Li, M.; Zhao, Z.; Zhou, J.; Zheng, B.; Cheng, C. Y.; Xie, C.; Li, L.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.04.771352",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.04.771352.source.xml",
+        "license": "cc_by",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "How the ground truth is defined decides the verdict on a cell-perturbation foundation model",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.04.771361@v1": {
+      "paper": {
+        "abstract": "The function of a non-coding RNA is tightly linked to its structure, which is formed in a hierarchical folding process. During the folding process, the secondary structure forms first and provides the building blocks for the tertiary structure, which include hairpin, bulge, internal, and multi-loops. Some of these loops recur in experimentally determined tertiary structures of evolutionarily distinct RNAs. These RNA 3D motifs are characterized by non-Watson-Crick base pairs and play crucial roles in stabilizing the native RNA conformation and in facilitating protein interactions. In this work, we present RNAMotiFold, an algorithm that simultaneously predicts RNA secondary structure and detects RNA 3D loop motifs, based on motif annotations from the RNA 3D Motif Atlas. Our results show that it is competitive with other state-of-the-art approaches, in terms of both computation speed and prediction accuracy. A position-aware variant together with a partition function based probabilistic analysis makes it possible to compute individual motif occurrence probabilities. In summary, we think that RNAmotiFold significantly extends the possibilities to analyse RNA secondary structures and could serve as a valuable source of information for tertiary structure elucidation.",
+        "author_corresponding": "Bj\u00f6rn Vo\u00df",
+        "author_corresponding_institution": "Universitat Stuttgart",
+        "authors": "Sebeke, M.; Voss, B.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.04.771361",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.04.771361.source.xml",
+        "license": "cc_by_nc_nd",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "Incorporating RNA 3D Motifs into RNA secondary structure prediction",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.04.771369@v1": {
+      "paper": {
+        "abstract": "Imaging-based spatial transcriptomics resolves individual transcripts at subcellular resolution, but nearly every downstream analysis first requires those transcripts to be partitioned into cells. Existing segmentation methods miss cells without detected nuclei, improperly merge adjacent cells, and misassign transcripts across cell boundaries, introducing systematic bias and errors into cell typing, differential expression, and spatial analyses. We introduce EBB&Flow, a self-supervised approach that treats transcript assignment as a continuous transport problem and learns a flow matching model to map transcripts to their correct cell of origin, even if that cell was not captured in the original segmentation. In benchmarks spanning 13 datasets, five commercial platforms, and seven tissue types, EBB&Flow was the only method tested to consistently lower transcript spillover from nearby cells and best increased concordance with matched single-cell RNA-seq data. EBB&Flow distinguishes itself from other methods in that it is able to split undersegmented cells and discover de novo cells missed in the original segmentation. Across datasets, we find that current 2D nuclei segmentation approaches lose a median of 53% of cells, which EBB&Flow subsequently recovers. We show through extensive analyses that these additional cells are biologically plausible, often can be found in the z-stack of the DAPI imaging, and improve the overall structural coherence of tissue regions. Open source code, package, and documentation for EBB&Flow are publicly available at (https://tansey-lab.github.io/ebbflow).",
+        "author_corresponding": "Wesley Tansey",
+        "author_corresponding_institution": "Memorial Sloan Kettering Cancer Center",
+        "authors": "Tosh, C.; Quinn, J. F.; Data Science TeamLab,  ; Tansey, W.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.04.771369",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.04.771369.source.xml",
+        "license": "cc_by",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "Flow matching-based transcript assignment with EBB&Flow",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.04.771404@v1": {
+      "paper": {
+        "abstract": "Infertility affects 15% of couples worldwide, and male factors can contribute to up to 50% of all cases [1]. The most severe form of male infertility is termed azoospermia in which no sperm are identified in the ejaculate [2]. Spermatogenesis, the process by which male germ cells differentiate into mature spermatozoa, is essential for male fertility. Treatment options available for males with non-obstructive azoospermia (NOA) are limited to surgical sperm retrieval, which is only successful in approximately 50% of cases leaving the other 50% of males without options for biological paternity. A novel potential therapeutic direction would be to overcome the abnormalities in defective spermatogenesis to support testicular cells in vitro to coordinate proliferation and differentiation of spermatogonial stem cells to mature spermatozoa. To facilitate this process, we hypothesize that some of the existing drug could be considered for therapeutic repurposing in order to attenuate the expression of critical genes and to promote successful and complete spermatogenesis in vitro. In this cheminformatics study, we developed a machine learning pipeline that integrates single-cell transcriptomic data and high-throughput gene perturbation data with small molecule molecular descriptors in order to identify such potentially repurposable therapeutics from DrugBank. The developed deep learning models achieved ROC AUC values predominantly ranging from 0.6 to 0.8 and outperformed conventional machine learning models in the HA1E cell line benchmark. Virtual screening identified several compounds predicted to modulate gene expression toward the profiles of later-stage germ cell populations. Notably, menthone ranked among the top candidates in three marker-defined comparisons, and its previously reported protective effects against sperm DNA damage in an animal model further support its prioritization. These findings highlight the potential of our computational framework to identify candidate compounds for experimental investigation of spermatogenesis.",
+        "author_corresponding": "Artem Cherkasov",
+        "author_corresponding_institution": "University of British Columbia",
+        "authors": "You, J.; Chan, J. Y.; Flannigan, R.; Cherkasov, A.",
+        "category": "bioinformatics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.04.771404",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.04.771404.source.xml",
+        "license": "cc_no",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "Deep Modeling of Regulating Effects of Small Molecules on Spermatogenesis-Associated Genes",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.04.771432@v1": {
+      "paper": {
+        "abstract": "Developmental gene expression depends on the coordinated activity of cis-regulatory elements (CREs) embedded in large genomic landscapes. However, how the composition and variation of sequences influence CREs regulatory output and how that changes during evolution remains poorly understood. To investigate these questions, we generated synthetic landscapes based on a 50kb enhancer cluster regulating Fgf8 expression and quantified activity in mice in vivo with a dual-fluorescence reporter. When inserted into a safe harbor locus, the reconstructed landscape functioned autonomously and remained robust to alterations of CRE order and spacing. In contrast, orthologous human, bat and snake landscapes recapitulated mouse expression patterns but with cell-type-specific shifts in activity. For instance, the snake landscape was inactive in the limb and replacing the native mouse locus with the snake region produced severe limb shortening while preserving brain patterning. Deep learning models predicting cell-type specific chromatin accessibility linked such differences to evolutionary sequence variants, including a primate-specific AluSc insertion that confers gain of limb enhancer activity. Our approach combining synthetic genomics and machine learning unravels how sequence, but not architectural configuration, modulates the transcriptional output of a large developmental regulatory landscape.",
+        "author_corresponding": "Gabriel R Cavalheiro",
+        "author_corresponding_institution": "Max Planck Institute for Molecular Genetics",
+        "authors": "Zambanini, G.; Alavi, N.; Oh, H.; Monaco, A. A.; Haas, S. A.; Magg, A.; Kurbel, P.; Benetti, N.; Vingron, M.; Ibrahim, D. M.; Mundlos, S.; Ringel, A. R.; Cavalheiro, G. R.",
+        "category": "genetics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.04.771432",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.04.771432.source.xml",
+        "license": "cc_by",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "Synthetic dissection identifies sequence and architecture dependencies of a regulatory landscape across evolution",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
+    },
+    "10.64898/2026.12.05.771249@v1": {
+      "paper": {
+        "abstract": "Genomic prediction has become a powerful tool for genetic improvement in both plant and animal breeding, particularly for complex quantitative traits. While recent studies have incorporated advanced computation methods such as machine learning into genomic prediction frameworks, the role of dimensionality reduction and feature selection, both being feature engineering techniques from machine learning literature, remains relatively underexplored. With dimensionality reduction and feature selection, overfitting induced by high dimensionality can be mitigated, thereby improving prediction performance on unseen test data. In this study, we systematically evaluated a pipeline that combines an initial feature engineering step with downstream genomic prediction. Our experiments were conducted on 1,512 elite soybean breeding lines with yield data collected from 2015 to 2024 by the University of Georgia soybean breeding program. We demonstrated that adding the initial dimensionality reduction and feature selection step can improve prediction performance over direct genomic prediction. We also compared our pipeline with the least absolute shrinkage and selection operator (LASSO), a classical method with embedded feature selection capability, and demonstrated the advantages of our approach. The results demonstrate that dimensionality reduction and feature selection can substantially improve soybean genomic prediction for elite soybean breeding lines. These findings suggest that feature engineering deserves greater attention in soybean genomic prediction pipelines and warrant evaluation in other crops and populations. By adopting modern machine learning terminology and standardized pipeline development practices, we further aim for this study to serve as a bridge, attracting researchers from the computational sciences to genomic prediction research.",
+        "author_corresponding": "Zenglu Li",
+        "author_corresponding_institution": "University of Georgia, Athens, GA, 30602, USA",
+        "authors": "Liang, S.; Vemuru, V. D.; Rasheed, K.; Liu, T.; Li, B.; Li, Z.",
+        "category": "genomics",
+        "date": "2026-12-05",
+        "doi": "10.64898/2026.12.05.771249",
+        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/05/2026.12.05.771249.source.xml",
+        "license": "cc_no",
+        "published": "NA",
+        "server": "bioRxiv",
+        "title": "Dimensionality Reduction and Feature Selection can Improve Genomic Prediction in Elite Soybean Germplasm",
+        "type": "new results",
+        "version": "1"
+      },
+      "reason": "link",
+      "since": "2026-12-06"
     }
   }
 }
