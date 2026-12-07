@@ -32,6 +32,9 @@ HERE = Path(__file__).resolve().parent
 STATE_PATH = HERE / "state.json"
 LONDON = ZoneInfo("Europe/London")
 API = "https://api.biorxiv.org/details/biorxiv"
+# bioRxiv's RSS feeds, on a server that still answers scripts while bioRxiv's website challenges them.
+BIORXIV_FEED = "https://connect.biorxiv.org/biorxiv_xml.php"
+RSS = "{http://purl.org/rss/1.0/}"
 CROSSREF = "https://api.crossref.org/works/"
 ARXIV_OAI = "https://oaipmh.arxiv.org/oai"
 OAI = "{http://www.openarchives.org/OAI/2.0/}"
@@ -313,6 +316,28 @@ def biorxiv_shows(p):
     return urlparse(landed).path == urlparse(link).path
 
 
+def biorxiv_feed_listed(subjects):
+    """The version ids of the papers in bioRxiv's RSS feeds for these subjects (e.g. 'systems_biology').
+
+    Each feed lists only the 30 newest new submissions in its subject, a day or two of them, and
+    no revisions. A feed that can't be read lists nothing, so its papers wait as usual.
+    """
+    listed = set()
+    for subject in sorted(subjects):
+        try:
+            root = ET.fromstring(http_bytes(f"{BIORXIV_FEED}?{urlencode({'subject': subject})}", max_size=4_000_000))
+        except (ET.ParseError, HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError) as exc:
+            print(f"bioRxiv's {subject} feed couldn't be read ({type(exc).__name__})")
+            continue
+        for item in root.iter(f"{RSS}item"):
+            link = re.fullmatch(r"https://www\.biorxiv\.org/content/(10\.\d+/\S+?)v(\d+)(?:\?\S*)?",
+                                (item.findtext(f"{RSS}link") or "").strip())
+            if link:
+                listed.add(f"{link[1]}@v{link[2]}")
+        time.sleep(1)
+    return listed
+
+
 def biorxiv_held(papers, today, deadline=float("inf")):
     """The bioRxiv papers to queue for a later run, as {version id: QUEUE_REASONS key}, because
     bioRxiv's website doesn't show them yet or couldn't be asked about them this run.
@@ -323,7 +348,7 @@ def biorxiv_held(papers, today, deadline=float("inf")):
     paper is answered or time.monotonic() passes `deadline`. When the website challenges automated
     requests altogether (403), as it has since about 4 December 2026, checking stops at once.
     Papers left unanswered wait until BIORXIV_WAIT_DAYS after posting, by when nearly all can
-    be opened.
+    be opened, unless bioRxiv's RSS feed for their subject lists them already.
     """
     pending, shown, challenged = list(papers), {}, False
     for _ in range(BIORXIV_CHECK_ROUNDS):
@@ -345,14 +370,17 @@ def biorxiv_held(papers, today, deadline=float("inf")):
             break
     held = {version_id(p): "not_shown" for p in papers if shown.get(version_id(p)) is False}
     settled = (today - timedelta(days=BIORXIV_WAIT_DAYS)).isoformat()
-    held.update({version_id(p): "link" for p in pending if p.get("date", "") > settled})
+    young = [p for p in pending if p.get("date", "") > settled]
+    subjects = {str(p.get("category", "")).strip().lower().replace(" ", "_") for p in young if str(p["version"]) == "1"}
+    listed = biorxiv_feed_listed(subjects) if subjects and time.monotonic() < deadline else set()
+    held.update({version_id(p): "link" for p in young if version_id(p) not in listed})
     if challenged:
         print("bioRxiv's website is challenging automated requests (HTTP 403), so links weren't checked")
     if shown or pending:
         print(f"bioRxiv's website shows {sum(shown.values())} of {len(shown) + len(pending)} papers; "
               f"{len(held)} queued for a later run, {len(pending)} couldn't be checked "
-              f"({len(pending) - sum(reason == 'link' for reason in held.values())} of them posted at least "
-              f"{BIORXIV_WAIT_DAYS} days ago, so sent)")
+              f"({len(pending) - len(young)} posted at least {BIORXIV_WAIT_DAYS} days ago and "
+              f"{sum(version_id(p) in listed for p in young)} listed in bioRxiv's feeds, so sent)")
     return held
 
 
@@ -925,10 +953,12 @@ def main(argv=None):
     primary = {ident: p for ident, p in primary.items() if ident not in delivered}
     related_records = {ident: p for ident, p in related_records.items() if ident not in delivered}
     # bioRxiv's API can list papers days before its website shows them, so those wait in the
-    # queue until their links work, or, when the website can't be checked, for BIORXIV_WAIT_DAYS.
+    # queue until their links work, or, when the website can't be checked, for BIORXIV_WAIT_DAYS
+    # unless bioRxiv's RSS feeds list them.
     candidates = {**primary, **related_records}
-    waiting = {ident: (candidates[ident], reason)
-               for ident, reason in biorxiv_held(candidates.values(), today, deadline).items()}
+    # A paper queued only for its affiliations passed this check already.
+    unchecked = [p for ident, p in candidates.items() if queue.get(ident, {}).get("reason") != "affiliations"]
+    waiting = {ident: (candidates[ident], reason) for ident, reason in biorxiv_held(unchecked, today, deadline).items()}
     primary = {ident: p for ident, p in primary.items() if ident not in waiting}
     related_records = {ident: p for ident, p in related_records.items() if ident not in waiting}
 

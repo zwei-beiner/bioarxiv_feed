@@ -244,9 +244,10 @@ class BiorxivWebsiteTests(unittest.TestCase):
         with self.assertRaises(HTTPError):
             self.shows(HTTPError(self.LINK, 403, "Forbidden", {"cf-mitigated": "challenge"}, None))
 
-    def held(self, papers, shown, deadline=float("inf")):
+    def held(self, papers, shown, deadline=float("inf"), listed=()):
         """biorxiv_held with the website faked: `shown` maps a paper's title to what checking it finds
-        (an exception to raise, or a list of what each try finds)."""
+        (an exception to raise, or a list of what each try finds); `listed` are the titles of the
+        papers bioRxiv's RSS feeds list."""
         checked = []
 
         def shows(p):
@@ -256,7 +257,9 @@ class BiorxivWebsiteTests(unittest.TestCase):
             if isinstance(answer, Exception):
                 raise answer
             return answer
+        feeds = {bd.version_id(p) for p in papers if p["title"] in listed}
         with patch.object(bd, "biorxiv_shows", side_effect=shows), patch.object(bd.time, "sleep") as self.sleep, \
+                patch.object(bd, "biorxiv_feed_listed", return_value=feeds) as self.feed_listed, \
                 redirect_stdout(io.StringIO()) as out:
             held = bd.biorxiv_held(papers, date(2026, 11, 17), deadline)
         titles = {bd.version_id(p): p["title"] for p in papers}
@@ -274,8 +277,8 @@ class BiorxivWebsiteTests(unittest.TestCase):
         held, checked, log = self.held(papers, {"Paper 1": None})
         self.assertEqual(len(checked), bd.BIORXIV_CHECK_ROUNDS)
         self.assertEqual(held, {"Paper 1": "link"})  # queued, to be checked again next run
-        self.assertIn("1 queued for a later run, 1 couldn't be checked (0 of them posted at least 3 days ago, so sent)",
-                      log)
+        self.assertIn("1 queued for a later run, 1 couldn't be checked (0 posted at least 3 days ago and 0 listed in "
+                      "bioRxiv's feeds, so sent)", log)
 
     def test_each_paper_waits_until_the_website_shows_it(self):
         # As on 27 November 2026, when one paper from a day was on the website and another wasn't.
@@ -303,8 +306,23 @@ class BiorxivWebsiteTests(unittest.TestCase):
         challenge = HTTPError(self.LINK, 403, "Forbidden", {"cf-mitigated": "challenge"}, None)
         held, _, log = self.held(papers, {"Paper 1": challenge})
         self.assertEqual(held, {"Paper 1": "link"})
-        self.assertIn("1 queued for a later run, 3 couldn't be checked (2 of them posted at least 3 days ago, so sent)",
-                      log)
+        self.assertIn("1 queued for a later run, 3 couldn't be checked (2 posted at least 3 days ago and 0 listed in "
+                      "bioRxiv's feeds, so sent)", log)
+
+    def test_new_submissions_in_biorxivs_feeds_go_out_at_once(self):
+        # The feeds, on connect.biorxiv.org, answer scripts; they list new submissions only.
+        papers = [paper(1), paper(2), paper(3, version=2), paper(4, category="Systems Biology")]
+        held, _, log = self.held(papers, {"Paper 1": None, "Paper 2": None, "Paper 3": None, "Paper 4": None},
+                                 listed={"Paper 1", "Paper 4"})
+        self.assertEqual(held, {"Paper 2": "link", "Paper 3": "link"})
+        self.feed_listed.assert_called_once_with({"bioinformatics", "systems_biology"})
+        self.assertIn("(0 posted at least 3 days ago and 2 listed in bioRxiv's feeds, so sent)", log)
+
+    def test_feeds_are_only_read_for_papers_that_would_wait(self):
+        self.held([paper(1, posted="2026-11-01"), paper(2, version=2)], {"Paper 1": None, "Paper 2": None})
+        self.feed_listed.assert_not_called()
+        self.held([paper(3)], {"Paper 3": True})
+        self.feed_listed.assert_not_called()
 
     def test_no_wait_when_switched_off(self):
         with patch.object(bd, "BIORXIV_WAIT_DAYS", 0):
@@ -315,6 +333,45 @@ class BiorxivWebsiteTests(unittest.TestCase):
         held, checked, log = self.held(papers, {}, deadline=0)
         self.assertEqual((held, checked), ({"Paper 1": "link", "Paper 2": "link"}, []))
         self.assertIn("2 couldn't be checked", log)
+
+
+def feed(*links):
+    """A bioRxiv subject RSS feed, shaped like connect.biorxiv.org's, with items at these links."""
+    items = "".join(f'''<item rdf:about="{link}"><title>A paper</title><link>
+{link}
+</link><dc:date>2026-12-04</dc:date></item>''' for link in links)
+    return ('''<?xml version="1.0" encoding="UTF-8" ?>
+<rdf:RDF xmlns="http://purl.org/rss/1.0/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+xmlns:dc="http://purl.org/dc/elements/1.1/"><channel rdf:about="https://connect.biorxiv.org"><title>bioRxiv</title>
+<link>https://connect.biorxiv.org</link></channel>''' + items + "</rdf:RDF>").encode()
+
+
+class BiorxivFeedTests(unittest.TestCase):
+    def listed(self, *responses):
+        self.urls = []
+
+        def fake(url, **_):
+            self.urls.append(url)
+            response = responses[len(self.urls) - 1]
+            if isinstance(response, Exception):
+                raise response
+            return response
+        with patch.object(bd, "http_bytes", fake), patch.object(bd.time, "sleep"), \
+                redirect_stdout(io.StringIO()) as self.log:
+            return bd.biorxiv_feed_listed({"systems_biology", "bioinformatics"})
+
+    def test_reads_each_subjects_feed(self):
+        listed = self.listed(feed("https://www.biorxiv.org/content/10.64898/2026.12.02.770713v1?rss=1"),
+                             feed("https://www.biorxiv.org/content/10.1101/2026.12.01.123456v1?rss=1",
+                                  "https://example.com/content/10.1101/2026.12.01.654321v1"))
+        self.assertEqual(listed, {"10.64898/2026.12.02.770713@v1", "10.1101/2026.12.01.123456@v1"})
+        self.assertEqual(self.urls, ["https://connect.biorxiv.org/biorxiv_xml.php?subject=bioinformatics",
+                                     "https://connect.biorxiv.org/biorxiv_xml.php?subject=systems_biology"])
+
+    def test_a_feed_that_cant_be_read_lists_nothing(self):
+        listed = self.listed(RuntimeError("Couldn't retrieve"), b"<html>busy</html>")
+        self.assertEqual(listed, set())
+        self.assertIn("bioRxiv's bioinformatics feed couldn't be read (RuntimeError)", self.log.getvalue())
 
 
 class OaiRecordsTests(unittest.TestCase):
@@ -548,11 +605,13 @@ class DailyRunTests(unittest.TestCase):
         self.get_candidates = MagicMock(return_value=({}, {}))
         self.real_biorxiv_held = bd.biorxiv_held
         self.biorxiv_held = MagicMock(return_value={})
+        self.feed_listed = MagicMock(return_value=set())
         self.arxiv_candidates = MagicMock(return_value={})
         self.send = MagicMock()
         self.lookup = MagicMock(return_value=([], [], "full"))
         for target, name, fake in ((bd, "STATE_PATH", self.state_path), (bd, "get_candidates", self.get_candidates),
                                    (bd, "biorxiv_held", self.biorxiv_held),
+                                   (bd, "biorxiv_feed_listed", self.feed_listed),
                                    (bd, "arxiv_candidates", self.arxiv_candidates),
                                    (bd, "send", self.send), (bd, "affiliation_lookup", self.lookup),
                                    (bd.time, "sleep", MagicMock())):
@@ -671,6 +730,14 @@ class DailyRunTests(unittest.TestCase):
             self.run_digest(now=(2026, 11, 20, 17, 5))
         self.assertIn("bioRxiv: New submissions (1)", self.sent()[1])
         self.assertEqual(self.state()["queue"], {})
+
+    def test_papers_queued_only_for_their_affiliations_arent_checked_on_biorxiv_again(self):
+        queued = {"paper": paper(2, posted="2026-11-16"), "reason": "affiliations", "since": "2026-11-16"}
+        self.save_state(queue={bd.version_id(paper(2)): queued})
+        self.offer([paper(1)])
+        self.run_digest()
+        self.assertEqual([p["title"] for p in self.biorxiv_held.call_args.args[0]], ["Paper 1"])
+        self.assertIn("Paper 2", self.sent()[1])
 
     def test_queued_papers_are_checked_again_and_sent_however_old(self):
         # Paper 2 is older than any run's window on bioRxiv's API, so only the queue still has it.
