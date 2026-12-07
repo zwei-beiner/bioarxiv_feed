@@ -15,7 +15,7 @@ from urllib.error import HTTPError
 
 from biorxiv_digest import (
     LONDON, abstract, affiliation_lookup, annotate, article_link,
-    department_labels, digest_message, institution_labels, jats_affiliations, pdf_front_matter,
+    department_labels, digest_messages, institution_labels, jats_affiliations, pdf_front_matter,
 )
 
 HAVE_PYPDF = importlib.util.find_spec("pypdf") is not None
@@ -377,31 +377,41 @@ class AbstractTests(unittest.TestCase):
                          "Docking tools predict protein-ligand structures.\n\nWe show p < 0.05 where x<y.")
 
 
-def render(new=(), revised=(), related=(), older=(), arxiv=None, arxiv_error=None, queued=()):
-    msg = digest_message(date(2026, 11, 17), date(2026, 11, 4), list(new), list(revised),
-                         list(related), list(older), datetime(2026, 11, 17, 17, 5, tzinfo=LONDON), False,
-                         arxiv=arxiv, arxiv_start=date(2026, 11, 11), arxiv_error=arxiv_error, queued=queued)
+def render(new=(), revised=(), related=(), older=(), arxiv=None, arxiv_error=None, queued=(), server="bioRxiv"):
+    """The subject, plain text and HTML of one server's email."""
+    messages = digest_messages(date(2026, 11, 17), date(2026, 11, 4), list(new), list(revised),
+                               list(related), list(older), datetime(2026, 11, 17, 17, 5, tzinfo=LONDON), False,
+                               arxiv=arxiv, arxiv_start=date(2026, 11, 11), arxiv_error=arxiv_error, queued=queued)
+    msg = messages[("bioRxiv", "arXiv").index(server)]
     return (msg["Subject"], msg.get_body(preferencelist=("plain",)).get_content(),
             msg.get_body(preferencelist=("html",)).get_content())
 
 
 class EmailTests(unittest.TestCase):
-    def test_subject_counts_each_server(self):
-        subject, plain, _ = render(new=[PAPER], revised=[PAPER], related=[PAPER], older=[PAPER],
-                                   arxiv={"new": [ARXIV_PAPER], "older": [ARXIV_PAPER]})
-        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 4 bioRxiv, 2 arXiv")
+    def test_each_server_gets_its_own_email(self):
+        papers = dict(new=[PAPER], revised=[PAPER], related=[PAPER], older=[PAPER],
+                      arxiv={"new": [ARXIV_PAPER], "older": [ARXIV_PAPER]})
+        subject, plain, _ = render(**papers)
+        self.assertEqual(subject, "bioRxiv — 2026-11-17 — 0 flagged, 4 papers")
         for section in ("bioRxiv: New submissions (1)", "bioRxiv: Revisions (1)",
-                        "bioRxiv: Late / previously missed papers (1)", "arXiv: New submissions (1)",
-                        "arXiv: Cross-lists (0)", "arXiv: Late / previously missed papers (1)"):
+                        "bioRxiv: Late / previously missed papers (1)"):
+            self.assertIn(section, plain)
+        self.assertIn("bioRxiv posting dates checked: 2026-11-04 to 2026-11-17", plain)
+        self.assertNotIn("arXiv", plain.replace("arXiv-style", ""))
+        subject, plain, _ = render(**papers, server="arXiv")
+        self.assertEqual(subject, "arXiv — 2026-11-17 — 0 flagged, 2 papers")
+        for section in ("arXiv: New submissions (1)", "arXiv: Cross-lists (0)",
+                        "arXiv: Late / previously missed papers (1)"):
             self.assertIn(section, plain)
         self.assertIn("arXiv announcement dates checked: 2026-11-11 to 2026-11-17", plain)
+        self.assertNotIn("bioRxiv", plain)
 
     def test_flagged_papers_get_their_own_first_section(self):
         star = dict(PAPER, title="Starred paper", _uni=["Oxford"], _dept=[], _aff_status="full")
         diamond = dict(PAPER, title="Diamond paper", _uni=[], _dept=["Physics"], _aff_status="full")
         other = dict(PAPER, title="Unflagged paper", _uni=[], _dept=[], _aff_status="full")
         subject, plain, html = render(new=[star, other], older=[diamond])
-        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 2 flagged, 3 bioRxiv, 0 arXiv")
+        self.assertEqual(subject, "bioRxiv — 2026-11-17 — 2 flagged, 3 papers")
         flagged_at = plain.index("Flagged: matching institution or department (2)")
         new_at = plain.index("bioRxiv: New submissions (1)")
         for title in ("Starred paper", "Diamond paper"):
@@ -415,18 +425,21 @@ class EmailTests(unittest.TestCase):
         # Most arXiv authors work in the matched departments, so a department alone doesn't flag them.
         star = dict(ARXIV_PAPER, title="Starred arXiv paper", _uni=["DeepMind"], _dept=[], _aff_status="full")
         diamond = dict(ARXIV_PAPER, title="Diamond arXiv paper", _uni=[], _dept=["Statistics"], _aff_status="full")
-        subject, plain, html = render(arxiv={"cross": [star, diamond]})
-        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 1 flagged, 0 bioRxiv, 2 arXiv")
-        flagged_at = plain.index("Flagged: matching institution or department (1)")
+        subject, plain, html = render(arxiv={"cross": [star, diamond]}, server="arXiv")
+        self.assertEqual(subject, "arXiv — 2026-11-17 — 1 flagged, 2 papers")
+        flagged_at = plain.index("Flagged: matching institution (1)")
         cross_at = plain.index("arXiv: Cross-lists (1)")
         self.assertTrue(flagged_at < plain.index("Starred arXiv paper") < cross_at < plain.index("Diamond arXiv paper"))
         self.assertIn("◆ Statistics", html)
+        self.assertIn("these don't flag arXiv papers", plain)
 
-    def test_empty_digest_says_so(self):
-        subject, plain, html = render()
-        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — No new papers")
-        self.assertIn("No new papers to email today.", plain)
-        self.assertIn("No new papers to email today.", html)
+    def test_empty_digests_say_so(self):
+        for server in ("bioRxiv", "arXiv"):
+            with self.subTest(server):
+                subject, plain, html = render(server=server)
+                self.assertEqual(subject, f"{server} — 2026-11-17 — No new papers")
+                self.assertIn("No new papers to email today.", plain)
+                self.assertIn("No new papers to email today.", html)
 
     def test_matches_are_badged(self):
         p = dict(PAPER, _uni=["Cambridge", "MIT"], _dept=["Statistics"], _aff_status="full")
@@ -459,7 +472,7 @@ class EmailTests(unittest.TestCase):
         self.assertNotIn("| bioinformatics", plain)
 
     def test_arxiv_papers_show_their_categories_and_link_to_arxiv(self):
-        _, plain, html = render(arxiv={"cross": [ARXIV_PAPER]})
+        _, plain, html = render(arxiv={"cross": [ARXIV_PAPER]}, server="arXiv")
         self.assertIn(f"[arXiv cs.LG, q-bio.BM] {ARXIV_PAPER['title']} (v1)", plain)
         self.assertIn(">arXiv cs.LG, q-bio.BM</span><a href=", html)
         for body in (plain, html):
@@ -479,34 +492,42 @@ class EmailTests(unittest.TestCase):
         flagged_ai = dict(PAPER, title="Flagged AI paper", abstract=method, _uni=["Oxford"], _dept=[], _aff_status="full")
         biorxiv_ai = dict(PAPER, title="bioRxiv AI paper", abstract=method)
         arxiv_ai = dict(ARXIV_PAPER, title="arXiv AI paper", abstract="A diffusion model for binder design.")
-        _, plain, html = render(new=[flagged_ai, biorxiv_ai, PAPER], arxiv={"cross": [arxiv_ai, ARXIV_PAPER]})
+        papers = dict(new=[flagged_ai, biorxiv_ai, PAPER], arxiv={"cross": [arxiv_ai, ARXIV_PAPER]})
+        _, plain, html = render(**papers)
         flagged_at = plain.index("Flagged: matching institution or department (1)")
-        ai_at = plain.index("AI methods: papers naming an AI method (2)")
+        ai_at = plain.index("AI methods: papers naming an AI method (1)")
         new_at = plain.index("bioRxiv: New submissions (1)")
-        # A flagged paper stays in Flagged; the others come from both servers, ahead of each server's sections.
+        # A flagged paper stays in Flagged; each email has its own AI section, ahead of its server's sections.
         self.assertTrue(flagged_at < plain.index("Flagged AI paper") < ai_at < plain.index("bioRxiv AI paper")
-                        < plain.index("arXiv AI paper") < new_at < plain.index(PAPER["title"]))
-        for title in ("Flagged AI paper", "bioRxiv AI paper", "arXiv AI paper"):
+                        < new_at < plain.index(PAPER["title"]))
+        for title in ("Flagged AI paper", "bioRxiv AI paper"):
             self.assertEqual(plain.count(title), 1)
-        self.assertIn("arXiv: Cross-lists (1)", plain)
-        self.assertLess(html.index("AI methods: papers naming an AI method (2)"), html.index("bioRxiv: New submissions (1)"))
+        self.assertLess(html.index("AI methods: papers naming an AI method (1)"),
+                        html.index("bioRxiv: New submissions (1)"))
+        _, plain, _ = render(**papers, server="arXiv")
+        self.assertTrue(plain.index("AI methods: papers naming an AI method (1)") < plain.index("arXiv AI paper")
+                        < plain.index("arXiv: Cross-lists (1)") < plain.index(ARXIV_PAPER["title"]))
 
     def test_failed_arxiv_check_is_announced(self):
         error = "RuntimeError: Couldn't retrieve https://oaipmh.arxiv.org/oai"
-        subject, plain, html = render(new=[PAPER], arxiv_error=error)
-        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 1 bioRxiv, arXiv check failed")
+        subject, plain, html = render(new=[PAPER], arxiv_error=error, server="arXiv")
+        self.assertEqual(subject, "arXiv — 2026-11-17 — check failed")
         self.assertIn(f"arXiv check FAILED ({error}); its papers will come after its next successful check.", plain)
         self.assertIn("arXiv check FAILED", html)
         self.assertNotIn("arXiv: New submissions", plain)
-        self.assertIn("bioRxiv: New submissions (1)", plain)
+        self.assertNotIn("No new papers", plain)
+        self.assertEqual(render(new=[PAPER], arxiv_error=error)[0], "bioRxiv — 2026-11-17 — 0 flagged, 1 paper")
 
-    def test_the_queue_gets_one_line_in_the_header(self):
+    def test_each_email_counts_its_own_queue_in_one_line(self):
         queued = [(PAPER, "affiliations"), (PAPER, "not_shown"), (PAPER, "link"), (ARXIV_PAPER, "affiliations")]
         _, plain, html = render(new=[PAPER], queued=queued)
-        line = ("4 paper(s) wait in the queue to be checked again for a later email: 1 not on bioRxiv's website "
-                "yet, 1 posted on bioRxiv less than 3 days ago, whose links couldn't be checked, 2 whose "
+        line = ("3 paper(s) wait in the queue to be checked again for a later email: 1 not on bioRxiv's website "
+                "yet, 1 posted on bioRxiv less than 3 days ago, whose links couldn't be checked, 1 whose "
                 "affiliations couldn't be looked up.")
         self.assertEqual((plain.count(line), html.count(escape(line))), (1, 1))
+        _, plain, _ = render(new=[PAPER], queued=queued, server="arXiv")
+        self.assertIn("1 paper(s) wait in the queue to be checked again for a later email: 1 whose affiliations "
+                      "couldn't be looked up.", plain)
 
     def test_paper_metadata_is_escaped_in_html(self):
         p = dict(PAPER, title='<img src=x onerror="alert(1)"> & co', authors="<b>Eve</b>")

@@ -541,8 +541,8 @@ ENV = {"SMTP_USER": "me@gmail.com", "SMTP_PASSWORD": "app-password",
 
 class SendTests(unittest.TestCase):
     def message(self):
-        return bd.digest_message(date(2026, 11, 17), date(2026, 11, 4), [], [], [], [],
-                                 datetime(2026, 11, 17, 17, 5, tzinfo=bd.LONDON), False)
+        return bd.digest_messages(date(2026, 11, 17), date(2026, 11, 4), [], [], [], [],
+                                  datetime(2026, 11, 17, 17, 5, tzinfo=bd.LONDON), False)[0]
 
     def test_sends_one_message_over_ssl(self):
         msg = self.message()
@@ -634,9 +634,11 @@ class DailyRunTests(unittest.TestCase):
             bd.main(list(argv))
         return out.getvalue()
 
-    def sent(self):
-        self.send.assert_called_once()
-        msg = self.send.call_args.args[0]
+    def sent(self, server="bioRxiv"):
+        """The subject and plain text of the run's email from `server`, after checking it sent both, bioRxiv's first."""
+        emails = [c.args[0] for c in self.send.call_args_list]
+        self.assertEqual([msg["Subject"].split(" — ")[0] for msg in emails], ["bioRxiv", "arXiv"])
+        msg = emails[("bioRxiv", "arXiv").index(server)]
         return msg["Subject"], msg.get_body(preferencelist=("plain",)).get_content()
 
     def state(self):
@@ -649,7 +651,7 @@ class DailyRunTests(unittest.TestCase):
         self.run_digest()
         self.get_candidates.assert_called_once_with(date(2026, 11, 4), date(2026, 11, 17), full_history=False)
         subject, body = self.sent()
-        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 5 bioRxiv, 0 arXiv")
+        self.assertEqual(subject, "bioRxiv — 2026-11-17 — 0 flagged, 5 papers")
         # Paper 5, posted on the day of the last email but not in it, is current; only paper 3 is late.
         for section in ("bioRxiv: New submissions (1)", "bioRxiv: Revisions (1)",
                         "bioRxiv: Related from other categories (approximate keyword matches) (2)",
@@ -667,7 +669,8 @@ class DailyRunTests(unittest.TestCase):
     def test_nothing_new_still_sends_a_no_new_papers_email(self):
         self.offer([SEEN])
         self.run_digest()
-        self.assertEqual(self.sent()[0], "bioRxiv & arXiv — 2026-11-17 — No new papers")
+        self.assertEqual(self.sent()[0], "bioRxiv — 2026-11-17 — No new papers")
+        self.assertEqual(self.sent("arXiv")[0], "arXiv — 2026-11-17 — No new papers")
         self.assertEqual(self.state()["last_successful_date"], "2026-11-17")
 
     def test_dry_run_sends_nothing_and_keeps_state(self):
@@ -684,6 +687,25 @@ class DailyRunTests(unittest.TestCase):
         with self.assertRaises(smtplib.SMTPException):
             self.run_digest()
         self.assertEqual(self.state_path.read_text(), before)
+
+    def test_a_sent_email_is_recorded_even_if_the_next_one_fails(self):
+        old = {"paper": arxiv_paper(8, posted="2026-11-10"), "reason": "affiliations", "since": "2026-11-10"}
+        self.save_state(queue={bd.version_id(arxiv_paper(8)): old},
+                        arxiv={"last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-10"})
+        self.offer([paper(1)])
+        self.offer_arxiv(arxiv_paper(2))
+        statuses = {"Paper 1": "full", "arXiv paper 2": "full", "arXiv paper 8": "retry"}
+        self.lookup.side_effect = lambda p, online=True: ([], [], statuses[p["title"]])
+        self.send.side_effect = [None, smtplib.SMTPException("rejected")]
+        with self.assertRaises(smtplib.SMTPException):
+            self.run_digest()
+        state = self.state()
+        self.assertIn(bd.version_id(paper(1)), state["delivered"])
+        self.assertEqual(state["last_successful_date"], "2026-11-17")
+        # arXiv's part is as before this run, so the next run sends its email.
+        self.assertNotIn(bd.version_id(arxiv_paper(2)), state["delivered"])
+        self.assertEqual(state["arxiv"]["last_successful_date"], "2026-11-16")
+        self.assertEqual(state["queue"], {bd.version_id(arxiv_paper(8)): old})
 
     def test_sunday_rescans_monitored_history_in_weekly_windows(self):
         self.run_digest(now=(2026, 11, 22, 17, 5))
@@ -702,7 +724,7 @@ class DailyRunTests(unittest.TestCase):
         self.offer([paper(1), paper(3, posted="2026-11-16")])
         self.run_digest()
         subject, body = self.sent()
-        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 1 bioRxiv, 0 arXiv")
+        self.assertEqual(subject, "bioRxiv — 2026-11-17 — 0 flagged, 1 paper")
         self.assertIn("1 paper(s) wait in the queue to be checked again for a later email: "
                       "1 not on bioRxiv's website yet.", body)
         self.assertIn("Paper 3", body)
@@ -768,7 +790,7 @@ class DailyRunTests(unittest.TestCase):
         self.save_state(arxiv={"last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-10"})
         self.offer_arxiv(arxiv_paper(1, posted="2026-11-16"), arxiv_paper(2, posted="2026-11-13"))
         self.run_digest()
-        _, body = self.sent()
+        _, body = self.sent("arXiv")
         self.assertIn("arXiv: New submissions (1)", body)
         self.assertIn("arXiv: Late / previously missed papers (1)", body)
 
@@ -780,8 +802,8 @@ class DailyRunTests(unittest.TestCase):
         self.run_digest()
         # The first arXiv check covers today, skipping versions submitted long before.
         self.arxiv_candidates.assert_called_once_with(date(2026, 11, 17), date(2026, 11, 17), date(2026, 11, 3))
-        subject, body = self.sent()
-        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 0 bioRxiv, 3 arXiv")
+        subject, body = self.sent("arXiv")
+        self.assertEqual(subject, "arXiv — 2026-11-17 — 0 flagged, 3 papers")
         for section in ("arXiv: New submissions (1)", "arXiv: Cross-lists (1)", "arXiv: Late / previously missed papers (1)"):
             self.assertIn(section, body)
         self.assertNotIn(seen["title"], body)
@@ -808,10 +830,12 @@ class DailyRunTests(unittest.TestCase):
         with patch.object(bd, "RUN_BUDGET_SECONDS", 0):
             self.run_digest()
         subject, body = self.sent()
-        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 0 bioRxiv, arXiv check failed")
+        self.assertEqual(subject, "bioRxiv — 2026-11-17 — No new papers")
         self.assertIn("This run reached its 0-hour limit, so it stopped checking and sent what it had", body)
         self.assertIn("2 paper(s) wait in the queue to be checked again for a later email: "
                       "2 whose affiliations couldn't be looked up.", body)
+        subject, body = self.sent("arXiv")
+        self.assertEqual(subject, "arXiv — 2026-11-17 — check failed")
         self.assertIn("arXiv check FAILED (RuntimeError: the run reached its 0-hour limit first)", body)
         self.arxiv_candidates.assert_not_called()
         self.assertEqual([c.args[1] for c in self.lookup.call_args_list], [False, False])
@@ -829,7 +853,7 @@ class DailyRunTests(unittest.TestCase):
         self.lookup.side_effect = lambda p, online=True: ([], [], statuses[p["title"]])
         self.run_digest()
         subject, body = self.sent()
-        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 2 bioRxiv, 0 arXiv")
+        self.assertEqual(subject, "bioRxiv — 2026-11-17 — 0 flagged, 2 papers")
         self.assertIn("1 paper(s) wait in the queue to be checked again for a later email: "
                       "1 whose affiliations couldn't be looked up.", body)
         self.assertNotIn("Paper 1", body)
@@ -843,13 +867,13 @@ class DailyRunTests(unittest.TestCase):
         self.save_state(queue={bd.version_id(arxiv_paper(4)): queued})
         self.arxiv_candidates.side_effect = RuntimeError("Couldn't retrieve https://oaipmh.arxiv.org/oai")
         self.run_digest()
-        self.assertNotIn("arXiv paper 4", self.sent()[1])
+        self.assertNotIn("arXiv paper 4", self.sent("arXiv")[1])
         self.assertEqual(self.state()["queue"], {bd.version_id(arxiv_paper(4)): queued})
         # Once arXiv can be checked, it goes out as new, not late.
         self.arxiv_candidates.side_effect = None
         self.send.reset_mock()
         self.run_digest(now=(2026, 11, 18, 17, 5))
-        self.assertIn("arXiv: New submissions (1)", self.sent()[1])
+        self.assertIn("arXiv: New submissions (1)", self.sent("arXiv")[1])
         self.assertEqual(self.state()["queue"], {})
 
     def test_failed_arxiv_check_still_sends_biorxiv_papers(self):
@@ -858,8 +882,9 @@ class DailyRunTests(unittest.TestCase):
         arxiv_state = {"last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-10"}
         self.save_state(arxiv=arxiv_state)
         log = self.run_digest()
-        subject, body = self.sent()
-        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 0 flagged, 1 bioRxiv, arXiv check failed")
+        self.assertEqual(self.sent()[0], "bioRxiv — 2026-11-17 — 0 flagged, 1 paper")
+        subject, body = self.sent("arXiv")
+        self.assertEqual(subject, "arXiv — 2026-11-17 — check failed")
         self.assertIn("arXiv check FAILED (RuntimeError: Couldn't retrieve", body)
         self.assertIn("arXiv check failed", log)
         state = self.state()
@@ -873,7 +898,7 @@ class DailyRunTests(unittest.TestCase):
         self.lookup.return_value = (["Oxford"], ["Statistics"], "full")
         self.run_digest()
         subject, body = self.sent()
-        self.assertEqual(subject, "bioRxiv & arXiv — 2026-11-17 — 1 flagged, 1 bioRxiv, 0 arXiv")
+        self.assertEqual(subject, "bioRxiv — 2026-11-17 — 1 flagged, 1 paper")
         self.assertIn("★ Matching institutions: Oxford", body)
         self.assertIn("◆ Matching departments: Statistics", body)
 

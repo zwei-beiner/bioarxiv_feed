@@ -243,6 +243,11 @@ def version_id(p):
     return f"{doi}@v{version}"
 
 
+def server_of(p):
+    """Which email a paper goes in: "arXiv" or "bioRxiv"."""
+    return "arXiv" if p.get("server") == "arXiv" else "bioRxiv"
+
+
 def arxiv_url(p, page):
     """The arxiv.org page, e.g. 'abs' or 'html', of this version of an arXiv paper."""
     return f"https://arxiv.org/{page}/{quote(str(p['arxiv_id']), safe='/')}v{quote(str(p['version']), safe='')}"
@@ -794,106 +799,95 @@ def html_entry(p):
             f'<p style="line-height:1.45"><b>Abstract:</b> {abs_html}</p></li>')
 
 
-def digest_message(today, start, new, revised, related, older, checked_at, sunday,
-                   arxiv=None, arxiv_start=None, arxiv_error=None, queued=(), out_of_time=False):
-    """The email. `arxiv` maps ARXIV_GROUPS to papers; `arxiv_error` says why arXiv couldn't be checked;
-    `queued` lists (paper, QUEUE_REASONS key) for papers waiting in the queue for a later run;
-    `out_of_time` says the run reached RUN_BUDGET_SECONDS before checking everything."""
-    arxiv = {name: list((arxiv or {}).get(name, [])) for name in ARXIV_GROUPS}
-    # All groups are newly unreported DOI/version pairs, including historical additions.
-    biorxiv_papers = new + revised + related + older
-    arxiv_papers = sum(arxiv.values(), [])
-    all_papers = biorxiv_papers + arxiv_papers
-    # Papers with a matching institution, or bioRxiv ones with a matching department, move into their
-    # own first section. Most arXiv authors work in those departments, so for arXiv they're only badges.
-    flagged = [p for p in all_papers if p.get("_uni") or (p.get("_dept") and p.get("server") != "arXiv")]
-    # Then papers naming an AI method get their own section, from both servers.
-    ai = [p for p in all_papers if p not in flagged and ai_labels(p)]
-    top = flagged + ai
-    new, revised, related, older = ([p for p in group if p not in top]
-                                    for group in (new, revised, related, older))
-    arxiv = {name: [p for p in items if p not in top] for name, items in arxiv.items()}
-    n = len(all_papers)
-    heading = (f"bioRxiv & arXiv — {today} — {len(flagged)} flagged, {len(biorxiv_papers)} bioRxiv, "
-               + ("arXiv check failed" if arxiv_error else f"{len(arxiv_papers)} arXiv"))
-    if n == 0 and not arxiv_error:
-        heading = f"bioRxiv & arXiv — {today} — No new papers"
-    groups = [("Flagged: matching institution or department", flagged),
-              ("AI methods: papers naming an AI method", ai), ("bioRxiv: New submissions", new),
-              ("bioRxiv: Revisions", revised),
-              ("bioRxiv: Related from other categories (approximate keyword matches)", related),
-              ("bioRxiv: Late / previously missed papers", older)]
-    if not arxiv_error:
-        groups += [("arXiv: New submissions", arxiv["new"]), ("arXiv: Cross-lists", arxiv["cross"]),
-                   ("arXiv: Replacements", arxiv["replaced"]),
-                   ("arXiv: Related from other categories (keyword matches)", arxiv["related"]),
-                   ("arXiv: Late / previously missed papers", arxiv["older"])]
-    marked_uni = sum(bool(p.get("_uni")) for p in all_papers)
-    marked_dept = sum(bool(p.get("_dept")) for p in all_papers)
-    marked_ai = sum(bool(ai_labels(p)) for p in all_papers)
-    unsure = sum(p.get("_aff_status") == "unavailable" for p in all_papers)
-    arxiv_checked = (f"arXiv check FAILED ({arxiv_error}); its papers will come after its next successful check."
-                     if arxiv_error else f"arXiv announcement dates checked: {arxiv_start or today} to {today}")
-    reasons = [QUEUE_REASONS[reason] for _, reason in queued]
-    link_notes = ([f"{len(queued)} paper(s) wait in the queue to be checked again for a later email: "
-                   + ", ".join(f"{reasons.count(r)} {r}" for r in QUEUE_REASONS.values() if r in reasons) + "."]
-                  if queued else [])
-    link_notes += ([f"This run reached its {RUN_BUDGET_SECONDS // 3600}-hour limit, so it stopped checking and sent "
-                    "what it had; papers it didn't get to wait in the queue."] if out_of_time else [])
-    header = [
-        heading,
-        "",
-        f"Checked at: {checked_at.strftime('%Y-%m-%d %H:%M %Z')}",
-        f"bioRxiv posting dates checked: {start.isoformat()} to {today.isoformat()}",
-        "bioRxiv Sunday full-history reconciliation: " + ("yes" if sunday else "no"),
-        *link_notes,
-        arxiv_checked,
-        f"★ {marked_uni} papers with matching institutional affiliations ({', '.join(INSTITUTIONS)}).",
-        f"◆ {marked_dept} papers with matching author departments ({', '.join(DEPARTMENTS)}); "
-        "these flag bioRxiv papers only.",
-        f"▲ {marked_ai} papers naming AI methods ({', '.join(AI_METHODS)}).",
-        f"? {unsure} paper(s) did not have complete affiliation metadata available.",
-        "",
-    ]
-    if n == 0:
-        header.extend(["No new papers to email today.",
-                       "The API check completed but no previously unreported paper versions were found.", ""])
-    plain = header[:]
+def render_email(heading, checked_at, notes, sections, footnotes, alert=None, empty=None):
+    """One email: header lines `notes`, then `sections` as (label, papers) pairs. `alert` is a
+    failure to show in red; `empty` is what to say when there are no papers."""
+    checked = f"Checked at: {checked_at.strftime('%Y-%m-%d %H:%M %Z')}"
+    plain = [heading, "", checked, *notes, ""]
     html = ["<html><body style='font-family:Arial,sans-serif'>", f"<h2>{escape(heading)}</h2>",
-            f"<p>Checked at {escape(checked_at.strftime('%Y-%m-%d %H:%M %Z'))}. "
-            f"bioRxiv posting date range: {start} to {today}. "
-            f"bioRxiv Sunday full-history reconciliation: {'yes' if sunday else 'no'}."
-            + "".join(f" {escape(line)}" for line in link_notes)
-            + ("" if arxiv_error else f" arXiv announcement date range: {arxiv_start or today} to {today}.") + "</p>",
-            f"<p><b>★ {marked_uni}</b> papers with matching institutional affiliations "
-            f"({escape(', '.join(INSTITUTIONS))}).<br>"
-            f"<b>◆ {marked_dept}</b> papers with matching author departments "
-            f"({escape(', '.join(DEPARTMENTS))}); these flag bioRxiv papers only.<br>"
-            f"<b>▲ {marked_ai}</b> papers naming AI methods ({escape(', '.join(AI_METHODS))}).<br>"
-            f"? {unsure} papers with unavailable full affiliations.</p>"]
-    if arxiv_error:
-        html.append(f"<p style='color:#b00020'><b>{escape(arxiv_checked)}</b></p>")
-    if n == 0:
-        html.append("<p><b>No new papers to email today.</b> The check succeeded, "
-                    "but there were no previously unreported paper versions.</p>")
-    for label, items in groups:
+            "<p>" + "<br>".join(escape(line) for line in [checked, *notes]) + "</p>"]
+    if alert:
+        plain += [alert, ""]
+        html.append(f"<p style='color:#b00020'><b>{escape(alert)}</b></p>")
+    if empty:
+        plain += [empty, ""]
+        html.append(f"<p><b>{escape(empty)}</b></p>")
+    for label, items in sections:
         plain += [label + f" ({len(items)})", "=" * 30]
         plain += ["\n\n".join(plain_entry(p, i) for i, p in enumerate(items, 1)) if items else "None", ""]
         html += [f"<h3>{escape(label)} ({len(items)})</h3>",
                  "<ol>" + "".join(html_entry(p) for p in items) + "</ol>" if items else "<p>None</p>"]
-    plain += ["", "Notes: bioRxiv does not provide arXiv-style formal cross-listings; related items are keyword matches.",
-              "Full author affiliation retrieval sometimes fails; an unmarked paper is not proof of no match.",
-              "bioRxiv gives posting dates, not times, so one day's papers can arrive over two emails.",
-              "arXiv affiliations come from each paper's HTML version, which some papers lack."]
-    html.append("<p style='font-size:12px;color:#555'>Related papers are keyword matches, not official "
-                "cross-listings. Unavailable affiliations are not verified non-matches. "
-                "bioRxiv gives posting dates, not times, so one day's papers can arrive over two emails. "
-                "arXiv affiliations come from each paper's HTML version, which some papers lack.</p></body></html>")
+    plain += ["", "Notes: " + footnotes[0], *footnotes[1:]]
+    html.append(f"<p style='font-size:12px;color:#555'>{escape(' '.join(footnotes))}</p></body></html>")
     msg = EmailMessage()
     msg["Subject"] = heading
     msg.set_content("\n".join(plain))
     msg.add_alternative("\n".join(html), subtype="html")
     return msg
+
+
+def digest_messages(today, start, new, revised, related, older, checked_at, sunday,
+                    arxiv=None, arxiv_start=None, arxiv_error=None, queued=(), out_of_time=False):
+    """The bioRxiv email and the arXiv email. `arxiv` maps ARXIV_GROUPS to papers; `arxiv_error` says
+    why arXiv couldn't be checked; `queued` lists (paper, QUEUE_REASONS key) for papers waiting in the
+    queue for a later run; `out_of_time` says the run reached RUN_BUDGET_SECONDS before checking everything."""
+    arxiv = {name: list((arxiv or {}).get(name, [])) for name in ARXIV_GROUPS}
+    # All groups are newly unreported DOI/version pairs, including historical additions.
+    sources = {
+        "bioRxiv": [("bioRxiv: New submissions", new), ("bioRxiv: Revisions", revised),
+                    ("bioRxiv: Related from other categories (approximate keyword matches)", related),
+                    ("bioRxiv: Late / previously missed papers", older)],
+        "arXiv": [("arXiv: New submissions", arxiv["new"]), ("arXiv: Cross-lists", arxiv["cross"]),
+                  ("arXiv: Replacements", arxiv["replaced"]),
+                  ("arXiv: Related from other categories (keyword matches)", arxiv["related"]),
+                  ("arXiv: Late / previously missed papers", arxiv["older"])],
+    }
+    limit = ([f"This run reached its {RUN_BUDGET_SECONDS // 3600}-hour limit, so it stopped checking and sent "
+              "what it had; papers it didn't get to wait in the queue."] if out_of_time else [])
+    messages = []
+    for server, groups in sources.items():
+        papers = sum((items for _, items in groups), [])
+        # Papers with a matching institution, or bioRxiv ones with a matching department, move into their
+        # own first section. Most arXiv authors work in those departments, so for arXiv they're only badges.
+        flagged = [p for p in papers if p.get("_uni") or (p.get("_dept") and server == "bioRxiv")]
+        # Then papers naming an AI method get their own section.
+        ai = [p for p in papers if p not in flagged and ai_labels(p)]
+        top = flagged + ai
+        sections = [("Flagged: matching institution" + (" or department" if server == "bioRxiv" else ""), flagged),
+                    ("AI methods: papers naming an AI method", ai)]
+        sections += [(label, [p for p in items if p not in top]) for label, items in groups]
+        failed = server == "arXiv" and arxiv_error
+        counts = f"{len(flagged)} flagged, {len(papers)} paper{'s' * (len(papers) != 1)}"
+        heading = f"{server} — {today} — " + ("check failed" if failed else counts if papers else "No new papers")
+        waiting = [QUEUE_REASONS[reason] for p, reason in queued if server_of(p) == server]
+        notes = ([f"bioRxiv posting dates checked: {start} to {today}",
+                  "bioRxiv Sunday full-history reconciliation: " + ("yes" if sunday else "no")]
+                 if server == "bioRxiv" else
+                 [] if failed else [f"arXiv announcement dates checked: {arxiv_start or today} to {today}"])
+        notes += ([f"{len(waiting)} paper(s) wait in the queue to be checked again for a later email: "
+                   + ", ".join(f"{waiting.count(r)} {r}" for r in QUEUE_REASONS.values() if r in waiting) + "."]
+                  if waiting else [])
+        notes += limit
+        notes += [f"★ {sum(bool(p.get('_uni')) for p in papers)} papers with matching institutional affiliations "
+                  f"({', '.join(INSTITUTIONS)}).",
+                  f"◆ {sum(bool(p.get('_dept')) for p in papers)} papers with matching author departments "
+                  f"({', '.join(DEPARTMENTS)})" + ("." if server == "bioRxiv" else "; these don't flag arXiv papers."),
+                  f"▲ {sum(bool(ai_labels(p)) for p in papers)} papers naming AI methods ({', '.join(AI_METHODS)}).",
+                  f"? {sum(p.get('_aff_status') == 'unavailable' for p in papers)} paper(s) did not have complete "
+                  "affiliation metadata available."]
+        footnotes = (["bioRxiv does not provide arXiv-style formal cross-listings; related items are keyword matches.",
+                      "Full author affiliation retrieval sometimes fails; an unmarked paper is not proof of no match.",
+                      "bioRxiv gives posting dates, not times, so one day's papers can arrive over two emails."]
+                     if server == "bioRxiv" else
+                     ["arXiv affiliations come from each paper's HTML version or, failing that, the first page of "
+                      "its PDF.", "Full author affiliation retrieval sometimes fails; an unmarked paper is not proof "
+                      "of no match."])
+        alert = (f"arXiv check FAILED ({arxiv_error}); its papers will come after its next successful check."
+                 if failed else None)
+        empty = None if papers or failed else ("No new papers to email today. The check completed but no "
+                                               "previously unreported paper versions were found.")
+        messages.append(render_email(heading, checked_at, notes, [] if failed else sections, footnotes, alert, empty))
+    return messages
 
 
 def send(msg):
@@ -905,7 +899,7 @@ def send(msg):
     msg["From"] = os.getenv("EMAIL_FROM", username)
     msg["To"] = ", ".join(recipients)
     if len(msg.as_bytes()) > MAX_EMAIL_BYTES:
-        raise RuntimeError("Combined digest too large for one email; none of its versions were marked sent")
+        raise RuntimeError(f"{msg['Subject']}: too large for one email; none of its versions were marked sent")
     server = os.getenv("SMTP_HOST", "smtp.gmail.com")
     port = int(os.getenv("SMTP_PORT", "465"))
     if port == 465:
@@ -946,7 +940,7 @@ def main(argv=None):
     # so that every run checks them again however long ago they were posted.
     queue = state.get("queue", {})
     for ident, entry in queue.items():
-        p = entry["paper"]
+        p = dict(entry["paper"])  # a copy, so the queue as saved keeps none of this run's notes
         if p.get("server") != "arXiv":
             main_category = str(p.get("category", "")).lower().replace(" ", "_") in CATEGORIES
             (primary if main_category else related_records).setdefault(ident, p)
@@ -993,7 +987,7 @@ def main(argv=None):
     if not arxiv_error:  # when arXiv can't be checked its sections are left out, so its queued papers wait on
         for ident, entry in queue.items():
             if entry["paper"].get("server") == "arXiv":
-                found.setdefault(ident, entry["paper"])
+                found.setdefault(ident, dict(entry["paper"]))
     arxiv_since = date.fromisoformat(state.get("arxiv", {}).get("last_successful_date") or today.isoformat())
     arxiv = arxiv_groups([p for ident, p in found.items() if ident not in delivered], arxiv_since, was_queued)
     announced = sum((groups[name] for name in ("new", "revised", "related", "older")), [])
@@ -1016,31 +1010,39 @@ def main(argv=None):
     print("Found:", {group: len(items) for group, items in groups.items()},
           "arXiv:", {group: len(items) for group, items in arxiv.items()},
           f"queue: {len(new_queue)}")
-    msg = digest_message(today, begin, groups["new"], groups["revised"], groups["related"], groups["older"],
-                         checked_at, weekly, arxiv=arxiv, arxiv_start=arxiv_begin, arxiv_error=arxiv_error,
-                         queued=[(entry["paper"], entry["reason"]) for entry in new_queue.values()],
-                         out_of_time=time.monotonic() >= deadline)
+    messages = digest_messages(today, begin, groups["new"], groups["revised"], groups["related"], groups["older"],
+                               checked_at, weekly, arxiv=arxiv, arxiv_start=arxiv_begin, arxiv_error=arxiv_error,
+                               queued=[(entry["paper"], entry["reason"]) for entry in new_queue.values()],
+                               out_of_time=time.monotonic() >= deadline)
     if args.dry_run:
-        print(msg.get_body(preferencelist=("plain",)).get_content())
+        for msg in messages:
+            print(msg.get_body(preferencelist=("plain",)).get_content())
         return
 
-    # Exactly one SMTP message per *successful* scheduled run. No other scheduled
-    # jobs are present. SMTP acceptance and Git commit cannot be atomic; a crash
-    # between the two may result in a duplicate, and outages may suppress an email.
-    send(msg)
-    for paper in announced:
-        delivered[version_id(paper)] = paper.get("date") or today.isoformat()
-    state["last_successful_date"] = today.isoformat()
-    state["monitoring_start_date"] = monitoring_start.isoformat()
-    state["queue"] = new_queue
-    state.pop("biorxiv_held", None)
-    state.pop("biorxiv_through", None)
-    if not arxiv_error:
-        state["arxiv"] = {"last_successful_date": today.isoformat(),
-                          "monitoring_start_date": arxiv_monitoring_start.isoformat()}
-    state["last_check_uk"] = checked_at.isoformat()
-    state_write(state)
-    print(f"One email accepted by SMTP. Permanently recorded {len(announced)} new DOI/version IDs.")
+    # Two SMTP messages per *successful* scheduled run, bioRxiv's and then arXiv's, each recorded
+    # as soon as it's sent, so that if the second fails the first isn't sent again. SMTP acceptance
+    # and Git commit cannot be atomic; a crash between the two may result in a duplicate, and
+    # outages may suppress an email.
+    for server, msg in zip(("bioRxiv", "arXiv"), messages):
+        send(msg)
+        mine = [paper for paper in announced if server_of(paper) == server]
+        for paper in mine:
+            delivered[version_id(paper)] = paper.get("date") or today.isoformat()
+        # This server's part of the queue is replaced; the other's stays until its own email is sent.
+        state["queue"] = {**{ident: entry for ident, entry in state.get("queue", {}).items()
+                             if server_of(entry["paper"]) != server},
+                          **{ident: entry for ident, entry in new_queue.items() if server_of(entry["paper"]) == server}}
+        if server == "bioRxiv":
+            state["last_successful_date"] = today.isoformat()
+            state["monitoring_start_date"] = monitoring_start.isoformat()
+            state.pop("biorxiv_held", None)
+            state.pop("biorxiv_through", None)
+        elif not arxiv_error:
+            state["arxiv"] = {"last_successful_date": today.isoformat(),
+                              "monitoring_start_date": arxiv_monitoring_start.isoformat()}
+        state["last_check_uk"] = checked_at.isoformat()
+        state_write(state)
+        print(f"The {server} email was accepted by SMTP. Permanently recorded {len(mine)} new DOI/version IDs.")
 
 
 if __name__ == "__main__":
