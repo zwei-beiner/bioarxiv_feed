@@ -761,6 +761,27 @@ class DailyRunTests(unittest.TestCase):
         self.assertEqual([p["title"] for p in self.biorxiv_held.call_args.args[0]], ["Paper 1"])
         self.assertIn("Paper 2", self.sent()[1])
 
+    def test_no_paper_waits_in_the_queue_longer_than_a_week(self):
+        # Seven days after joining the queue, papers go out with what there is, each marked.
+        entries = {"Paper 1": ("not_shown", "2026-11-10"), "Paper 2": ("affiliations", "2026-11-10"),
+                   "Paper 3": ("affiliations", "2026-11-11")}
+        papers = [paper(n, posted="2026-11-09") for n in (1, 2, 3)]
+        self.save_state(queue={bd.version_id(p): {"paper": p, "reason": entries[p["title"]][0],
+                                                  "since": entries[p["title"]][1]} for p in papers})
+        self.biorxiv_held.side_effect = lambda papers, *_: {bd.version_id(p): "not_shown" for p in papers
+                                                            if p["title"] == "Paper 1"}
+        self.lookup.side_effect = lambda p, online=True: (["Princeton"] if p["title"] == "Paper 2" else [], [],
+                                                          "full" if p["title"] == "Paper 1" else "retry")
+        self.run_digest()
+        _, body = self.sent()
+        self.assertIn("Paper 1", body)
+        self.assertIn("(Waited 7 days in the queue; bioRxiv's website never confirmed this link works.)", body)
+        self.assertIn("Paper 2", body)
+        self.assertIn("(Only corresponding-author affiliation could be checked.)", body)
+        self.assertNotIn("Paper 3", body)  # in the queue for six days, so it waits one more
+        self.assertEqual(list(self.state()["queue"]), [bd.version_id(paper(3, posted="2026-11-09"))])
+        self.assertEqual(self.state()["queue"][bd.version_id(paper(3))]["since"], "2026-11-11")
+
     def test_queued_papers_are_checked_again_and_sent_however_old(self):
         # Paper 2 is older than any run's window on bioRxiv's API, so only the queue still has it.
         queued = {"paper": paper(2, posted="2026-10-01"), "reason": "affiliations", "since": "2026-10-01"}

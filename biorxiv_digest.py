@@ -50,6 +50,8 @@ QUEUE_REASONS = {
     "link": f"posted on bioRxiv less than {BIORXIV_WAIT_DAYS} days ago, whose links couldn't be checked",
     "affiliations": "whose affiliations couldn't be looked up",
 }
+# No paper waits longer than this in the queue: then it goes out with what there is, marked.
+QUEUE_MAX_DAYS = 7
 BIORXIV_CHECK_ROUNDS = 10
 BIORXIV_CHECK_PAUSE = 3
 RECHECK_DAYS = 14
@@ -764,6 +766,8 @@ def plain_entry(p, number):
     methods = ai_labels(p)
     if methods:
         result.append("▲ AI methods: " + ", ".join(methods))
+    if p.get("_link_unconfirmed"):
+        result.append(f"(Waited {QUEUE_MAX_DAYS} days in the queue; bioRxiv's website never confirmed this link works.)")
     if p.get("_aff_status") == "corresponding_only":
         result.append("(Only corresponding-author affiliation could be checked.)")
     elif p.get("_aff_status") == "unavailable":
@@ -788,10 +792,13 @@ def html_entry(p):
         badges.append('<span style="display:inline-block;background:#dff3e0;padding:3px 7px;'
                       'border-radius:4px;margin:2px;">▲ ' + escape(name) + "</span>")
     note = ""
+    if p.get("_link_unconfirmed"):
+        note += (f"<div style='color:#666;font-size:12px'>Waited {QUEUE_MAX_DAYS} days in the queue; bioRxiv's "
+                 "website never confirmed this link works</div>")
     if p.get("_aff_status") == "corresponding_only":
-        note = "<div style='color:#666;font-size:12px'>Only corresponding-author affiliation checked</div>"
+        note += "<div style='color:#666;font-size:12px'>Only corresponding-author affiliation checked</div>"
     elif p.get("_aff_status") == "unavailable":
-        note = "<div style='color:#666;font-size:12px'>Full author affiliations unavailable</div>"
+        note += "<div style='color:#666;font-size:12px'>Full author affiliations unavailable</div>"
     abs_html = escape(abstract(p)).replace("\n\n", "<br><br>")
     return (f'<li style="margin-bottom:22px">{label}<a href="{link}"><b>{title}</b></a> '
             f'(v{escape(str(p["version"]))})<div style="color:#555">{meta}</div>'
@@ -953,6 +960,11 @@ def main(argv=None):
     # A paper queued only for its affiliations passed this check already.
     unchecked = [p for ident, p in candidates.items() if queue.get(ident, {}).get("reason") != "affiliations"]
     waiting = {ident: (candidates[ident], reason) for ident, reason in biorxiv_held(unchecked, today, deadline).items()}
+    # No paper waits for ever: after QUEUE_MAX_DAYS in the queue it goes out with what there is, marked.
+    expired = (today - timedelta(days=QUEUE_MAX_DAYS)).isoformat()
+    overdue = {ident for ident, entry in queue.items() if entry.get("since", today.isoformat()) <= expired}
+    for ident in overdue & set(waiting):
+        waiting.pop(ident)[0]["_link_unconfirmed"] = True
     primary = {ident: p for ident, p in primary.items() if ident not in waiting}
     related_records = {ident: p for ident, p in related_records.items() if ident not in waiting}
 
@@ -995,8 +1007,13 @@ def main(argv=None):
     if not args.no_affiliations:
         annotate(announced, deadline)
         # A paper whose affiliations couldn't be looked up (a server didn't answer, or the run ran
-        # out of time) waits in the queue for the next run rather than going out half-checked.
-        waiting.update({version_id(p): (p, "affiliations") for p in announced if p.get("_aff_status") == "retry"})
+        # out of time) waits in the queue for the next run rather than going out half-checked,
+        # up to QUEUE_MAX_DAYS.
+        for p in announced:
+            if p.get("_aff_status") == "retry" and version_id(p) in overdue:
+                p["_aff_status"] = "corresponding_only" if p["_uni"] or p["_dept"] else "unavailable"
+            elif p.get("_aff_status") == "retry":
+                waiting[version_id(p)] = (p, "affiliations")
         groups = {name: [p for p in items if version_id(p) not in waiting] for name, items in groups.items()}
         arxiv = {name: [p for p in items if version_id(p) not in waiting] for name, items in arxiv.items()}
         announced = [p for p in announced if version_id(p) not in waiting]
