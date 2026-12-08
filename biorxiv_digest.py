@@ -267,10 +267,29 @@ def category_name(category):
 
 
 def paper_label(p):
-    """The label before a paper's title: its bioRxiv category, or 'arXiv' and its arXiv categories."""
+    """The label before a paper's title: its bioRxiv category, or 'arXiv' and its arXiv categories,
+    then what kind of paper it is, e.g. 'Biophysics · revision'."""
     if p.get("server") == "arXiv":
-        return "arXiv " + ", ".join(p.get("categories") or [p.get("category", "")])
-    return category_name(p.get("category"))
+        label = "arXiv " + ", ".join(p.get("categories") or [p.get("category", "")])
+    else:
+        label = category_name(p.get("category"))
+    return label + (f" · {p['_kind']}" if p.get("_kind") else "")
+
+
+SUPERSCRIPT = str.maketrans("0123456789,", "⁰¹²³⁴⁵⁶⁷⁸⁹˒")
+
+
+def byline(p):
+    """The paper's authors and affiliations as its title page would show them: (authors, affiliations),
+    each author a (name, [affiliation numbers]) pair and the affiliations numbered from 1 in order of
+    first mention. When the source doesn't say whose affiliation is whose, authors is None."""
+    found = p.get("_byline") or {}
+    if found.get("authors"):
+        numbers = {}
+        authors = [(name, [numbers.setdefault(affiliation, len(numbers) + 1) for affiliation in affiliations])
+                   for name, affiliations in found["authors"] if name]
+        return authors, list(numbers)
+    return None, list(found.get("lines") or [])
 
 
 def intervals(begin, finish, days=HISTORY_CHUNK_DAYS):
@@ -558,30 +577,57 @@ def department_labels(strings, explicit_units=()):
 
 
 def jats_affiliations(xml_document):
-    """Get affiliations in article metadata, never unrelated body/references."""
+    """Get affiliations in article metadata, never unrelated body/references, with the byline
+    they give: each author's affiliations, through the XML's links between them, where it has any."""
     root = ET.fromstring(xml_document)
-    affiliations, explicit = [], []
+    affiliations, explicit, authors, labelled = [], [], [], {}
+
+    def local(node):
+        return node.tag.rsplit("}", 1)[-1]
+
+    def text(node, skip=()):
+        return " ".join(" ".join(t for part in node.iter() if local(part) not in skip
+                                 for t in (part.text, part.tail if part is not node else None) if t).split())
     for node in root.iter():
-        if node.tag.rsplit("}", 1)[-1] != "article-meta":
+        if local(node) != "article-meta":
             continue
         for aff in node.iter():
-            if aff.tag.rsplit("}", 1)[-1] != "aff":
+            if local(aff) != "aff":
                 continue
-            text = " ".join(" ".join(aff.itertext()).split())
-            if text:
-                affiliations.append(text)
+            full = " ".join(" ".join(aff.itertext()).split())
+            if full:
+                affiliations.append(full)
+                labelled[aff.get("id", "")] = re.sub(r"\s+([,;.])", r"\1", text(aff, skip=("label",)) or full)
             for part in aff.iter():
                 typ = (part.get("content-type") or part.get("institution-type") or "").lower()
                 if "department" in typ or typ in ("dept", "school", "faculty"):
                     explicit.append(" ".join(" ".join(part.itertext()).split()))
-    return affiliations, explicit
+        for contrib in node.iter():
+            if local(contrib) != "contrib" or contrib.get("contrib-type", "author") != "author":
+                continue
+            names = {local(part): text(part) for part in contrib.iter() if local(part) in
+                     ("given-names", "surname", "string-name", "collab")}
+            name = " ".join(filter(None, (names.get("given-names"), names.get("surname")))) or \
+                names.get("string-name") or names.get("collab", "")
+            rids = [rid for xref in contrib.iter() if local(xref) == "xref" and xref.get("ref-type") == "aff"
+                    for rid in (xref.get("rid") or "").split()]
+            authors.append((name, [labelled[rid] for rid in rids if rid in labelled]))
+    if any(affs for _, affs in authors):
+        byline = {"authors": authors}
+    elif authors and len(labelled) == 1:  # one affiliation for everyone needs no links
+        byline = {"authors": [(name, list(labelled.values())) for name, _ in authors]}
+    else:
+        byline = {"lines": list(labelled.values())} if labelled else None
+    return affiliations, explicit, byline
 
 
 def crossref_affiliations(paper):
-    """Author affiliations that bioRxiv registered with Crossref for this DOI."""
+    """Author affiliations that bioRxiv registered with Crossref for this DOI, with each author's own."""
     record = json.loads(http_bytes(CROSSREF + quote(str(paper["doi"]), safe="/"), timeout=15))
-    authors = record.get("message", {}).get("author") or []
-    return [str(a["name"]) for author in authors for a in author.get("affiliation") or [] if a.get("name")], []
+    authors = [(" ".join(str(author.get(part) or "").strip() for part in ("given", "family", "name")).strip(),
+                [str(a["name"]) for a in author.get("affiliation") or [] if a.get("name")])
+               for author in record.get("message", {}).get("author") or []]
+    return [aff for _, affs in authors for aff in affs], [], {"authors": authors}
 
 
 def biorxiv_affiliations(paper):
@@ -590,7 +636,7 @@ def biorxiv_affiliations(paper):
     target = urlparse(url)
     if (target.scheme != "https" or not target.hostname or
             (target.hostname != "biorxiv.org" and not target.hostname.endswith(".biorxiv.org"))):
-        return [], []
+        return [], [], None
     return jats_affiliations(http_bytes(url, timeout=12, max_size=8_000_000))
 
 
@@ -623,24 +669,98 @@ class ArxivAuthors(HTMLParser):
             self.parts.append(text)
 
 
+class ArxivByline(HTMLParser):
+    """Each author's name and affiliations, where an arXiv HTML author list marks them up as such
+    (as about 6 in 10 did in December 2026); others give names and affiliations as plain text."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.authors, self.open = [], []  # open: (tag, role) of each element we're inside
+
+    def role(self):
+        return next((role for _, role in reversed(self.open) if role), None)
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ArxivAuthors.VOID:
+            if tag == "br" and self.role() == "affiliation":
+                self.authors[-1][1][-1] += "\n"
+            elif tag == "br" and self.role() == "name":
+                self.authors[-1][0] += "\n"
+            return
+        classes = set((dict(attrs).get("class") or "").split())
+        role = None
+        if {"ltx_creator", "ltx_role_author"} <= classes:
+            role = "author"
+            self.authors.append(["", []])
+        elif self.authors and self.role() != "skip":
+            if "ltx_personname" in classes:
+                role = "name"
+            elif "ltx_role_affiliation" in classes:
+                role = "affiliation"
+                self.authors[-1][1].append("")
+            elif tag == "sup" or classes & {"ltx_note", "ltx_sup", "ltx_role_email", "ltx_contact_name"}:
+                role = "skip"  # footnote marks, notes, email addresses and "Affiliation:" labels
+        self.open.append((tag, role))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.open) - 1, -1, -1):
+            if self.open[i][0] == tag:
+                del self.open[i:]
+                return
+
+    def handle_data(self, text):
+        role = self.role()
+        if role == "name":
+            self.authors[-1][0] += text
+        elif role == "affiliation":
+            self.authors[-1][1][-1] += text
+
+    def byline(self):
+        """[(name, [affiliation, ...]), ...], leaving out lines that give contact details."""
+        result = []
+        for name, affiliations in self.authors:
+            # \author{Name \\ Department \\ University} puts the affiliation on the lines after the name.
+            name, *rest = name.split("\n")
+            cleaned = []
+            for affiliation in ["\n".join(rest)] + affiliations:
+                # Cut contact details, even when run into the address ("USACorresponding author: ...").
+                lines = [re.split(r"[*†]?\s*(?:correspond|\be-?mail)", line, 1, re.I)[0]
+                         for line in affiliation.split("\n")]
+                lines = [" ".join(word for word in line.split() if "@" not in word).strip(" ,;:") for line in lines]
+                kept = ", ".join(line for line in lines if line)
+                if kept and kept not in cleaned:
+                    cleaned.append(kept)
+            result.append((" ".join(name.split()), cleaned))
+        return result
+
+
 def arxiv_affiliations(paper):
     """Author affiliations from the author list of the paper's HTML version on arxiv.org."""
-    parser = ArxivAuthors()
-    parser.feed(http_bytes(arxiv_url(paper, "html"), timeout=30, max_size=8_000_000).decode("utf-8", "replace"))
+    page = http_bytes(arxiv_url(paper, "html"), timeout=30, max_size=8_000_000).decode("utf-8", "replace")
+    parser, structured = ArxivAuthors(), ArxivByline()
+    parser.feed(page)
+    structured.feed(page)
     text = " ".join("".join(parser.parts).split())
     # Some author lists give only names and email addresses, which leaves nothing to check.
-    return ([text] if AFFILIATION_WORDS.search(text) or institution_labels([text]) else []), []
+    if not (AFFILIATION_WORDS.search(text) or institution_labels([text])):
+        return [], [], None
+    authors = structured.byline()
+    return [text], [], {"authors": authors} if any(affs for _, affs in authors) else {"lines": [text]}
 
 
 def pdf_front_matter(text):
     """The title block of a PDF's first page, up to its abstract or introduction, and any footnote
     lines on that page naming affiliations; not the paper's text, which can name other institutions."""
+    return " ".join(" ".join(pdf_title_lines(text)).split())
+
+
+def pdf_title_lines(text):
+    """The lines of pdf_front_matter."""
     head = re.split(r"\n\s*(?:abstract|introduction|summary)\b", text, maxsplit=1, flags=re.I)[0][:3000]
     notes = [line for line in text[len(head):].splitlines()
              if re.match(r"\s*[\d*†‡§¶]", line) and AFFILIATION_WORDS.search(line)]
     # PDFs run footnote marks into the next word ("1Department of ..."), which would hide it.
-    front = re.sub(r"(?<![\w.])([\d*†‡§¶]+)(?=[A-Za-z])", r"\1 ", " ".join([head] + notes))
-    return " ".join(front.split())
+    return [re.sub(r"(?<![\w.])([\d*†‡§¶]+)(?=[A-Za-z])", r"\1 ", line) for line in head.splitlines() + notes]
 
 
 def arxiv_pdf_affiliations(paper):
@@ -653,21 +773,27 @@ def arxiv_pdf_affiliations(paper):
     try:
         from pypdf import PdfReader
     except ImportError:
-        return [], []
+        return [], [], None
     time.sleep(ARXIV_CRAWL_DELAY)  # this always follows a request for the HTML version
     pdf = http_bytes(arxiv_url(paper, "pdf"), timeout=60, max_size=50_000_000)
     try:
         text = PdfReader(io.BytesIO(pdf)).pages[0].extract_text() or ""
     except Exception:  # pypdf has many error types, and a broken PDF just has no affiliations to read
-        return [], []
+        return [], [], None
     front = pdf_front_matter(text)
-    return ([front] if AFFILIATION_WORDS.search(front) or institution_labels([front]) else []), []
+    if not (AFFILIATION_WORDS.search(front) or institution_labels([front])):
+        return [], [], None
+    # A PDF's affiliations can't be told apart from its authors' names reliably, so they're shown as printed.
+    lines = [" ".join(line.split()) for line in pdf_title_lines(text)]
+    return [front], [], {"lines": [line for line in lines if AFFILIATION_WORDS.search(line) and "@" not in line]}
 
 
 def affiliation_lookup(paper, online=True):
-    """(institutions, departments, status): "full", "corresponding_only" or "unavailable", or
-    "retry" when a source that might have had the affiliations couldn't be reached (or, offline,
-    wasn't asked), so a later run should look again."""
+    """(institutions, departments, status, byline). The status is "full", "corresponding_only" or
+    "unavailable", or "retry" when a source that might have had the affiliations couldn't be
+    reached (or, offline, wasn't asked), so a later run should look again. With full affiliations
+    the byline is {"authors": [(name, [affiliation, ...]), ...]} or, when the source doesn't say
+    whose affiliation is whose, {"lines": [affiliation, ...]}; otherwise None."""
     corresponding = str(paper.get("author_corresponding_institution") or "")
     # bioRxiv rate-limits its XML heavily, so it is only asked when Crossref has nothing. arXiv
     # has neither, nor a corresponding institution, but its papers list affiliations in their HTML
@@ -677,7 +803,7 @@ def affiliation_lookup(paper, online=True):
     unreached = not online
     for source in sources if online else ():
         try:
-            affiliations, explicit = source(paper)
+            affiliations, explicit, byline = source(paper)
         except (ET.ParseError, HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError,
                 AttributeError, TypeError) as exc:
             # A server that didn't answer may next time; a missing or malformed page won't change,
@@ -689,13 +815,13 @@ def affiliation_lookup(paper, online=True):
             continue
         if affiliations:
             all_text = affiliations + [corresponding]
-            return institution_labels(all_text), department_labels(all_text, explicit), "full"
+            return institution_labels(all_text), department_labels(all_text, explicit), "full", byline
     institutions = institution_labels([corresponding])
     departments = department_labels([corresponding])
     if unreached:
-        return institutions, departments, "retry"
+        return institutions, departments, "retry", None
     status = "corresponding_only" if institutions or departments else "unavailable"
-    return institutions, departments, status
+    return institutions, departments, status, None
 
 
 def annotate(papers, deadline=float("inf")):
@@ -708,10 +834,10 @@ def annotate(papers, deadline=float("inf")):
         online = time.monotonic() < deadline
         late += not online
         try:
-            uni, dept, status = affiliation_lookup(paper, online)
+            uni, dept, status, byline = affiliation_lookup(paper, online)
         except Exception:
-            uni, dept, status = [], [], "unavailable"
-        paper["_uni"], paper["_dept"], paper["_aff_status"] = uni, dept, status
+            uni, dept, status, byline = [], [], "unavailable", None
+        paper["_uni"], paper["_dept"], paper["_aff_status"], paper["_byline"] = uni, dept, status, byline
         if online:
             time.sleep(ARXIV_CRAWL_DELAY if paper.get("server") == "arXiv" else 0.2)
     if late:
@@ -757,8 +883,18 @@ def ai_labels(p):
 
 
 def plain_entry(p, number):
-    result = [f"{number}. [{paper_label(p)}] {p.get('title', '(Untitled)')} (v{p['version']})",
-              f"{p.get('authors', '')} | posted {p.get('date', '')}"]
+    result = [f"{number}. [{paper_label(p)}] {p.get('title', '(Untitled)')} (v{p['version']})"]
+    authors, affiliations = byline(p)
+    if authors:
+        names = ", ".join(name + ",".join(map(str, numbers)).translate(SUPERSCRIPT) for name, numbers in authors)
+        result.append(f"{names} | posted {p.get('date', '')}")
+        result += [f"{str(n).translate(SUPERSCRIPT)} {affiliation}" for n, affiliation in enumerate(affiliations, 1)]
+    else:
+        result.append(f"{p.get('authors', '')} | posted {p.get('date', '')}")
+        if affiliations:
+            result += ["Affiliations, not matched to authors:"] + affiliations
+        elif p.get("author_corresponding_institution"):
+            result.append(f"Corresponding author: {p['author_corresponding_institution']}")
     if p.get("_uni"):
         result.append("★ Matching institutions: " + ", ".join(p["_uni"]))
     if p.get("_dept"):
@@ -778,7 +914,19 @@ def plain_entry(p, number):
 def html_entry(p):
     title = escape(str(p.get("title") or "(Untitled)"))
     link = escape(article_link(p), quote=True)
-    meta = escape(f"{p.get('authors', '')} · {p.get('date', '')}")
+    authors, affiliations = byline(p)
+    small = "<div style='color:#555;font-size:12px;line-height:1.4'>{}</div>"
+    if authors:
+        meta = ", ".join(escape(name) + (f"<sup>{','.join(map(str, numbers))}</sup>" if numbers else "")
+                         for name, numbers in authors) + escape(f" · {p.get('date', '')}")
+        meta += small.format("<br>".join(f"<sup>{n}</sup> {escape(affiliation)}"
+                                         for n, affiliation in enumerate(affiliations, 1))) if affiliations else ""
+    else:
+        meta = escape(f"{p.get('authors', '')} · {p.get('date', '')}")
+        if affiliations:
+            meta += small.format("Affiliations, not matched to authors:<br>" + "<br>".join(map(escape, affiliations)))
+        elif p.get("author_corresponding_institution"):
+            meta += small.format(escape(f"Corresponding author: {p['author_corresponding_institution']}"))
     label = ('<span style="display:inline-block;background:#e8e8e8;padding:1px 6px;border-radius:4px;'
              'margin-right:6px;font-size:12px">' + escape(paper_label(p)) + "</span>")
     badges = []
@@ -839,21 +987,18 @@ def digest_messages(today, start, new, revised, related, older, checked_at, sund
     why arXiv couldn't be checked; `queued` lists (paper, QUEUE_REASONS key) for papers waiting in the
     queue for a later run; `out_of_time` says the run reached RUN_BUDGET_SECONDS before checking everything."""
     arxiv = {name: list((arxiv or {}).get(name, [])) for name in ARXIV_GROUPS}
-    # All groups are newly unreported DOI/version pairs, including historical additions.
+    # All groups are newly unreported DOI/version pairs, including historical additions. Each email
+    # lists them in three sections, each paper tagged with its kind, freshest kinds first.
     sources = {
-        "bioRxiv": [("bioRxiv: New submissions", new), ("bioRxiv: Revisions", revised),
-                    ("bioRxiv: Related from other categories (approximate keyword matches)", related),
-                    ("bioRxiv: Late / previously missed papers", older)],
-        "arXiv": [("arXiv: New submissions", arxiv["new"]), ("arXiv: Cross-lists", arxiv["cross"]),
-                  ("arXiv: Replacements", arxiv["replaced"]),
-                  ("arXiv: Related from other categories (keyword matches)", arxiv["related"]),
-                  ("arXiv: Late / previously missed papers", arxiv["older"])],
+        "bioRxiv": [("new", new), ("revision", revised), ("related", related), ("late", older)],
+        "arXiv": [("new", arxiv["new"]), ("cross-list", arxiv["cross"]), ("replacement", arxiv["replaced"]),
+                  ("related", arxiv["related"]), ("late", arxiv["older"])],
     }
     limit = ([f"This run reached its {RUN_BUDGET_SECONDS // 3600}-hour limit, so it stopped checking and sent "
               "what it had; papers it didn't get to wait in the queue."] if out_of_time else [])
     messages = []
     for server, groups in sources.items():
-        papers = sum((items for _, items in groups), [])
+        papers = [{**p, "_kind": kind} for kind, items in groups for p in items]
         # Papers with a matching institution, or bioRxiv ones with a matching department, move into their
         # own first section. Most arXiv authors work in those departments, so for arXiv they're only badges.
         flagged = [p for p in papers if p.get("_uni") or (p.get("_dept") and server == "bioRxiv")]
@@ -861,8 +1006,8 @@ def digest_messages(today, start, new, revised, related, older, checked_at, sund
         ai = [p for p in papers if p not in flagged and ai_labels(p)]
         top = flagged + ai
         sections = [("Flagged: matching institution" + (" or department" if server == "bioRxiv" else ""), flagged),
-                    ("AI methods: papers naming an AI method", ai)]
-        sections += [(label, [p for p in items if p not in top]) for label, items in groups]
+                    ("AI methods: papers naming an AI method", ai),
+                    ("Other papers", [p for p in papers if p not in top])]
         failed = server == "arXiv" and arxiv_error
         counts = f"{len(flagged)} flagged, {len(papers)} paper{'s' * (len(papers) != 1)}"
         heading = f"{server} — {today} — " + ("check failed" if failed else counts if papers else "No new papers")
@@ -882,13 +1027,17 @@ def digest_messages(today, start, new, revised, related, older, checked_at, sund
                   f"▲ {sum(bool(ai_labels(p)) for p in papers)} papers naming AI methods ({', '.join(AI_METHODS)}).",
                   f"? {sum(p.get('_aff_status') == 'unavailable' for p in papers)} paper(s) did not have complete "
                   "affiliation metadata available."]
-        footnotes = (["bioRxiv does not provide arXiv-style formal cross-listings; related items are keyword matches.",
+        footnotes = (["Tags: new is a first version, revision a later one, related a keyword match from Genomics, "
+                      "Genetics or Systems Biology (bioRxiv has no formal cross-listings), and late a paper posted "
+                      "before the previous email that wasn't in it.",
                       "Full author affiliation retrieval sometimes fails; an unmarked paper is not proof of no match.",
                       "bioRxiv gives posting dates, not times, so one day's papers can arrive over two emails."]
                      if server == "bioRxiv" else
-                     ["arXiv affiliations come from each paper's HTML version or, failing that, the first page of "
-                      "its PDF.", "Full author affiliation retrieval sometimes fails; an unmarked paper is not proof "
-                      "of no match."])
+                     ["Tags follow arXiv's own listings (new, cross-list, replacement); related is a keyword match "
+                      "from another category, and late a paper announced before the previous email that wasn't in it.",
+                      "arXiv affiliations come from each paper's HTML version or, failing that, the first page of "
+                      "its PDF, where they can't always be matched to authors.",
+                      "Full author affiliation retrieval sometimes fails; an unmarked paper is not proof of no match."])
         alert = (f"arXiv check FAILED ({arxiv_error}); its papers will come after its next successful check."
                  if failed else None)
         empty = None if papers or failed else ("No new papers to email today. The check completed but no "

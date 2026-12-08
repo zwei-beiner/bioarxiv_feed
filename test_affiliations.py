@@ -8,6 +8,7 @@ from html import escape
 import importlib.util
 import io
 import json
+import re
 import sys
 import unittest
 from unittest.mock import patch
@@ -203,6 +204,8 @@ class AffiliationLookupTests(unittest.TestCase):
         self.assertEqual(jats_affiliations(XML), (
             ["University of Cambridge , UK", "Statistics , Massachusetts Institute of Technology , USA"],
             ["Statistics"],
+            {"authors": [("A", ["University of Cambridge, UK"]),
+                         ("B", ["Statistics, Massachusetts Institute of Technology, USA"])]},
         ))
 
     def lookup(self, paper=PAPER, crossref=CROSSREF, xml=XML):
@@ -216,11 +219,22 @@ class AffiliationLookupTests(unittest.TestCase):
                 raise response
             return response
         with patch("biorxiv_digest.http_bytes", fetch):
-            return affiliation_lookup(dict(paper))
+            *result, self.byline = affiliation_lookup(dict(paper))
+        return tuple(result)
 
     def test_crossref_affiliations_plus_corresponding_author(self):
         self.assertEqual(self.lookup(), (["Cambridge", "MIT", "Princeton"], ["Statistics"], "full"))
         self.assertEqual(self.fetched, [CROSSREF_URL])
+        self.assertEqual(self.byline, {"authors": [
+            ("A", ["University of Cambridge"]), ("B", ["Department of Statistics, Massachusetts Institute of Technology"])]})
+
+    def test_jats_with_one_affiliation_and_no_links_gives_it_to_everyone(self):
+        xml = XML.replace(b'<xref ref-type="aff" rid="aff1"/>', b"").replace(b'<xref ref-type="aff" rid="aff2"/>', b"")
+        one = re.sub(rb"<aff id=\"aff2\">.*?</aff>", b"", xml, flags=re.S)
+        self.assertEqual(jats_affiliations(one)[2], {"authors": [("A", ["University of Cambridge, UK"]),
+                                                                  ("B", ["University of Cambridge, UK"])]})
+        self.assertEqual(jats_affiliations(xml)[2], {"lines": ["University of Cambridge, UK",
+                                                               "Statistics, Massachusetts Institute of Technology, USA"]})
 
     def test_biorxiv_xml_when_crossref_has_nothing(self):
         for crossref in (NO_AFFILIATIONS, HTTPError(CROSSREF_URL, 404, "not found", {}, None), b"<html>busy</html>"):
@@ -267,11 +281,27 @@ class ArxivAffiliationTests(unittest.TestCase):
                 raise response
             return response
         with patch("biorxiv_digest.http_bytes", fetch), patch("biorxiv_digest.time.sleep") as self.sleep:
-            return affiliation_lookup(dict(ARXIV_PAPER))
+            *result, self.byline = affiliation_lookup(dict(ARXIV_PAPER))
+        return tuple(result)
 
     def test_reads_only_the_author_list_of_the_html_version(self):
         self.assertEqual(self.lookup(), (["Oxford", "DeepMind"], ["Statistics"], "full"))
         self.assertEqual(self.fetched, [ARXIV_HTML_URL])
+        # Either way LaTeXML gives an author's affiliation: on lines after the name, or marked up as one.
+        self.assertEqual(self.byline, {"authors": [("J. Henry Broster", ["Department of Statistics, University of Oxford"]),
+                                                   ("Ada Lovelace", ["Google DeepMind"])]})
+
+    def test_byline_leaves_out_labels_notes_and_contact_details(self):
+        # As in arXiv 2612.08387 and 2612.08616, December 2026.
+        page = b"""<div class="ltx_authors"><span class="ltx_creator ltx_role_author"><span class="ltx_personname">Z. Liu
+          <span class="ltx_note ltx_role_thanks"><sup class="ltx_note_mark">\xe2\x80\xa0</sup>thanks: Correspondence</span>
+          </span><span class="ltx_author_notes"><span class="ltx_contact ltx_role_affiliation"><span
+          class="ltx_contact_name">Affiliation: </span><span class="ltx_text">Texas Therapeutics Institute, Houston, TX,
+          USA<sup class="ltx_sup">*</sup>Corresponding author: <span class="ltx_text">liu@uth.edu</span></span></span>
+          <span class="ltx_contact ltx_role_email"><span class="ltx_contact_name">Email: </span>liu@uth.edu</span>
+          </span></span></div>"""
+        self.lookup(page)
+        self.assertEqual(self.byline, {"authors": [("Z. Liu", ["Texas Therapeutics Institute, Houston, TX, USA"])]})
 
     def test_unclosed_markup_never_reaches_the_abstract_or_paper(self):
         unclosed = ARXIV_HTML.replace(b"Google DeepMind</span></span>", b"Google DeepMind")
@@ -294,6 +324,9 @@ class ArxivAffiliationTests(unittest.TestCase):
                          (["Oxford"], ["Mathematics"], "full"))
         self.assertEqual(self.fetched, [ARXIV_HTML_URL, "https://arxiv.org/pdf/2611.27058v1"])
         self.sleep.assert_called_once_with(15)  # arxiv.org asks for 15 seconds between requests
+        # Which author is which isn't reliable in a PDF's text, so the affiliations are shown as printed.
+        self.assertEqual(self.byline, {"lines": ["1 Department of Mathematics, University of Oxford, UK",
+                                                 "2 Kazan state medical university"]})
 
     def test_without_pypdf_there_is_no_pdf_fallback(self):
         with patch.dict(sys.modules, {"pypdf": None}):
@@ -331,7 +364,7 @@ class AnnotateTests(unittest.TestCase):
         self.addCleanup(patcher.stop)
 
     def test_lookups_are_paced(self):
-        with patch("biorxiv_digest.affiliation_lookup", return_value=([], [], "unavailable")):
+        with patch("biorxiv_digest.affiliation_lookup", return_value=([], [], "unavailable", None)):
             annotate([dict(PAPER), dict(PAPER), dict(ARXIV_PAPER)])
         # Crossref allows 5 requests a second; arxiv.org asks for 15 seconds between them.
         self.assertEqual([c.args for c in self.sleep.call_args_list], [(0.2,), (0.2,), (15,)])
@@ -346,7 +379,7 @@ class AnnotateTests(unittest.TestCase):
         # On 1 December 2026 a time limit left the last 20 of 154 papers, an Oxford one among
         # them, unchecked; 200 arXiv papers at 15 seconds each now just take 50 minutes.
         papers = [dict(PAPER) for _ in range(3)] + [dict(ARXIV_PAPER) for _ in range(200)]
-        with patch("biorxiv_digest.affiliation_lookup", return_value=(["Oxford"], [], "full")) as lookup:
+        with patch("biorxiv_digest.affiliation_lookup", return_value=(["Oxford"], [], "full", None)) as lookup:
             annotate(papers)
         self.assertEqual(lookup.call_count, 203)
         self.assertTrue(all(p["_uni"] == ["Oxford"] for p in papers))
@@ -393,16 +426,18 @@ class EmailTests(unittest.TestCase):
                       arxiv={"new": [ARXIV_PAPER], "older": [ARXIV_PAPER]})
         subject, plain, _ = render(**papers)
         self.assertEqual(subject, "bioRxiv — 2026-11-17 — 0 flagged, 4 papers")
-        for section in ("bioRxiv: New submissions (1)", "bioRxiv: Revisions (1)",
-                        "bioRxiv: Late / previously missed papers (1)"):
-            self.assertIn(section, plain)
+        # Three sections; each paper is tagged with its kind, the freshest kinds first.
+        sections = ["Flagged: matching institution or department (0)", "AI methods: papers naming an AI method (0)",
+                    "Other papers (4)", "[Bioinformatics · new]", "[Bioinformatics · revision]",
+                    "[Bioinformatics · related]", "[Bioinformatics · late]"]
+        self.assertEqual([plain.index(part) for part in sections], sorted(plain.index(part) for part in sections))
         self.assertIn("bioRxiv posting dates checked: 2026-11-04 to 2026-11-17", plain)
         self.assertNotIn("arXiv", plain.replace("arXiv-style", ""))
         subject, plain, _ = render(**papers, server="arXiv")
         self.assertEqual(subject, "arXiv — 2026-11-17 — 0 flagged, 2 papers")
-        for section in ("arXiv: New submissions (1)", "arXiv: Cross-lists (0)",
-                        "arXiv: Late / previously missed papers (1)"):
-            self.assertIn(section, plain)
+        sections = ["Flagged: matching institution (0)", "Other papers (2)", "[arXiv cs.LG, q-bio.BM · new]",
+                    "[arXiv cs.LG, q-bio.BM · late]"]
+        self.assertEqual([plain.index(part) for part in sections], sorted(plain.index(part) for part in sections))
         self.assertIn("arXiv announcement dates checked: 2026-11-11 to 2026-11-17", plain)
         self.assertNotIn("bioRxiv", plain)
 
@@ -413,13 +448,13 @@ class EmailTests(unittest.TestCase):
         subject, plain, html = render(new=[star, other], older=[diamond])
         self.assertEqual(subject, "bioRxiv — 2026-11-17 — 2 flagged, 3 papers")
         flagged_at = plain.index("Flagged: matching institution or department (2)")
-        new_at = plain.index("bioRxiv: New submissions (1)")
+        others_at = plain.index("Other papers (1)")
         for title in ("Starred paper", "Diamond paper"):
             self.assertEqual(plain.count(title), 1)
-            self.assertTrue(flagged_at < plain.index(title) < new_at)
-        self.assertGreater(plain.index("Unflagged paper"), new_at)
-        self.assertLess(html.index("Flagged: matching institution or department (2)"),
-                        html.index("bioRxiv: New submissions (1)"))
+            self.assertTrue(flagged_at < plain.index(title) < others_at)
+        self.assertIn("[Bioinformatics · late] Diamond paper", plain)  # still tagged with its kind
+        self.assertGreater(plain.index("Unflagged paper"), others_at)
+        self.assertLess(html.index("Flagged: matching institution or department (2)"), html.index("Other papers (1)"))
 
     def test_arxiv_papers_are_flagged_for_institutions_only(self):
         # Most arXiv authors work in the matched departments, so a department alone doesn't flag them.
@@ -428,8 +463,8 @@ class EmailTests(unittest.TestCase):
         subject, plain, html = render(arxiv={"cross": [star, diamond]}, server="arXiv")
         self.assertEqual(subject, "arXiv — 2026-11-17 — 1 flagged, 2 papers")
         flagged_at = plain.index("Flagged: matching institution (1)")
-        cross_at = plain.index("arXiv: Cross-lists (1)")
-        self.assertTrue(flagged_at < plain.index("Starred arXiv paper") < cross_at < plain.index("Diamond arXiv paper"))
+        others_at = plain.index("Other papers (1)")
+        self.assertTrue(flagged_at < plain.index("Starred arXiv paper") < others_at < plain.index("Diamond arXiv paper"))
         self.assertIn("◆ Statistics", html)
         self.assertIn("these don't flag arXiv papers", plain)
 
@@ -467,14 +502,14 @@ class EmailTests(unittest.TestCase):
         for label, title in (("Bioinformatics", PAPER["title"]), ("Biophysics", "Membrane tension"),
                              ("Systems Biology", "Chromatin loops")):
             with self.subTest(label):
-                self.assertIn(f"[{label}] {title}", plain)
-                self.assertIn(f">{label}</span><a href=", html)
+                self.assertIn(f"[{label} · {'related' if label == 'Systems Biology' else 'new'}] {title}", plain)
+                self.assertIn(f">{label} · {'related' if label == 'Systems Biology' else 'new'}</span><a href=", html)
         self.assertNotIn("| bioinformatics", plain)
 
     def test_arxiv_papers_show_their_categories_and_link_to_arxiv(self):
         _, plain, html = render(arxiv={"cross": [ARXIV_PAPER]}, server="arXiv")
-        self.assertIn(f"[arXiv cs.LG, q-bio.BM] {ARXIV_PAPER['title']} (v1)", plain)
-        self.assertIn(">arXiv cs.LG, q-bio.BM</span><a href=", html)
+        self.assertIn(f"[arXiv cs.LG, q-bio.BM · cross-list] {ARXIV_PAPER['title']} (v1)", plain)
+        self.assertIn(">arXiv cs.LG, q-bio.BM · cross-list</span><a href=", html)
         for body in (plain, html):
             self.assertIn("https://arxiv.org/abs/2611.27058v1", body)
         self.assertIn("We show p &lt; 0.05 where x&lt;y.", html)
@@ -496,17 +531,16 @@ class EmailTests(unittest.TestCase):
         _, plain, html = render(**papers)
         flagged_at = plain.index("Flagged: matching institution or department (1)")
         ai_at = plain.index("AI methods: papers naming an AI method (1)")
-        new_at = plain.index("bioRxiv: New submissions (1)")
-        # A flagged paper stays in Flagged; each email has its own AI section, ahead of its server's sections.
+        others_at = plain.index("Other papers (1)")
+        # A flagged paper stays in Flagged; each email has its own AI section, ahead of its other papers.
         self.assertTrue(flagged_at < plain.index("Flagged AI paper") < ai_at < plain.index("bioRxiv AI paper")
-                        < new_at < plain.index(PAPER["title"]))
+                        < others_at < plain.index(PAPER["title"]))
         for title in ("Flagged AI paper", "bioRxiv AI paper"):
             self.assertEqual(plain.count(title), 1)
-        self.assertLess(html.index("AI methods: papers naming an AI method (1)"),
-                        html.index("bioRxiv: New submissions (1)"))
+        self.assertLess(html.index("AI methods: papers naming an AI method (1)"), html.index("Other papers (1)"))
         _, plain, _ = render(**papers, server="arXiv")
         self.assertTrue(plain.index("AI methods: papers naming an AI method (1)") < plain.index("arXiv AI paper")
-                        < plain.index("arXiv: Cross-lists (1)") < plain.index(ARXIV_PAPER["title"]))
+                        < plain.index("Other papers (1)") < plain.index(ARXIV_PAPER["title"]))
 
     def test_failed_arxiv_check_is_announced(self):
         error = "RuntimeError: Couldn't retrieve https://oaipmh.arxiv.org/oai"
@@ -514,7 +548,7 @@ class EmailTests(unittest.TestCase):
         self.assertEqual(subject, "arXiv — 2026-11-17 — check failed")
         self.assertIn(f"arXiv check FAILED ({error}); its papers will come after its next successful check.", plain)
         self.assertIn("arXiv check FAILED", html)
-        self.assertNotIn("arXiv: New submissions", plain)
+        self.assertNotIn("Other papers", plain)
         self.assertNotIn("No new papers", plain)
         self.assertEqual(render(new=[PAPER], arxiv_error=error)[0], "bioRxiv — 2026-11-17 — 0 flagged, 1 paper")
 
@@ -528,6 +562,30 @@ class EmailTests(unittest.TestCase):
         _, plain, _ = render(new=[PAPER], queued=queued, server="arXiv")
         self.assertIn("1 paper(s) wait in the queue to be checked again for a later email: 1 whose affiliations "
                       "couldn't be looked up.", plain)
+
+    def test_authors_get_numbered_affiliations_as_on_a_title_page(self):
+        p = dict(PAPER, _aff_status="full", _byline={"authors": [
+            ("Ada Lovelace", ["University of Oxford", "EMBL"]), ("Alan Turing", ["University of Oxford"]),
+            ("Grace Hopper", [])]})
+        _, plain, html = render(new=[p])
+        self.assertIn("Ada Lovelace¹˒², Alan Turing¹, Grace Hopper | posted 2026-11-01\n"
+                      "¹ University of Oxford\n² EMBL\n", plain)
+        self.assertIn("Ada Lovelace<sup>1,2</sup>, Alan Turing<sup>1</sup>, Grace Hopper · 2026-11-01", html)
+        self.assertIn("<sup>1</sup> University of Oxford<br><sup>2</sup> EMBL", html)
+
+    def test_affiliations_not_matched_to_authors_are_listed_as_such(self):
+        p = dict(ARXIV_PAPER, _aff_status="full", _byline={"lines": ["1 Kazan federal university", "2 <Kazan> state"]})
+        _, plain, html = render(arxiv={"new": [p]}, server="arXiv")
+        self.assertIn("J. H. Broster, C. M. Deane | posted 2026-11-17\nAffiliations, not matched to authors:\n"
+                      "1 Kazan federal university\n2 <Kazan> state\n", plain)
+        self.assertIn("Affiliations, not matched to authors:<br>1 Kazan federal university<br>2 &lt;Kazan&gt; state",
+                      html)
+
+    def test_without_full_affiliations_the_corresponding_authors_institution_is_shown(self):
+        p = dict(PAPER, _uni=["Princeton"], _dept=[], _aff_status="corresponding_only")
+        _, plain, html = render(new=[p])
+        self.assertIn("Alice A, Bob B | posted 2026-11-01\nCorresponding author: Princeton University\n", plain)
+        self.assertIn("Corresponding author: Princeton University", html)
 
     def test_paper_metadata_is_escaped_in_html(self):
         p = dict(PAPER, title='<img src=x onerror="alert(1)"> & co', authors="<b>Eve</b>")

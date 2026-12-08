@@ -613,7 +613,7 @@ class DailyRunTests(unittest.TestCase):
                                    (bd, "biorxiv_held", self.biorxiv_held),
                                    (bd, "biorxiv_feed_listed", self.feed_listed),
                                    (bd, "arxiv_candidates", self.arxiv_candidates),
-                                   (bd, "send", self.send), (bd, "affiliation_lookup", self.lookup),
+                                   (bd, "send", self.send), (bd, "affiliation_lookup", lambda p, online=True: (*self.lookup(p, online), None)),
                                    (bd.time, "sleep", MagicMock())):
             patcher = patch.object(target, name, fake)
             patcher.start()
@@ -653,10 +653,11 @@ class DailyRunTests(unittest.TestCase):
         subject, body = self.sent()
         self.assertEqual(subject, "bioRxiv — 2026-11-17 — 0 flagged, 5 papers")
         # Paper 5, posted on the day of the last email but not in it, is current; only paper 3 is late.
-        for section in ("bioRxiv: New submissions (1)", "bioRxiv: Revisions (1)",
-                        "bioRxiv: Related from other categories (approximate keyword matches) (2)",
-                        "bioRxiv: Late / previously missed papers (1)"):
-            self.assertIn(section, body)
+        # The freshest kinds come first.
+        self.assertIn("Other papers (5)", body)
+        entries = ["[Bioinformatics · new] Paper 1", "[Bioinformatics · revision] Paper 2",
+                   "[Genetics · related] Paper 5", "[Genomics · related] Paper 4", "[Bioinformatics · late] Paper 3"]
+        self.assertEqual([body.index(entry) for entry in entries], sorted(body.index(entry) for entry in entries))
         self.assertNotIn(SEEN["title"], body)
         state = self.state()
         self.assertEqual(state["delivered"], {bd.version_id(SEEN): "2026-11-10",
@@ -750,7 +751,7 @@ class DailyRunTests(unittest.TestCase):
             self.send.reset_mock()
             self.offer()
             self.run_digest(now=(2026, 11, 20, 17, 5))
-        self.assertIn("bioRxiv: New submissions (1)", self.sent()[1])
+        self.assertIn("[Bioinformatics · new] Paper 1", self.sent()[1])
         self.assertEqual(self.state()["queue"], {})
 
     def test_papers_queued_only_for_their_affiliations_arent_checked_on_biorxiv_again(self):
@@ -789,8 +790,7 @@ class DailyRunTests(unittest.TestCase):
         self.offer([paper(1)])
         self.run_digest()
         _, body = self.sent()
-        self.assertIn("bioRxiv: New submissions (2)", body)  # still new: it was waiting, not late
-        self.assertIn("Paper 2", body)
+        self.assertIn("[Bioinformatics · new] Paper 2", body)  # still new: it was waiting, not late
         state = self.state()
         self.assertEqual(state["queue"], {})
         self.assertEqual(state["delivered"][bd.version_id(paper(2))], "2026-10-01")
@@ -803,17 +803,17 @@ class DailyRunTests(unittest.TestCase):
         self.offer([paper(1, posted="2026-11-15"), paper(2, posted="2026-11-12"), paper(3, posted="2026-11-14")])
         self.run_digest(now=(2026, 11, 18, 3, 7))
         _, body = self.sent()
-        self.assertIn("bioRxiv: New submissions (2)", body)
-        self.assertIn("bioRxiv: Late / previously missed papers (1)", body)
-        self.assertGreater(body.index("Paper 3"), body.index("bioRxiv: Late / previously missed papers"))
+        for entry in ("[Bioinformatics · new] Paper 1", "[Bioinformatics · new] Paper 2",
+                      "[Bioinformatics · late] Paper 3"):
+            self.assertIn(entry, body)
 
     def test_arxiv_papers_announced_since_the_last_email_count_as_new(self):
         self.save_state(arxiv={"last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-10"})
         self.offer_arxiv(arxiv_paper(1, posted="2026-11-16"), arxiv_paper(2, posted="2026-11-13"))
         self.run_digest()
         _, body = self.sent("arXiv")
-        self.assertIn("arXiv: New submissions (1)", body)
-        self.assertIn("arXiv: Late / previously missed papers (1)", body)
+        self.assertIn("[arXiv q-bio.BM · new] arXiv paper 1", body)
+        self.assertIn("[arXiv q-bio.BM · late] arXiv paper 2", body)
 
     def test_arxiv_papers_are_emailed_once_and_recorded(self):
         seen = arxiv_paper(9, posted="2026-11-12")
@@ -825,8 +825,9 @@ class DailyRunTests(unittest.TestCase):
         self.arxiv_candidates.assert_called_once_with(date(2026, 11, 17), date(2026, 11, 17), date(2026, 11, 3))
         subject, body = self.sent("arXiv")
         self.assertEqual(subject, "arXiv — 2026-11-17 — 0 flagged, 3 papers")
-        for section in ("arXiv: New submissions (1)", "arXiv: Cross-lists (1)", "arXiv: Late / previously missed papers (1)"):
-            self.assertIn(section, body)
+        for entry in ("[arXiv q-bio.BM · new] arXiv paper 1", "[arXiv cs.LG, q-bio.BM · cross-list] arXiv paper 2",
+                      "[arXiv q-bio.BM · late] arXiv paper 3"):
+            self.assertIn(entry, body)
         self.assertNotIn(seen["title"], body)
         state = self.state()
         self.assertEqual({ident: day for ident, day in state["delivered"].items() if "arXiv" in ident}, {
@@ -894,7 +895,7 @@ class DailyRunTests(unittest.TestCase):
         self.arxiv_candidates.side_effect = None
         self.send.reset_mock()
         self.run_digest(now=(2026, 11, 18, 17, 5))
-        self.assertIn("arXiv: New submissions (1)", self.sent("arXiv")[1])
+        self.assertIn("[arXiv q-bio.BM · new] arXiv paper 4", self.sent("arXiv")[1])
         self.assertEqual(self.state()["queue"], {})
 
     def test_failed_arxiv_check_still_sends_biorxiv_papers(self):
