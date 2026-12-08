@@ -744,8 +744,15 @@ def arxiv_affiliations(paper):
     # Some author lists give only names and email addresses, which leaves nothing to check.
     if not (AFFILIATION_WORDS.search(text) or institution_labels([text])):
         return [], [], None
-    authors = structured.byline()
-    return [text], [], {"authors": authors} if any(affs for _, affs in authors) else {"lines": [text]}
+    # Notes such as "† Corresponding author" can come out as authors of their own.
+    authors = [(name, affs) for name, affs in structured.byline()
+               if affs or not re.search(r"correspond|contribut|\\", name, re.I)]
+    affiliations = list(dict.fromkeys(aff for _, affs in authors for aff in affs))
+    # Only when every author has their own affiliations is it clear whose is whose; LaTeX can also
+    # leave some authors without any and give theirs to an unnamed entry (arXiv 2612.11642).
+    if authors and all(name and affs for name, affs in authors):
+        return [text], [], {"authors": authors}
+    return [text], [], {"lines": affiliations or [text]}
 
 
 def pdf_front_matter(text):

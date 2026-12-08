@@ -291,6 +291,21 @@ class ArxivAffiliationTests(unittest.TestCase):
         self.assertEqual(self.byline, {"authors": [("J. Henry Broster", ["Department of Statistics, University of Oxford"]),
                                                    ("Ada Lovelace", ["Google DeepMind"])]})
 
+    def test_affiliations_left_to_an_unnamed_entry_arent_matched_to_authors(self):
+        # As in arXiv 2612.11642: some authors without affiliations, theirs given to an unnamed entry.
+        def creator(name, *affiliations):
+            return (f'<span class="ltx_creator ltx_role_author"><span class="ltx_personname">{name}</span>'
+                    '<span class="ltx_author_notes">' + "".join(
+                        f'<span class="ltx_contact ltx_role_affiliation">{a}</span>' for a in affiliations)
+                    + "</span></span>")
+        page = ('<div class="ltx_authors">' + creator("Ada Lovelace", "Aignostics, Germany") + creator("Klaus Müller")
+                + creator("", "Machine Learning Group, Technische Universität Berlin",
+                          "Max-Planck Institute for Informatics")
+                + creator("†{\\dagger} Corresponding author") + "</div>").encode()
+        self.assertEqual(self.lookup(page)[0], ["Max Planck"])
+        self.assertEqual(self.byline, {"lines": ["Aignostics, Germany", "Machine Learning Group, Technische Universität "
+                                                 "Berlin", "Max-Planck Institute for Informatics"]})
+
     def test_byline_leaves_out_labels_notes_and_contact_details(self):
         # As in arXiv 2612.08387 and 2612.08616, December 2026.
         page = b"""<div class="ltx_authors"><span class="ltx_creator ltx_role_author"><span class="ltx_personname">Z. Liu
