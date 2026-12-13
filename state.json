@@ -1,6 +1,6 @@
 {
   "arxiv": {
-    "last_successful_date": "2026-12-12",
+    "last_successful_date": "2026-12-13",
     "monitoring_start_date": "2026-11-24"
   },
   "delivered": {
@@ -20,6 +20,7 @@
     "10.1101/2024.05.23.595463@v3": "2026-11-02",
     "10.1101/2024.07.05.602291@v3": "2026-12-08",
     "10.1101/2024.08.14.608002@v4": "2026-12-07",
+    "10.1101/2024.08.25.609544@v2": "2026-12-10",
     "10.1101/2024.09.16.613321@v6": "2026-11-23",
     "10.1101/2024.10.07.616940@v3": "2026-11-04",
     "10.1101/2024.10.23.619844@v7": "2026-11-17",
@@ -40,6 +41,7 @@
     "10.1101/2025.04.16.649138@v3": "2026-11-04",
     "10.1101/2025.05.06.652485@v4": "2026-11-14",
     "10.1101/2025.05.16.654435@v2": "2026-11-16",
+    "10.1101/2025.06.04.657813@v2": "2026-12-10",
     "10.1101/2025.06.26.661631@v2": "2026-11-24",
     "10.1101/2025.07.01.662506@v2": "2026-12-06",
     "10.1101/2025.07.01.662578@v6": "2026-12-07",
@@ -481,13 +483,17 @@
     "10.64898/2025.12.12.693901@v5": "2026-11-23",
     "10.64898/2025.12.12.694029@v2": "2026-12-05",
     "10.64898/2025.12.19.695383@v5": "2026-11-17",
+    "10.64898/2025.12.19.695577@v2": "2026-12-10",
     "10.64898/2025.12.22.696015@v3": "2026-11-29",
+    "10.64898/2025.12.22.696036@v2": "2026-12-10",
     "10.64898/2025.12.24.696369@v2": "2026-11-25",
     "10.64898/2025.12.24.696405@v4": "2026-11-27",
     "10.64898/2025.12.30.694452@v2": "2026-11-30",
     "10.64898/2025.12.30.696949@v2": "2026-11-29",
     "10.64898/2026.01.02.697423@v4": "2026-11-13",
     "10.64898/2026.01.05.697599@v2": "2026-11-29",
+    "10.64898/2026.01.05.697728@v2": "2026-12-10",
+    "10.64898/2026.01.06.697070@v10": "2026-12-10",
     "10.64898/2026.01.06.697070@v9": "2026-11-04",
     "10.64898/2026.01.16.699330@v4": "2026-11-19",
     "10.64898/2026.01.19.699807@v2": "2026-11-16",
@@ -551,6 +557,7 @@
     "10.64898/2026.04.24.720489@v2": "2026-11-23",
     "10.64898/2026.04.27.721040@v3": "2026-11-12",
     "10.64898/2026.04.28.721293@v4": "2026-11-27",
+    "10.64898/2026.04.28.721395@v3": "2026-12-10",
     "10.64898/2026.04.29.721586@v2": "2026-11-14",
     "10.64898/2026.04.29.721619@v3": "2026-11-15",
     "10.64898/2026.04.29.721732@v2": "2026-11-10",
@@ -590,6 +597,9 @@
     "10.64898/2026.06.11.731601@v3": "2026-12-03",
     "10.64898/2026.06.11.731636@v2": "2026-11-02",
     "10.64898/2026.06.11.731638@v2": "2026-12-01",
+    "10.64898/2026.06.12.728088@v3": "2026-12-10",
+    "10.64898/2026.06.13.731656@v3": "2026-12-10",
+    "10.64898/2026.06.16.732181@v2": "2026-12-10",
     "10.64898/2026.06.16.732574@v2": "2026-11-17",
     "10.64898/2026.06.17.732633@v3": "2026-11-15",
     "10.64898/2026.06.17.732910@v2": "2026-11-19",
@@ -604,6 +614,7 @@
     "10.64898/2026.06.27.734619@v2": "2026-11-15",
     "10.64898/2026.06.28.735130@v2": "2026-12-09",
     "10.64898/2026.06.29.733683@v2": "2026-11-11",
+    "10.64898/2026.06.29.735243@v2": "2026-12-10",
     "10.64898/2026.06.30.735402@v3": "2026-11-19",
     "10.64898/2026.06.30.735595@v2": "2026-11-19",
     "10.64898/2026.06.30.735653@v2": "2026-11-24",
@@ -620,6 +631,7 @@
     "10.64898/2026.07.09.737391@v3": "2026-11-23",
     "10.64898/2026.07.15.738785@v2": "2026-11-20",
     "10.64898/2026.07.17.739215@v5": "2026-11-13",
+    "10.64898/2026.07.21.739826@v2": "2026-12-10",
     "10.64898/2026.07.21.739876@v2": "2026-11-23",
     "10.64898/2026.07.23.740341@v2": "2026-11-26",
     "10.64898/2026.07.23.740359@v2": "2026-12-09",
@@ -648,6 +660,7 @@
     "10.64898/2026.08.14.744877@v2": "2026-12-01",
     "10.64898/2026.08.14.744956@v3": "2026-11-16",
     "10.64898/2026.08.15.745036@v2": "2026-11-18",
+    "10.64898/2026.08.16.745116@v2": "2026-12-10",
     "10.64898/2026.08.18.745395@v3": "2026-12-01",
     "10.64898/2026.08.18.745447@v2": "2026-11-10",
     "10.64898/2026.08.18.745512@v2": "2026-12-03",
@@ -799,6 +812,7 @@
     "10.64898/2026.10.29.762724@v1": "2026-11-04",
     "10.64898/2026.10.29.762727@v1": "2026-11-09",
     "10.64898/2026.10.29.762742@v1": "2026-11-02",
+    "10.64898/2026.10.29.762743@v2": "2026-12-10",
     "10.64898/2026.10.29.762804@v1": "2026-11-04",
     "10.64898/2026.10.29.762831@v1": "2026-11-09",
     "10.64898/2026.10.29.762851@v1": "2026-11-03",
@@ -1980,6 +1994,7 @@
     "10.64898/2026.12.03.771198@v1": "2026-12-08",
     "10.64898/2026.12.03.771207@v1": "2026-12-05",
     "10.64898/2026.12.03.771213@v1": "2026-12-07",
+    "10.64898/2026.12.03.771213@v2": "2026-12-10",
     "10.64898/2026.12.03.771225@v1": "2026-12-05",
     "10.64898/2026.12.03.771240@v1": "2026-12-07",
     "10.64898/2026.12.03.771261@v1": "2026-12-07",
@@ -2033,10 +2048,13 @@
     "10.64898/2026.12.05.771150@v1": "2026-12-08",
     "10.64898/2026.12.05.771249@v1": "2026-12-05",
     "10.64898/2026.12.05.771555@v1": "2026-12-08",
+    "10.64898/2026.12.05.771555@v2": "2026-12-10",
     "10.64898/2026.12.05.771558@v1": "2026-12-09",
     "10.64898/2026.12.05.771559@v1": "2026-12-08",
+    "10.64898/2026.12.05.771562@v1": "2026-12-08",
     "10.64898/2026.12.05.771571@v1": "2026-12-09",
     "10.64898/2026.12.05.771581@v1": "2026-12-11",
+    "10.64898/2026.12.05.771604@v1": "2026-12-09",
     "10.64898/2026.12.05.771607@v1": "2026-12-09",
     "10.64898/2026.12.05.771612@v1": "2026-12-07",
     "10.64898/2026.12.05.771612@v2": "2026-12-09",
@@ -2051,7 +2069,9 @@
     "10.64898/2026.12.06.771668@v1": "2026-12-08",
     "10.64898/2026.12.06.771687@v1": "2026-12-09",
     "10.64898/2026.12.06.771718@v1": "2026-12-09",
+    "10.64898/2026.12.06.771718@v2": "2026-12-10",
     "10.64898/2026.12.06.771728@v1": "2026-12-09",
+    "10.64898/2026.12.06.771728@v2": "2026-12-10",
     "10.64898/2026.12.06.771734@v1": "2026-12-09",
     "10.64898/2026.12.06.771744@v1": "2026-12-08",
     "10.64898/2026.12.06.771756@v1": "2026-12-09",
@@ -2157,6 +2177,7 @@
     "10.64898/2026.12.09.772629@v1": "2026-12-11",
     "10.64898/2026.12.09.772639@v1": "2026-12-11",
     "10.64898/2026.12.09.772677@v1": "2026-12-10",
+    "10.64898/2026.12.09.772677@v2": "2026-12-10",
     "10.64898/2026.12.09.772704@v1": "2026-12-10",
     "10.64898/2026.12.09.772735@v1": "2026-12-10",
     "10.64898/2026.12.09.772736@v1": "2026-12-11",
@@ -2176,272 +2197,13 @@
     "10.64898/2026.12.10.772854@v1": "2026-12-11",
     "10.64898/2026.12.10.772863@v1": "2026-12-11",
     "10.64898/2026.12.10.772889@v1": "2026-12-11",
-    "10.64898/2026.12.10.772904@v1": "2026-12-11"
+    "10.64898/2026.12.10.772904@v1": "2026-12-11",
+    "10.64898/2026.12.11.773280@v1": "2026-12-12"
   },
-  "last_check_uk": "2026-12-12T08:32:08.767681+00:00",
-  "last_successful_date": "2026-12-12",
+  "last_check_uk": "2026-12-13T06:41:48.734973+00:00",
+  "last_successful_date": "2026-12-13",
   "monitoring_start_date": "2026-11-02",
   "queue": {
-    "10.1101/2024.08.25.609544@v2": {
-      "paper": {
-        "abstract": "Mapping signaling interactions is critical for identifying cell-fate regulators but remains challenging for rare stem cells and disease-associated cells, particularly when interacting cells frequently move. Here, we develop Spatiomolecular Signaling Potential (SSP), integrating ligand-receptor expression and spatial interaction probability to quantify signaling potential. Using SSP, we develop the Hematopoiesis Intercellular Signaling Explorer (HISE), an interactive resource for exploring signaling networks in mouse bone marrow hematopoiesis. We systematically map interactions between hematopoietic stem and progenitor cells (HSPCs) and other marrow cells. Within each HSPC population, we identify significant correlations between signaling pathways. Along inferred differentiation trajectories, these correlations peak together before signaling potential and cell identity change. Using culture and transplantation assays, we demonstrate how SSP and HISE can guide the identification of hematopoietic regulators. HISE provides free access to SSP scores, associated cell types, spatial interactions, and pathway correlations, enabling researchers to identify and prioritize candidate interactions for functional investigation.",
-        "author_corresponding": "Rong Lu",
-        "author_corresponding_institution": "University of Southern California",
-        "authors": "Thomas, Z.; Wang, B.; Boohar, W.; Vergel, M.; Eerdeng, J.; Nogalska, A.; Targett, A.; Shon, D.; Elowitz, M. B.; Lu, R.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.1101/2024.08.25.609544",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2024.08.25.609544.source.xml",
-        "license": "cc_no",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "Dynamic and coordinated intercellular signaling networks in mouse bone marrow hematopoiesis",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.1101/2025.06.04.657813@v2": {
-      "paper": {
-        "abstract": "Gene expression specificity is a biological parameter relevant for understanding the molecular basis of evolutionary constraints and tissue-selective pathogenesis. Many efforts have tried to quantify the degree of tissue specificity of individual genes. The growing availability of single-cell transcriptomic data greatly expands the context in which expression specificity can be assessed. We present a computational strategy to globally analyse and compare the specificity of genes and groups of related genes across different contexts. By representing expression profiles in terms of expression level-breadth (L-B) relationships, we are able to quantify and construct 2D landscapes that provide a globally consistent coordinate system to map specificity patterns. We characterize these landscapes at different levels of resolution and across species to demonstrate simple strategies for comparative transcriptomics. We use this approach to investigate the tissue, cell type, and neuronal specificity of human genes and generate reference specificity landscapes. Finally, by comparing the specificity of brain cell subtypes across 4 primate species we find that their degree of conservation mirrors evolutionary divergence times. Our analysis framework and data resources are available in the R package GeneSLand.",
-        "author_corresponding": "Jose Davila-Velderrain",
-        "author_corresponding_institution": "Human Technopole",
-        "authors": "Bot, E.; Davila-Velderrain, J.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.1101/2025.06.04.657813",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2025.06.04.657813.source.xml",
-        "license": "cc_no",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "Gene specificity landscapes for comparative transcriptomic analysis across tissues, cell types, and species",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2025.12.19.695577@v2": {
-      "paper": {
-        "abstract": "The authors have withdrawn this manuscript because errors were identified in the mathematical formulation and measurement of boundary winding. Therefore, the authors do not wish this work to be cited as reference for the project. If you have any questions, please contact the corresponding author.",
-        "author_corresponding": "Kimia Witte",
-        "author_corresponding_institution": "University of Strathclyde",
-        "authors": "Merrett, L.; Witte, K.",
-        "category": "biophysics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2025.12.19.695577",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2025.12.19.695577.source.xml",
-        "license": "cc_no",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "WITHDRAWN: Fingerprints as Frozen Nematic Fields",
-        "type": "withdrawn",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2025.12.22.696036@v2": {
-      "paper": {
-        "abstract": "Reliable recovery of rare earth elements (REEs) is increasingly important for energy and communication technologies, yet conventional separation methods often rely on harsh chemistries and pose challenges for sustainable scale-up. Protein-based strategies offer a promising alternative, but immobilization can introduce diffusion limitations and complicate regeneration. Here, we engineer a phase-separating variant of the high-affinity lanthanide-binding protein Lanmodulin (LanM) by fusing it to an encapsulation peptide (EP) microdomain. The resulting chimera, EP-LanM, undergoes metal-dependent liquid-liquid phase separation (LLPS) with a strong dependence on bulk REE:protein stoichiometry. We demonstrate that the material properties of these condensates are governed by a dynamic switch mechanism, where increasing metal stoichiometry substantially decreases molecular mobility within the condensates, with apparent intra-droplet diffusion coefficients decreasing nearly ten-fold, from 2050 {+/-} 300 nm2/s to 241 {+/-} 94 nm2/s. The system displays reversible, temperature-responsive condensation, enabling temperature-controlled capture and release between 4{degrees}C and 95{degrees}C. Using a bench-scale extraction protocol, we achieved selective recovery of 55-64% of La3+ and 97% of Nd3+, with high enrichment factors over off-target Na+ and Ca2+. Furthermore, we demonstrate near-quantitative protein recovery (up to 93%) and show that recovered EP-LanM retains metal-responsive condensation behavior. This work establishes protein condensation as a generalizable biophysical strategy for aqueous, high-affinity metal separations without the need for solid-phase immobilization.",
-        "author_corresponding": "C. Raul Gonzalez-Esquer",
-        "author_corresponding_institution": "Los Alamos National Laboratory",
-        "authors": "Trettel, D. S.; Huffman, B. L.; Clark, A.; Pacheco, S.; Yang, X.; Odenheimer, A.; Srivastava, S.; Marrone, B. L.; Gonzalez-Esquer, C. R.",
-        "category": "biophysics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2025.12.22.696036",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2025.12.22.696036.source.xml",
-        "license": "cc_by_nc_nd",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "Bio-Mining of Rare Earth Elements with Engineered Lanmodulin Condensates",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2026.01.05.697728@v2": {
-      "paper": {
-        "abstract": "Estimating how fast infections spread or how long they last is essential to control outbreaks. Phylodynamic methods enable the inference of key epidemiological parameters from phylogenetic trees built using viral genomic data but remain limited in terms of biological realism and speed because they need to derive and compute likelihoods. To lay the groundwork for overcoming these limitations, we introduce a deep learning-based framework, called Teddy, which is directly trained on alignments of viral genetic sequences. As a proof of principle, we demonstrate that on models with computable likelihoods, our neural Bayesian estimation matches the accuracy of leading Bayesian likelihood-based methods while avoiding a phylogeny reconstruction step and running two hundred times faster. Teddy also outperforms two-step methods that first infer a phylogenetic tree from sequence data, before using it to estimate epidemiological parameters. Finally, we show that the speed of our inference method offers new options to analyse large datasets. Our results provide strong evidence that such likelihood-free inference methods represent a promising approach to tackle scenarios where calculating exact likelihoods is infeasible, e.g. detailed parasite life histories or genomic evolution processes. Overall, this first implementation of a phylogeny-free and likelihood-free phylodynamic inference method opens a wide range of perspectives for the field.",
-        "author_corresponding": "Vincent Garot",
-        "author_corresponding_institution": "College de France",
-        "authors": "Garot, V.; Blassel, L.; Nesterenko, L.; ZHUKOVA, A.; Alizon, S.; Jacob, L.",
-        "category": "genomics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.01.05.697728",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.01.05.697728.source.xml",
-        "license": "cc_by_nc",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "Neural inference of epidemiological parameters from viral sequences with Teddy",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2026.01.06.697070@v10": {
-      "paper": {
-        "abstract": "Motivation: Large-scale genomic biobanks contain thousands of second-degree relatives with missing pedigree metadata. Accurately distinguishing half-sibling (HS) from niece/nephew-avuncular (N/A) pairs--both sharing approximately 25% of the genome--remains a significant challenge. Current SNP-based methods rely on Identical-By-Descent (IBD) segment counts and age differences, but substantial distributional overlap leads to high misclassification rates. There is a critical need for a scalable, genotype-only method that can resolve these \"half-degree\" ambiguities without requiring observed pedigrees or extensive relative information. Results: We present a novel computational framework that achieves near-complete separation of HS and N/A pairs using only genotype data. Our approach utilizes across-chromosome phasing to derive haplotype-level sharing features that summarize how IBD is distributed across parental homologues. By modeling these features with a Gaussian mixture model (GMM), we demonstrate near-perfect classification accuracy (> 98%) in biobank-scale data. Furthermore, we show that these high-confidence relationship labels can serve as long-range phasing anchors, providing structural constraints that improve the accuracy of across-chromosome homologue assignment. This method provides a robust, scalable solution for pedigree reconstruction and the control of cryptic relatedness in large-scale genomic studies.",
-        "author_corresponding": "Emmanuel Sapin",
-        "author_corresponding_institution": "University of Colorado at Boulder",
-        "authors": "Sapin, E.; Kelly, K.; Keller, M. C.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.01.06.697070",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.01.06.697070.source.xml",
-        "license": "cc_no",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "Near perfect identification of half sibling versus niece/nephew avuncular pairs without pedigree information or genotyped relatives",
-        "type": "new results",
-        "version": "10"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2026.04.28.721395@v3": {
-      "paper": {
-        "abstract": "Capturing the three-dimensional (3D) organization of cells is essential for deciphering complex biological processes, yet comprehensive 3D spatial omics profiling remains challenging due to the destructive nature of physical sectioning and the depth limitations of intact tissue imaging. Many current computational methods rely on 2.5D stacking of discrete slices, limiting their ability to capture continuous inter-slice spatial organization and depth-dependent molecular gradients. To address this limitation, we introduce DeepSpatial, an Optimal Transport flow matching framework that models spatial transitions across tissue depth as a continuous dynamic vector field. By solving the underlying probability flow ODEs, DeepSpatial enables the generation of continuous tissue representations at user-defined spatial depths within the reconstructed volume. Benchmarking on Deep-STARmap and Deep-RIBOmap 3D datasets demonstrated that DeepSpatial achieves improved reconstruction fidelity relative to existing approaches, better preserving spatial patterns observed in the reference 3D data. Across diverse spatial omics modalities, including spatial proteomics using imaging mass cytometry in human breast cancer and spatial transcriptomics using openST in head and neck squamous cell carcinoma metastatic lymph nodes, DeepSpatial produces biologically interpretable reconstructions across different tissue contexts. We further evaluated the scalability of DeepSpatial on a large-scale mouse brain dataset, generating a continuous 3D cellular representation containing approximately 39 million virtual cell instances within 41.6 hours. Comparisons with held-out sections and cross-animal data demonstrated agreement in anatomical organization, cell-type distributions, and selected gene-expression patterns across brain regions. Collectively, these results establish DeepSpatial as a scalable computational framework for continuous 3D spatial reconstruction across multiple tissue types and omics modalities.",
-        "author_corresponding": "Kai Zhang",
-        "author_corresponding_institution": "State Key Laboratory of Cognitive Intelligence, University of Science and Technology of China, Hefei, China",
-        "authors": "Yang, Y.; Luo, Y.; Zhang, K.; Bu, Y.; Peng, H.; Yan, R.; Liu, Q.; Chen, Y.; Shen, L.; Chen, E.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.04.28.721395",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.04.28.721395.source.xml",
-        "license": "cc_by_nc_nd",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "Reconstructing 3D Spatial Omics at Single-Cell Resolution",
-        "type": "new results",
-        "version": "3"
-      },
-      "reason": "link",
-      "since": "2026-12-12"
-    },
-    "10.64898/2026.06.12.728088@v3": {
-      "paper": {
-        "abstract": "Genome-resolved metaproteomics links expressed microbial proteins to reference genomes, but searching massive genome catalogues limits sensitivity in data-dependent acquisition (DDA) and makes full-catalogue spectral prediction impractical for data-independent acquisition (DIA). Many DIA workflows therefore rely on matched DDA libraries, which exclude peptides not identified by DDA. Here we present MetaPilot, which uses conserved marker proteins to select sample-supported genomes for refined DDA and DIA searches. In two defined mixtures, MetaPilot recovered the same expected species as a full-catalogue DDA workflow and identified more microbial peptides. For DIA, MetaPilot refines ranked genome batches into a compact spectral library for final quantification. This approach improved peptide sensitivity over one-pass proteome searches and accurately tracked abundance ratios in a spiked faecal benchmark. Without matched DDA, MetaPilot identified 264,918 distinct microbial peptides across 78 human gut DIA acquisitions, 2.61 times the published DDA-assisted pooled yield (median 1.43-fold per acquisition), with a median 2.42-fold gain in species-enzyme pairs across 60 samples. Across four mouse groups, mean microbial peptide counts were 1.69-2.45 times the published DDA-assisted means. At peak injury, fewer genomes dominated microbial functional protein signal in Hsp60-deficient mice than in controls; excluding nine expanding genomes narrowed the depth-matched day-8 gap by 58%.",
-        "author_corresponding": "Kai Cheng",
-        "author_corresponding_institution": "Quadram Institute Bioscience",
-        "authors": "Cheng, K.; Figeys, D.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.06.12.728088",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.06.12.728088.source.xml",
-        "license": "cc_no",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "MetaPilot enables adaptive genome-aware DDA and DIA metaproteomics using microbial genome catalogues",
-        "type": "new results",
-        "version": "3"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2026.06.13.731656@v3": {
-      "paper": {
-        "abstract": "The tear film lipid layer (TFLL) suppresses excessive evaporation and helps maintain ocular surface homeostasis. A healthy TFLL has long been proposed to possess a gel-like structure that resists disruptive mechanical forces, yet direct experimental evidence remains limited. Herein, the compressibility of TFLL was investigated using bovine meibum, the primary source of TFLL lipids. Meibum was collected postmortem from bovine eyelids, and its purity was verified by mass spectrometry. Meibum films formed on a water subphase in a Langmuir-Blodgett trough were characterized by surface pressure-area ({pi} -A ) isotherms and corresponding compressive modulus (Cs-1) measurements. The meibum film remained stable at surface pressures up to 32 mN/m and maintained a near-constant Cs-1 of 24-32 mN/m over a {pi} range of 8-30 mN/m, indicating gel-like interfacial behavior with nearly pressure-independent elasticity. Comparison of the determined Cs-1 values and estimated mean molecular areas (MMA) of 14-21 &Aring2with those reported for representative meibum lipid classes suggests that the aqueous-contacting monolayer is enriched in saturated, very-long-hydrocarbon chain, low-polarity lipids, including wax esters, cholesteryl esters, and possibly diesters, rather than being dominated by polar lipids. These findings support a TFLL structural model consisting of a dense, low-polarity aqueous-contacting monolayer and a less densely packed overlying lipid sublayer. Consistent with this model, films containing benzalkonium chloride (BAK) exhibited a substantially lower Cs-1 (10 mN/m) and a larger MMA (70 &Aring2), indicating disruption of the densely packed monolayer structure. The dense aqueous-contacting monolayer proposed here may contribute to the evaporation resistance reported for the TFLL.",
-        "author_corresponding": "Jianzhong Chen",
-        "author_corresponding_institution": "Medical College of Georgia, Augusta University",
-        "authors": "Chen, J.; Zhang, Y.; Nguyen, T. M. H.; Tsukruk, V. V.",
-        "category": "biophysics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.06.13.731656",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.06.13.731656.source.xml",
-        "license": "cc_by_nc_nd",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "Molecular Area and Compressive Modulus Analyses Support a Low-Polarity Aqueous-Contacting Monolayer in the Tear Film Lipid Layer",
-        "type": "new results",
-        "version": "3"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2026.06.16.732181@v2": {
-      "paper": {
-        "abstract": "Temperature is a fundamental constraint on biological systems, yet how optimal growth temperature is reflected in genome-wide sequence organization remains incompletely understood. Here, we show that genome-wide distributions of short DNA sequences contain a robust temperature-associated signal that extends beyond shared ancestry. Using structural topic modelling, we analyse canonical 6-mer and 9-mer frequency profiles of bacterial and archaeal genome proxies and identify motif families associated with thermophiles and psychrophiles. In bacterial thermophiles, these motifs are dominated by C-stacked, G-stacked and CG-periodic hexamers, whereas bacterial psychrophiles are characterized by low-complexity A-run, T-run and AT-run motifs. Thermophilic archaea exhibit a distinct CTAG-centred motif family, suggesting domain-specific sequence-level patterns associated with extreme temperature environments. These motif families recur across diverse lineages, and their frequencies are consistent across independently sampled genome proxies. Notably, they constitute only a small, highly selective subset of possible G+C-rich and A+T-rich sequence motifs. This suggests that the temperature-associated signal involves specific sequence architectures rather than nucleotide composition alone. These patterns are consistent with known sequence-dependent DNA physical properties, including base stacking and conformational flexibility. Together, our results suggest that highly selective genome-wide sequence patterns carry a temperature-associated signal that extends beyond phylogenetic history, cannot be explained by nucleotide composition alone, and is consistent with known sequence-dependent DNA physical properties.",
-        "author_corresponding": "Monireh Safari",
-        "author_corresponding_institution": "University of Waterloo",
-        "authors": "Safari, M.; Kari, L.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.06.16.732181",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.06.16.732181.source.xml",
-        "license": "cc_by",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "Beyond phylogeny: pervasive temperature-associated sequence patterns in extremophile genomes suggest links to DNA physical properties",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2026.06.29.735243@v2": {
-      "paper": {
-        "abstract": "Background: Genomic locus proteomics combines proximity labeling with mass spectrometry to identify the proteins associated with user-defined genomic loci. However, per-region enrichment values from tiled guide designs are typically pooled before hit calling, which discards the spatial information carried by overlapping measurements. Results: We describe GLproxScape, an R package that treats per-region enrichments as indirect spatial measurements and uses a Gaussian labeling-kernel model to estimate continuous enrichment profiles along the targeted locus. Sequence-specific transcription factors are localized by motif- anchored, kernel-regression-based event calling with JASPAR, HOCOMOCO or CIS-BP position weight matrices, while chromatin regulators that lack defined DNA-binding motifs are assigned to broad enrichment zones, which can be compared across members of multi-subunit complexes. Applied to published genomic locus proteomics datasets at the human TERT, MYC, FOXP2, and FOXQ1 loci and the mouse Ripk3 locus, GLproxScape recovered known regulators with predicted positions independently supported by ChIP-Atlas peaks, identified candidate co-binding relationships, and reconstructed overlapping occupancy zones of chromatin complex members that pooled analyses do not localize. Systematic single-guide RNA (sgRNA) ablation showed that densely tiled designs improve event recovery and positional stability. Conclusions: GLproxScape converts tiled genomic locus proteomics data into spatially resolved, testable predictions of transcription factor binding events and chromatin regulator occupancy zones, and provides practical guidance on sgRNA tiling for future genomic locus proteomics studies.",
-        "author_corresponding": "Ceyda ACILAN AYHAN",
-        "author_corresponding_institution": "Koc University, School of Medicine, Istanbul, Turkey",
-        "authors": "Ozcan, S. C.; Sergi, B.; Yildirim, B.; Cagiral, U.; Gonen, M.; ACILAN AYHAN, C.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.06.29.735243",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.06.29.735243.source.xml",
-        "license": "cc_by_nc",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "GLproxScape reconstructs spatial chromatin occupancy landscapes from tiled genomic locus proteomics",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2026.07.21.739826@v2": {
-      "paper": {
-        "abstract": "The rapid expansion of high-quality, nearly complete eukaryotic genomes demands computational accelerations of existing bioinformatic infrastructure. TIR-Learner has been widely used for the de novo identification of Terminal Inverted Repeat (TIR) transposons, but suffers from slow runtime and a large memory footprint. Here we present TIR-Learner v4, a complete rewrite of TIR-Learner v3 and key supporting programs, which accelerates runtimes by two orders of magnitude and caps at a low RAM footprint irrespective of genome size. We demonstrate the scalability of TIR-Learner v4 by annotating TIRs in all 579 VGP Phase I genomes in around 4 hours.",
-        "author_corresponding": "Shujun Ou",
-        "author_corresponding_institution": "Ohio State University",
-        "authors": "Gerhardt, K.; Ou, S.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.07.21.739826",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.07.21.739826.source.xml",
-        "license": "cc_by",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "TIR-Learner v4: Accelerated annotation of terminal inverted repeat transposons",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2026.08.16.745116@v2": {
-      "paper": {
-        "abstract": "AlphaFold3 (AF3) predicts protein-complex structures from sequence with near-experimental accuracy on many targets, substantially lowering the cost of mechanistic and therapeutic discovery. However, application to antibody epitope prediction is hampered by an approximately 63% failure rate. Comparing successful and failed AF3 predictions across antibody-antigen and nanobody-antigen complexes, we found that failed predictions share a distinctive energetic signature: distorted CDR-loop geometries and elevated van der Waals repulsion at the interface. Building upon these observations, we developed a machine learning-based interface energy filtering framework, designated AFilter, capable of eliminating over 90% of erroneous predictions while retaining approximately 90% of true positives on held-out validation data and 80-82% on an independent test set of complexes determined after the training-data cutoff. Because AFilter scores the structure itself rather than a predictor's confidence in its own sample, the criterion applies to coordinates of any origin: a variant of AFilter trained only on AF3 predictions, having never seen an experimental structure, accepted 93-95% of held-out crystal structures while rejecting roughly 78% of incorrectly docked AF3 poses, whereas AF3's ipTM accepted only 60% of those same crystal structures. On the validation set AFilter retained 97.1% of correctly docked nanobody-antigen and 92.5% of antibody-antigen conformations, against 69.8% and 63.1% for ipTM at its conventional 0.8 cutoff, at false positive rates of 1.4% and 7.5% versus 4.3% and 4.2%. In a like-for-like comparison restricted to AF3 predictions, with PDB entries held out of training, the two are of comparable discriminative power, so the advantage lies in recall and in portability across structure sources rather than in raw ranking. When applied to NeuroMab antibodies of unknown structure, AFilter prioritized high-confidence epitope predictions that AF3 sampling alone could not reliably surface. As a lightweight post-hoc filter (<5% computational overhead) that requires no re-docking, AFilter is directly compatible with existing AF3 prediction pipelines and, in principle, transferable to other diffusion-based complex predictors, providing a practical quality-assurance layer for antibody epitope mapping in early-stage drug discovery.",
-        "author_corresponding": "Xiaoyu Liu",
-        "author_corresponding_institution": "Key Laboratory of Quantitative Synthetic Biology, Shenzhen Institute of Advanced Technology, Chinese Academy of Sciences, Shenzhen, Guangdong 518055, China",
-        "authors": "Liu, X.; Gong, P.; Liu, C.; Church, G.; Wang, Y. Y.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.08.16.745116",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.08.16.745116.source.xml",
-        "license": "cc_by_nc_nd",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "AFilter: Improved Antibody Epitope Prediction by Machine Learning-Optimized Interface Energy Filtering of AlphaFold3-Predicted Complex",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
     "10.64898/2026.09.15.751932@v4": {
       "paper": {
         "abstract": "Molecular foundation models typically learn from static structures or ground-state quantum properties that miss transition-state bond lability, whereas reaction encoders require paired equations unavailable when screening isolated drug candidates. Here we introduce LARK, a conformer-free representation framework pretrained across over 600,000 leak-free chemical transformations. LARK couples one-sided, bidirectional bond-electron reorganization ({Delta}BE) supervision with three-dimensional geometric targets inside a role-aware hypergraph Transformer that gates unmapped catalyst, solvent and reagent context directly into atomic states while requiring only twodimensional molecular graphs at inference. Evaluated across 42 benchmarks spanning multicomponent synthesis and single-molecule pharmacology, LARK accurately predicts activation barriers and competing-site selectivity, sustains performance under severe label scarcity and requires more than 25-fold fewer high-throughput optimization batches than Gaussian-process baselines. Stripping away all reaction partners at inference ranks LARK first on MoleculeNet classification benchmarks and uncovers a Biochemical Reactivity Law across ADMET assays, selectively surpassing ground-state density functional theory pretraining on enzymatic metabolism and covalent-toxicity endpoints by localizing human clinical cytochrome P450 metabolic soft spots without site-level labels. Suppressing steep reactivity-cliff errors, aligning zero-shot with classical Hammett substituent electronics and uniting structure-validated COX-2 and CYP3A4 lead editing with bidirectional synthesis analysis establish chemical transformations as a unified physical-organic prior across catalysis and drug discovery.",
@@ -2502,86 +2264,6 @@
       "reason": "link",
       "since": "2026-12-12"
     },
-    "10.64898/2026.10.29.762743@v2": {
-      "paper": {
-        "abstract": "Bidirectional transcription initiation is a key marker of active enhancers and promoters in mammals. Here we present ENCODE PRO-cap GRAMMAR, an atlas of 224 interpretable deep learning models trained on PRO-cap experiments spanning all major human organs and cancer types. Our models accurately predict initiation profiles from local DNA sequence, reveal ubiquitous core promoter and lineage-specific transcription factor lexicons, and establish practical best practices for interpreting short-motif regulatory sequence models.",
-        "author_corresponding": "Anshul Kundaje",
-        "author_corresponding_institution": "Stanford University",
-        "authors": "He, A. Y.; Tian, C.; Yun, C. M.; Kundaje, A.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.10.29.762743",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.10.29.762743.source.xml",
-        "license": "cc_by",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "A comprehensive map of the sequence basis of transcription initiation in humans",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2026.12.03.771213@v2": {
-      "paper": {
-        "abstract": "Identification of the peptides that are recognized by a T-cell receptor (TCR) is critically important for cancer immunotherapy, vaccine design, and for understanding the adaptive immune response. The recognition interface is formed jointly by the CDR3 and CDR3{beta} loops of the receptor and by the peptide presented on the major histocompatibility complex. However, most of the existing sequence-based predictors utilize only the {beta} chain, and thereby discard a part of the recognition surface. Further, all the residue positions of a CDR3 loop do not contribute equally to the binding, which has not been explored previously in the design of attention-based architectures. Assigning weight to the residue positions prior to the computation of attention can play an important role in TCR-peptide binding prediction. In this study, a novel method is developed in which the paired CDR3, CDR3{beta} and peptide sequences are modelled jointly. Every residue is represented by a 26-dimensional vector that combines the one-hot identity of the residue along-with the five Atchley factors, and the position information is incorporated through rotary position embedding. Three parallel cross attention pathways are used to model the three interaction surfaces of the trimolecular complex, that is, -{beta} co-recognition, -peptide contact and {beta} -peptide contact. A weight is assigned to every residue position on the basis of the mutual information based maximum relevance-minimum significance (MRMS) criterion, in which the relevance of a position to the binding label and its significance with respect to the other positions are combined through a tunable parameter {sigma}w . To establish the efficiency of the proposed approach, it has been applied to three TCR-peptide binding data-sets, namely CROSSTCR, VDJdb and McPAS-TCR, under three tasks of increasing stringency, and is also compared with the other existing methods. An epitope-identity control is introduced in order to quantify the part of the performance that can be attained without using the receptor. A structure and molecular dynamics based validation of the attention weights is also performed, and the detailed analysis of the attention-derived residue pairs is reported.",
-        "author_corresponding": "Sushmita Paul",
-        "author_corresponding_institution": "University Hospital Erlangen",
-        "authors": "Paul, S.; Gupta, S.; Vera Gonzalez, J.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.12.03.771213",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.12.03.771213.source.xml",
-        "license": "cc_by_nc_nd",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "MIXaTCR: Predicting TCR-Peptide Binding via Mutual Information-Weighted Cross-Attention",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2026.12.05.771555@v2": {
-      "paper": {
-        "abstract": "Benchmarks of virtual-cell models report correlations between predicted and measured profiles, but users act on the genes a model names. For CellGemma, a generative perturbation model, changing numerical precision leaves rank correlation above 0.94 in every input cell while the named gene set changes, with Jaccard agreement near 0.30 on motor-neuron inputs and 0.52 on K562 inputs. A second token-emitting model is more stable, and a fitted linear baseline, far shallower in computation, is unaffected by precision or batch size. In both token emitters, wider selection margins accompany more stable lists. Half-precision inference fails outright for Gemma 4 models.",
-        "author_corresponding": "Oscar K Lee",
-        "author_corresponding_institution": "MacKay Memorial Hospital",
-        "authors": "Lee, O. K.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.12.05.771555",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.12.05.771555.source.xml",
-        "license": "cc_by",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "Rank correlation conceals the numerical instability of gene lists reported by virtual-cell models",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2026.12.05.771562@v1": {
-      "paper": {
-        "abstract": "Sequence-specific transcription factors (TFs) recognize cis-regulatory DNA through characteristic binding motifs, yet experimentally determined profiles remain unavailable for a vast portion of the TF repertoire. Here, we introduce Seq2PWM, an end-to-end deep-learning framework that predicts position weight matrices (PWMs) directly from TF DNA-binding domain sequences, completely bypassing the need for resolved protein--DNA complex structures. By translating pretrained protein language-model representations directly into nucleotide preferences, Seq2PWM successfully accommodates both individual TFs and heterodimeric complexes. Through rigorous homology-controlled evaluations, Seq2PWM accurately reconstructed experimental motifs, significantly outperforming homology-based motif transfer and the structure-based DeepPBS model. Furthermore, model-derived attention scores reliably localized to physical protein--DNA interfaces, providing structural and biophysical insight without requiring geometric inputs. These results demonstrate that protein sequence alone can drive highly scalable TF motif prediction, structural residue prioritization, and the comparative analysis of DNA-recognition specificities across evolutionary lineages.",
-        "author_corresponding": "Mingchen Chen",
-        "author_corresponding_institution": "Changping Laboratory",
-        "authors": "Luo, J.; Lang, Y.; Wang, Z.; Xie, X. S.; Chen, M.",
-        "category": "bioinformatics",
-        "date": "2026-12-08",
-        "doi": "10.64898/2026.12.05.771562",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/08/2026.12.05.771562.source.xml",
-        "license": "cc_by",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "Prediction of DNA-binding specificity from transcription factor sequences",
-        "type": "new results",
-        "version": "1"
-      },
-      "reason": "affiliations",
-      "since": "2026-12-10"
-    },
     "10.64898/2026.12.05.771564@v1": {
       "paper": {
         "abstract": "Transcriptional bursting is a fundamental property of gene expression, yet most RNA velocity models either ignore the bursty generative process or fit its parameters to pooled cells or topics rather than locally. To address this, we present BurstKin, a local burst-model representation that encodes each cell by an effective burst frequency and size learned from its neighbourhood. The fitted mean, scaled by library size and unspliced fraction, gives the expected new-RNA level, and the residual of smoothed unspliced expression from this expectation is a velocity field. In 4sU-labeled NASC-seq2 fibroblasts, we show that conventional cell-pooled burst fits underestimate burst frequency of cell-type-specific genes, whereas BurstKin preserves local structure across four representation datasets with low spurious gene-gene correlations. On five velocity benchmarks, its field ranks first on pooled AUC and CBDir. In two more complex datasets-the gastrulation atlas and the Arabidopsis root-BurstKin recovers 22 of 29 known lineage edges and 17 of 18 MEM directions on the BurstKin DPT axis. When summarized descriptively, BurstKin has the lowest mean rank among eight methods across the 12 evaluation metrics (2.6/8). BurstKin shows that a local generative burst-model representation provides a competitive velocity field across scales.",
@@ -2601,86 +2283,6 @@
       },
       "reason": "affiliations",
       "since": "2026-12-10"
-    },
-    "10.64898/2026.12.05.771604@v1": {
-      "paper": {
-        "abstract": "Lipids can bind to well-defined protein pockets to form non-annular lipid--protein complexes that regulate immune recognition, lipid transport, cell signaling, metabolism, and other biological processes. However, existing general- purpose docking and co-folding methods often struggle to accurately predict lipid binding poses while maintaining physical plausibility. To address this challenge, we introduce LipidBoltz, an open-source co-folding model that adapts Boltz-1 through fine-tuning on 1,839 curated experimental non-annular lipid--protein complexes, incorporating protein-based rigid alignment and an enhanced diffusion loss that emphasizes lipid coordinate accuracy and lipid--protein interfacial geometry. On a benchmark of 54 held-out lipid--protein complexes, LipidBoltz achieves higher mean lipid-pose success rates than pretrained Boltz-1 and AlphaFold 3 (60% versus 44% and 50% at a 3 [A] RMSD threshold, respectively). LipidBoltz also achieves higher mean PoseBusters-valid success rates at a 3 [A] RMSD threshold (54% versus 40% and 33%, respectively) while preserving high protein structure prediction accuracy (LDDT 0.91, TM-score 0.96). These improvements extend to lipid--protein complexes with low similarity to the training data, although generalization to structurally distant complexes remains challenging. By improving the accuracy and physical plausibility of predicted lipid binding poses, LipidBoltz provides a foundation for investigating lipid--protein binding modes at the atomic level and generating experimentally testable hypotheses in lipid biology.",
-        "author_corresponding": "Andrew C McShan",
-        "author_corresponding_institution": "Georgia Institute of Technology",
-        "authors": "Yang, L.-Y.; Luo, Y.; McShan, A. C.",
-        "category": "bioinformatics",
-        "date": "2026-12-09",
-        "doi": "10.64898/2026.12.05.771604",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/09/2026.12.05.771604.source.xml",
-        "license": "cc_by_nc",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "LipidBoltz: fine-tuning a co-folding method for structure prediction of non-annular lipid-protein complexes",
-        "type": "new results",
-        "version": "1"
-      },
-      "reason": "affiliations",
-      "since": "2026-12-10"
-    },
-    "10.64898/2026.12.06.771718@v2": {
-      "paper": {
-        "abstract": "Large-scale \"virtual cell\" foundation models seek to forecast how human cells alter gene expression in response to drugs, genetic perturbations, and immune signals, offering a potential route to prioritize candidates before costly wet-lab screening. CellGemma (google/cellgemma-e4b; 8.45B total / 4.5B active parameters) exemplifies this approach, reporting substantial gains over statistical and graph baselines across 32 perturbation benchmarks (Normalized Recovery 0.489 versus 0.327 for Mean Shift) and nominating small molecules to sensitize thyroid cancer cells to chimeric antigen receptor (CAR) T-cell therapy. Here we present an integrated four-pillar forensic audit spanning CellGemma's published tables, 13 official expression-decoder checkpoints, 293,630 knowledge-graph (KG) interactions, 61-195 training cell lines, all 20 TISCH2 oncology cohorts, 2.84 million experimental differential expression tests, over 1,250 live 4-bit GPU evaluations, and primary human datasets (GSE162632, GSE96583, GSE346114, and Human Protein Atlas v24). First, across the 30-setting intersection of published ablations, non-architectural formulation asymmetry (providing split-specific average response priors plus 50:1 asymmetric overprediction shrinkage (alpha = 50) withheld from baselines) accounts for 79.39% (70.9% prior plus 8.5% shrinkage) of CellGemma's gain over direct multilayers, leaving 20.61% to the 4.5B backbone and KG text. Across 416 factorial models on 13 control-disjoint splits, residual conditioning explains 35.42% of within-split variance (p = 2.00e-49) versus 6.45% for architecture, while pre-filtering weak perturbations (W >= 3.0-4.2) inflates false-positive differentially expressed genes (FP-DEGs) 12.4x-52.66x on 1,151 truly inert perturbations (50.74 vs. 0.96 on a closed-form bilinear baseline, Rhaister+; live 4-bit CellGemma calls 50.38 vs. 30.62 inert FP-DEGs on K562 knockdowns and trails its own zero-LLM official prior at 0.3868 vs. 0.4021 Normalized Recovery). Second, 93.39% of prompt KG edges rely on PubMed text mining (49.0% have zero physical protein-interaction evidence, 54.63% clear cutoff only via text mining, and 11.08% use text mining alone), creating a 2.57-fold generalization cliff between well-studied hubs (r = 0.457) and understudied \"dark genome\" genes (r = 0.178). Reconstructing human single-protein ChEMBL v37 binding resolves CellGemma's drug-repurposing hits through dose-escalating promiscuity (9.58 targets at 0.05 uM to 55.67 at 10 uM), agonist-vs.-knockdown sign inversions, and sheddase stabilization, while ENCODE SCREEN v4 and AlphaGenome 1-Mb models (ROC-AUC = 0.8992) reveal a 6.99-fold nuclear chromatin barrier (cutting closed-locus false positives by 88.48%). Third, training exposure is 81.97%-86.12% European-ancestry cancer lines (0% AMR/SAS), 74.8% of clinical TISCH2 training cells pair tumors against adjacent lung or ex vivo infusion bags rather than longitudinal biopsies, and cross-split patient leakage affects 40.3% of held-out squamous-cell carcinoma cells, causing the shipped clinical prior to perform worse than assuming zero cellular change (W1 = 17.226 vs. 16.941); donor-baseline calibration (EquiCalib) restores clinical parity and lowers primary African-ancestry viral RMSE to 0.3423. Fourth, GPNMB-resistant TPC-1 cells highly co-express checkpoint and anti-apoptotic escape axes (PVR 116.8, BCL2L1 95.3, ADAM10 75.4, TIMP3 0.0 TPM), while healthy barrier myeloid cells and cardiomyocytes express substantial basal GPNMB (vital-organ hazard 2.072). These findings show why lightweight biological and statistical verification gates are essential before virtual-cell predictions guide laboratory or clinical decisions.",
-        "author_corresponding": "Jo\u00e3o Rocha-Gomes",
-        "author_corresponding_institution": "RISE-Health, Faculty of Medicine, University of Porto, Alameda Prof. Hern\u00e2ni Monteiro, 4200-319 Porto, Portugal",
-        "authors": "Rocha-Gomes, J.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.12.06.771718",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.12.06.771718.source.xml",
-        "license": "cc_by_nc_nd",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "Benchmark Shortcuts, Literature Bias, and Clinical Confounding in Virtual-Cell Foundation Models",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2026.12.06.771728@v2": {
-      "paper": {
-        "abstract": "Autoregressive transcriptomic foundation models such as CellGemma cast perturbation response prediction as text generation over single-token gene vocabularies, yet face a three-part structural bottleneck: generating only a sparse list of top genes assigns exact zero change to ~19,000 ungenerated genes, collapsing broad ranking metrics (0.493 ROC-AUC on unseen Tahoe perturbations); sampling 10 stochastic rollouts of 1,024-8,192 tokens multiplies compute to ~3e14 FLOPs per condition; and 13 isolated dataset-specific decoders fail across sequencing depths (R^2 <= -2.0). We introduce FlashCellGemma, a training-free inference, decoding, and uncertainty framework evaluated across 200 training-disjoint conditions (72 calibration and 128 test conditions paired against full 10-rollout generation = 1,280 sequences), separating 84 strictly unseen zero-shot active perturbations across Tahoe A549, Replogle K562/RPE1, and Norman CRISPRa from 12 in-corpus SciPlex 3 assay-reference drugs and 32 real zero-DEG inert controls. First, replacing autoregressive sampling with two KV-cached forward passes at the up- and down-regulated directional gates (Flash-2P), stripping redundant inter-gene tokenizer spacers, pinning Gemma 4's 6.07 GB per-layer embedding table in host RAM, and pruning 18 KV-shared upper layers yields a 741.1x to 1,400.4x wall-clock speedup on the unseen panel (1.63 s uncompacted; 0.86 s compacted vs. 1,209.38 s 10-cell batched / 946.87 s sequential 10-rollout AR) inside 7.39 GiB peak GPU VRAM on a consumer 8 GB card. Pure two-pass logits restore unseen genome-wide ROC-AUC from 0.448 [0.435, 0.461] (AR Wilcoxon) to 0.651 [0.625, 0.676] (Delta = +0.203, W = 32.0, p = 5.37e-15) and 0.667 [0.640, 0.693] with 0.25 prior rank blending (0.655 and 0.669 across all 96 active test screens), matching 10-rollout PR-AUC (0.389 vs. 0.397, p = 0.354) and exceeding 1-rollout Pearson Delta (0.274 vs. 0.260, p = 1.03e-2). Second, a single 22,982-parameter UnifiedAssayDecoder (1.48x smaller than 34,047 native parameters) conditioned on continuous baseline dispersion and library depth outperforms unconditioned transfer across 240 held-out .h5ad profiles (Delta R^2_DEG = +0.301 vs. pooled no-covariates, p = 1.75e-4; +0.438 vs. same-modality transfer, p = 2.61e-7). Third, full-gene Mondrian Conformal Risk Control (Mondrian-CRC) achieves 95.82% empirical Top-100 true DEG coverage (99.93% all-gene) at a 90% nominal target (compared with 35.94% for pooled split conformal and 12.50% for 10-rollout Gaussian intervals), while stratified single-pass logit concentration separates active K562 genetic knockdowns from true inert perturbations (ROC-AUC = 0.7232, PR-AUC = 0.8475 vs. 0.5357 for 10-rollout Z-scores) while showing lower sensitivity on subtle A549 chemical screens (SciPlex AUC = 0.1667 vs. 0.6667).",
-        "author_corresponding": "Jo\u00e3o Rocha-Gomes",
-        "author_corresponding_institution": "RISE-Health, Faculty of Medicine, University of Porto, Alameda Prof. Hern\u00e2ni Monteiro, 4200-319 Porto, Portugal",
-        "authors": "Rocha-Gomes, J.",
-        "category": "bioinformatics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.12.06.771728",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.12.06.771728.source.xml",
-        "license": "cc_by_nc_nd",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "FlashCellGemma: Single-Pass Logit Readout and Conformal Calibration for Autoregressive Virtual-Cell Models",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
-    },
-    "10.64898/2026.12.09.772677@v2": {
-      "paper": {
-        "abstract": "Intrinsically disordered proteins and regions (IDPs) make up a large fraction of the proteome, are central to signaling, transcriptional regulation, and biomolecular condensate formation, and are involved in disease. These diverse functions arise not from a single structure but from heterogeneous conformational ensembles that reorganize with their environment. Predicting and understanding such environment-dependent ensembles in atomic resolution for IDPs has been challenging for experiments, deep learning and physics based simulations. Here we introduce IDPAnneal, a physics-guided generative framework for predicting temperature-dependent, state-resolved atomistic ensembles from sequence. Using short, unconverged multi-temperature molecular dynamics simulations that reveal the accessible states, IDPAnneal learns how their Boltzmann populations shift with temperature, generates atomistic ensembles at temperatures not explicitly sampled during training, and reduces post-sampling computational cost by more than 500-fold. Across four IDPs spanning a broad range of sequence lengths and temperature responses, IDPAnneal recovers free-energy landscapes, global chain dimensions, and transient helical structure, while correcting state populations estimated from short training trajectories to reproduce those observed in substantially longer validation simulations. By resolving metastable states and their atomistic structures, the framework further reveals microscopic mechanisms that are obscured by ensemble-averaged observables alone. Although demonstrated here for temperature, the same strategy can be extended to pH, ionic strength, post-translational modifications, and other environmental variables, providing a route toward condition-specific atomistic ensembles for understanding IDP function, disease mechanisms, and therapeutic design.",
-        "author_corresponding": "Azamat Rizuan",
-        "author_corresponding_institution": "University of Maryland, Baltimore",
-        "authors": "Rizuan, A.; Lee, S.; Aranganathan, A.; Joshi, P.; Tiwary, P.",
-        "category": "biophysics",
-        "date": "2026-12-10",
-        "doi": "10.64898/2026.12.09.772677",
-        "jatsxml": "https://www.biorxiv.org/content/early/2026/12/10/2026.12.09.772677.source.xml",
-        "license": "cc_by",
-        "published": "NA",
-        "server": "bioRxiv",
-        "title": "IDPAnneal - a physics-guided generative AI framework for temperature-dependent conformational ensembles of intrinsically disordered proteins",
-        "type": "new results",
-        "version": "2"
-      },
-      "reason": "link",
-      "since": "2026-12-11"
     }
   }
 }
