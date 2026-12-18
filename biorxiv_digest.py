@@ -490,16 +490,28 @@ def arxiv_candidates(begin, finish, earliest):
 
     OAI-PMH also re-dates a record whenever its metadata changes, e.g. when a journal reference
     is added years later, so versions submitted before `earliest` are skipped.
+
+    Returns (papers, skipped): a category arXiv doesn't answer for is skipped, as {category: why},
+    and the others are still checked, as when only cs.AI timed out on 17 December 2026. Raises
+    only when every category fails.
     """
-    found = {}
+    found, skipped = {}, {}
     for category in ARXIV_CATEGORIES + ARXIV_RELATED:
-        for record in oai_records(category, begin.isoformat(), finish.isoformat()):
+        try:
+            records = list(oai_records(category, begin.isoformat(), finish.isoformat()))
+        except Exception as exc:
+            skipped[category] = f"{type(exc).__name__}: {exc}"
+            print(f"arXiv check skipped {category}: {skipped[category]}")
+            continue
+        for record in records:
             paper = arxiv_paper(record)
             if paper is None or paper["submitted"] < earliest.isoformat():
                 continue
             if set(paper["categories"]) & set(ARXIV_CATEGORIES) or arxiv_related_match(paper):
                 found[version_id(paper)] = paper
-    return found
+    if len(skipped) == len(ARXIV_CATEGORIES + ARXIV_RELATED):
+        raise RuntimeError(next(iter(skipped.values())))
+    return found, skipped
 
 
 def arxiv_groups(papers, since, queued=()):
@@ -989,10 +1001,11 @@ def render_email(heading, checked_at, notes, sections, footnotes, alert=None, em
 
 
 def digest_messages(today, start, new, revised, related, older, checked_at, sunday,
-                    arxiv=None, arxiv_start=None, arxiv_error=None, queued=(), out_of_time=False):
+                    arxiv=None, arxiv_start=None, arxiv_error=None, arxiv_skipped=None, queued=(), out_of_time=False):
     """The bioRxiv email and the arXiv email. `arxiv` maps ARXIV_GROUPS to papers; `arxiv_error` says
-    why arXiv couldn't be checked; `queued` lists (paper, QUEUE_REASONS key) for papers waiting in the
-    queue for a later run; `out_of_time` says the run reached RUN_BUDGET_SECONDS before checking everything."""
+    why arXiv couldn't be checked; `arxiv_skipped` maps arXiv categories it couldn't check to why;
+    `queued` lists (paper, QUEUE_REASONS key) for papers waiting in the queue for a later run;
+    `out_of_time` says the run reached RUN_BUDGET_SECONDS before checking everything."""
     arxiv = {name: list((arxiv or {}).get(name, [])) for name in ARXIV_GROUPS}
     # All groups are newly unreported DOI/version pairs, including historical additions. Each email
     # lists them in three sections, each paper tagged with its kind, freshest kinds first.
@@ -1022,7 +1035,9 @@ def digest_messages(today, start, new, revised, related, older, checked_at, sund
         notes = ([f"bioRxiv posting dates checked: {start} to {today}",
                   "bioRxiv Sunday full-history reconciliation: " + ("yes" if sunday else "no")]
                  if server == "bioRxiv" else
-                 [] if failed else [f"arXiv announcement dates checked: {arxiv_start or today} to {today}"])
+                 [] if failed else [f"arXiv announcement dates checked: {arxiv_start or today} to {today}"]
+                 + [f"arXiv didn't answer for {category} ({why}), so it was skipped; its papers will come in a "
+                    "later email." for category, why in (arxiv_skipped or {}).items()])
         notes += ([f"{len(waiting)} paper(s) wait in the queue to be checked again for a later email: "
                    + ", ".join(f"{waiting.count(r)} {r}" for r in QUEUE_REASONS.values() if r in waiting) + "."]
                   if waiting else [])
@@ -1143,11 +1158,12 @@ def main(argv=None):
     for papers in groups.values():
         papers.sort(key=lambda p: (p.get("date", ""), str(p.get("title", "")).casefold()))
     print(f"Checking arXiv {arxiv_begin} through {today}")
-    arxiv_error = None
+    arxiv_error, arxiv_skipped = None, {}
     try:
         if time.monotonic() >= deadline:
             raise RuntimeError(f"the run reached its {RUN_BUDGET_SECONDS // 3600}-hour limit first")
-        found = arxiv_candidates(arxiv_begin, today, arxiv_monitoring_start - timedelta(days=ARXIV_ANNOUNCE_DAYS))
+        found, arxiv_skipped = arxiv_candidates(arxiv_begin, today,
+                                                arxiv_monitoring_start - timedelta(days=ARXIV_ANNOUNCE_DAYS))
     except Exception as exc:
         # Don't hold up bioRxiv's papers; arXiv's are caught up after its next successful check.
         found, arxiv_error = {}, f"{type(exc).__name__}: {exc}"
@@ -1185,6 +1201,7 @@ def main(argv=None):
           f"queue: {len(new_queue)}")
     messages = digest_messages(today, begin, groups["new"], groups["revised"], groups["related"], groups["older"],
                                checked_at, weekly, arxiv=arxiv, arxiv_start=arxiv_begin, arxiv_error=arxiv_error,
+                               arxiv_skipped=arxiv_skipped,
                                queued=[(entry["paper"], entry["reason"]) for entry in new_queue.values()],
                                out_of_time=time.monotonic() >= deadline)
     if args.dry_run:
@@ -1210,7 +1227,8 @@ def main(argv=None):
             state["monitoring_start_date"] = monitoring_start.isoformat()
             state.pop("biorxiv_held", None)
             state.pop("biorxiv_through", None)
-        elif not arxiv_error:
+        elif not arxiv_error and not arxiv_skipped:
+            # After a skipped category arXiv's dates stay put, so the next run checks it from before this one.
             state["arxiv"] = {"last_successful_date": today.isoformat(),
                               "monitoring_start_date": arxiv_monitoring_start.isoformat()}
         state["last_check_uk"] = checked_at.isoformat()

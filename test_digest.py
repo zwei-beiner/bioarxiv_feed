@@ -434,10 +434,14 @@ class ArxivPaperTests(unittest.TestCase):
 
 class ArxivCandidateTests(unittest.TestCase):
     def candidates(self, by_category):
+        """arxiv_candidates with OAI-PMH faked: `by_category` maps a category to its records, or an exception."""
         def records(category, start, end):
-            return [ET.fromstring(r) for r in by_category.get(category, [])]
-        with patch.object(bd, "oai_records", side_effect=records) as oai:
-            found = bd.arxiv_candidates(date(2026, 11, 11), date(2026, 11, 17), date(2026, 10, 28))
+            found = by_category.get(category, [])
+            if isinstance(found, Exception):
+                raise found
+            return [ET.fromstring(r) for r in found]
+        with patch.object(bd, "oai_records", side_effect=records) as oai, redirect_stdout(io.StringIO()):
+            found, self.skipped = bd.arxiv_candidates(date(2026, 11, 11), date(2026, 11, 17), date(2026, 10, 28))
         return found, oai
 
     def test_main_categories_in_full_and_related_by_keyword(self):
@@ -455,6 +459,19 @@ class ArxivCandidateTests(unittest.TestCase):
         self.assertEqual(sorted(found), [f"10.48550/arXiv.2611.0000{n}@v1" for n in (1, 2, 3, 4, 7)])
         self.assertEqual([c.args for c in oai.call_args_list],
                          [(c, "2026-11-11", "2026-11-17") for c in bd.ARXIV_CATEGORIES + bd.ARXIV_RELATED])
+        self.assertEqual(self.skipped, {})
+
+    def test_a_category_arxiv_doesnt_answer_for_is_skipped(self):
+        # As on 17 December 2026, when arXiv timed out on cs.AI only.
+        found, oai = self.candidates({"q-bio.BM": [oai_record(1)], "cs.AI": RuntimeError("Couldn't retrieve cs.AI"),
+                                      "q-bio.MN": [oai_record(2, categories="q-bio.MN", title="Protein networks")]})
+        self.assertEqual(sorted(found), ["10.48550/arXiv.2611.00001@v1", "10.48550/arXiv.2611.00002@v1"])
+        self.assertEqual(self.skipped, {"cs.AI": "RuntimeError: Couldn't retrieve cs.AI"})
+        self.assertEqual(len(oai.call_args_list), len(bd.ARXIV_CATEGORIES + bd.ARXIV_RELATED))  # the rest still checked
+
+    def test_fails_when_no_category_answers(self):
+        with self.assertRaisesRegex(RuntimeError, "arXiv is down"):
+            self.candidates({c: RuntimeError("arXiv is down") for c in bd.ARXIV_CATEGORIES + bd.ARXIV_RELATED})
 
     def test_dna_and_rna_count_only_in_capitals(self):
         for title, expected in (("Language models of mRNA", True), ("Sequence models of DNA", True),
@@ -606,7 +623,7 @@ class DailyRunTests(unittest.TestCase):
         self.real_biorxiv_held = bd.biorxiv_held
         self.biorxiv_held = MagicMock(return_value={})
         self.feed_listed = MagicMock(return_value=set())
-        self.arxiv_candidates = MagicMock(return_value={})
+        self.arxiv_candidates = MagicMock(return_value=({}, {}))
         self.send = MagicMock()
         self.lookup = MagicMock(return_value=([], [], "full"))
         for target, name, fake in ((bd, "STATE_PATH", self.state_path), (bd, "get_candidates", self.get_candidates),
@@ -624,7 +641,7 @@ class DailyRunTests(unittest.TestCase):
                                             {bd.version_id(p): p for p in related})
 
     def offer_arxiv(self, *papers):
-        self.arxiv_candidates.return_value = {bd.version_id(p): p for p in papers}
+        self.arxiv_candidates.return_value = ({bd.version_id(p): p for p in papers}, {})
 
     def save_state(self, **fields):
         self.state_path.write_text(json.dumps(dict(self.state(), **fields)))
@@ -897,6 +914,21 @@ class DailyRunTests(unittest.TestCase):
         self.run_digest(now=(2026, 11, 18, 17, 5))
         self.assertIn("[arXiv q-bio.BM · new] arXiv paper 4", self.sent("arXiv")[1])
         self.assertEqual(self.state()["queue"], {})
+
+    def test_papers_from_the_categories_that_answered_go_out_and_the_rest_come_later(self):
+        arxiv_state = {"last_successful_date": "2026-11-16", "monitoring_start_date": "2026-11-10"}
+        self.save_state(arxiv=arxiv_state)
+        self.arxiv_candidates.return_value = ({bd.version_id(arxiv_paper(1)): arxiv_paper(1)},
+                                              {"cs.AI": "RuntimeError: Couldn't retrieve cs.AI"})
+        self.run_digest()
+        subject, body = self.sent("arXiv")
+        self.assertEqual(subject, "arXiv — 2026-11-17 — 0 flagged, 1 paper")
+        self.assertIn("arXiv didn't answer for cs.AI (RuntimeError: Couldn't retrieve cs.AI), so it was skipped; "
+                      "its papers will come in a later email.", body)
+        state = self.state()
+        self.assertIn(bd.version_id(arxiv_paper(1)), state["delivered"])
+        # arXiv's dates stay put, so the next run checks cs.AI from before this one.
+        self.assertEqual(state["arxiv"], arxiv_state)
 
     def test_failed_arxiv_check_still_sends_biorxiv_papers(self):
         self.offer([paper(1)])
