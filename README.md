@@ -19,7 +19,7 @@ This package uses Python's standard library (plus, optionally, `pypdf` for arXiv
    - `EMAIL_TO`: the address to receive the daily digest (can be the same Gmail address). Separate several addresses with commas.
 3. In repository **Settings → Actions → General → Workflow permissions**, permit read/write access for `GITHUB_TOKEN` (or otherwise allow the workflow's `contents: write` permission). The workflow commits `state.json` so you don't get duplicate emails and can catch up on missed runs. If branch protection blocks workflow pushes, adjust the permissions or run it locally with a persistent `state.json`.
 4. Open **Actions → bioRxiv & arXiv — two daily emails at 5 PM UK → Run workflow** for an initial test. This sends the two real emails and records their papers as sent.
-5. The workflow runs daily at **17:00 UK time** (`Europe/London`: GMT in winter, BST in summer). GitHub Actions automatically adjusts for daylight saving time. Scheduled workflows often start late, sometimes by several hours; a run that starts after midnight dates its email the next day, and papers posted since the previous email still count as new. When there are no previously unreported papers, it still sends a short **"No new papers"** email, so you can tell the check ran. Emails contain all matching papers, not just 10.
+5. Set up the daily start at **17:00 UK time** (below). GitHub's own schedule started runs 4 to 20 hours late in December 2026, sometimes in the hour when arXiv's server doesn't answer, so the workflow is instead started by a free cron service through GitHub's API, which begins a run at once. If a run does start late, a run that starts after midnight dates its email the next day, and papers posted since the previous email still count as new. When there are no previously unreported papers, it still sends a short **"No new papers"** email, so you can tell the check ran. Emails contain all matching papers, not just 10.
 
 Google documents Gmail SMTP at `smtp.gmail.com:465` and states that App Passwords require 2-Step Verification. If your mail provider isn't Gmail, edit `SMTP_HOST` and `SMTP_PORT` in the workflow (port 465 uses SSL; any other port uses STARTTLS) and configure that provider's SMTP credentials.
 
@@ -83,6 +83,17 @@ A sample paper with Harvard and Cambridge coauthors could appear like this in an
 > ★ Cambridge ★ Harvard ◆ Statistics  
 > **Abstract:** …
 
+## Daily start at 17:00 (cron-job.org)
+
+1. **A GitHub token that can only start this workflow.** GitHub → your profile picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**. Name it e.g. `cron-job.org bioarxiv_feed`; choose an expiry (GitHub emails you before it expires, and the emails stop until it's renewed); **Repository access: Only select repositories → bioarxiv_feed**; **Permissions → Repository permissions → Actions: Read and write** (leave everything else at "No access"). Copy the token; GitHub shows it only once.
+2. **The cron job.** At https://cron-job.org, create a free account, then **Create cronjob**:
+   - **URL:** `https://api.github.com/repos/<you>/bioarxiv_feed/actions/workflows/daily-digest.yml/dispatches`
+   - **Schedule:** every day at **17:00**, time zone **Europe/London**
+   - **Advanced → Request method:** `POST`; **Headers:** `Authorization: Bearer <the token>`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`; **Request body:** `{"ref":"main"}`
+   - Save, then use **Test run**: GitHub answers **204** and a run appears in the Actions tab (it sends that day's emails).
+
+Anyone with the token can start this workflow and nothing else; to revoke it, delete it under Fine-grained tokens.
+
 ## Categories and cross-lists
 
 Every paper in the categories listed in `CATEGORIES` (Bioinformatics and Biophysics) is emailed. To follow another category, add its bioRxiv name there with underscores for spaces (e.g. `cell_biology`). Its papers since monitoring began haven't been emailed yet, so the next runs will send them as catch-up.
@@ -94,7 +105,7 @@ On arXiv, every paper in `ARXIV_CATEGORIES` (q-bio.BM and q-bio.QM) is emailed, 
 ## Important limitations
 
 - Weekday runs recheck 14 days and Sunday runs rescan everything since monitoring began, so papers that bioRxiv indexes late are still emailed, under "Late / previously missed papers". Posting dates before monitoring began are only checked if you backfill with `--start`.
-- GitHub scheduled actions can be delayed (often by hours) or occasionally dropped. The persisted success date lets a subsequent run catch up; check the Actions tab periodically.
+- If the cron service misses a day, nothing is lost: the persisted success date lets the next run catch up. Check the Actions tab, or cron-job.org's history, now and then.
 - A paper posted to any other category is only included if that category is in `RELATED` and the paper matches your related keywords. This is a feature of bioRxiv's category scheme, not an API pagination limit.
 - The API was documented as returning **30 papers per page** on the bioRxiv API site when this was written. The script increments by the actual number of records and checks `messages.total` to ensure full pagination. bioRxiv occasionally lists the same paper version twice (counting both in `messages.total`); the script keeps one copy and notes it in the log.
 - Affiliation checks are best-effort; Crossref and the JATS XML can both lack affiliations or fail to respond. A matching corresponding-author institution is still shown, explicitly marked as partial. A paper without a highlighted affiliation may simply lack full metadata.

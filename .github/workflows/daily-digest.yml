@@ -1,9 +1,9 @@
 name: bioRxiv & arXiv — two daily emails at 5 PM UK
 
+# Started at 17:00 UK every day by a cron job at cron-job.org, through GitHub's API (see the README).
+# GitHub's own schedule started runs 4 to 20 hours late in December 2026, some of them in the hour
+# from 21:00 UTC when arXiv's server doesn't answer; a run started through the API begins at once.
 on:
-  schedule:
-    - cron: '0 17 * * *'
-      timezone: 'Europe/London'
   workflow_dispatch:
 
 permissions:
