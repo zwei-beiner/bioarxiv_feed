@@ -1,0 +1,299 @@
+daily-email	Set up job	﻿2026-12-19T06:02:23.6465165Z Current runner version: '2.338.2'
+daily-email	Set up job	2026-12-19T06:02:23.6490359Z ##[group]Runner Image Provisioner
+daily-email	Set up job	2026-12-19T06:02:23.6491128Z Hosted Compute Agent
+daily-email	Set up job	2026-12-19T06:02:23.6491895Z Version: 20261207.648
+daily-email	Set up job	2026-12-19T06:02:23.6492403Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+daily-email	Set up job	2026-12-19T06:02:23.6492978Z Build Date: 2026-12-07T12:11:09Z
+daily-email	Set up job	2026-12-19T06:02:23.6493557Z Worker ID: {02eb9519-6fad-4031-95fc-1100628af3b7}
+daily-email	Set up job	2026-12-19T06:02:23.6494153Z Region: southcentralus
+daily-email	Set up job	2026-12-19T06:02:23.6494703Z Cloud: Azure
+daily-email	Set up job	2026-12-19T06:02:23.6495161Z ##[endgroup]
+daily-email	Set up job	2026-12-19T06:02:23.6496213Z ##[group]Operating System
+daily-email	Set up job	2026-12-19T06:02:23.6496866Z Ubuntu
+daily-email	Set up job	2026-12-19T06:02:23.6497332Z 26.04.1
+daily-email	Set up job	2026-12-19T06:02:23.6497786Z LTS
+daily-email	Set up job	2026-12-19T06:02:23.6498223Z ##[endgroup]
+daily-email	Set up job	2026-12-19T06:02:23.6498689Z ##[group]Runner Image
+daily-email	Set up job	2026-12-19T06:02:23.6499228Z Image: ubuntu-26.04
+daily-email	Set up job	2026-12-19T06:02:23.6499725Z Version: 20261214.36.1
+daily-email	Set up job	2026-12-19T06:02:23.6500562Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+daily-email	Set up job	2026-12-19T06:02:23.6502324Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+daily-email	Set up job	2026-12-19T06:02:23.6503155Z ##[endgroup]
+daily-email	Set up job	2026-12-19T06:02:23.6504038Z ##[group]GITHUB_TOKEN Permissions
+daily-email	Set up job	2026-12-19T06:02:23.6505693Z Contents: write
+daily-email	Set up job	2026-12-19T06:02:23.6506152Z Metadata: read
+daily-email	Set up job	2026-12-19T06:02:23.6507061Z ##[endgroup]
+daily-email	Set up job	2026-12-19T06:02:23.6508943Z Secret source: Actions
+daily-email	Set up job	2026-12-19T06:02:23.6509728Z Cache mode: write
+daily-email	Set up job	2026-12-19T06:02:23.6510306Z Prepare workflow directory
+daily-email	Set up job	2026-12-19T06:02:23.6825726Z Prepare all required actions
+daily-email	Set up job	2026-12-19T06:02:23.6867495Z Getting action download info
+daily-email	Set up job	2026-12-19T06:02:24.0475166Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+daily-email	Set up job	2026-12-19T06:02:24.3958094Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+daily-email	Set up job	2026-12-19T06:02:24.9002987Z Complete job name: daily-email
+daily-email	Checkout repository	﻿2026-12-19T06:02:25.0342212Z ##[group]Run actions/checkout@v7
+daily-email	Checkout repository	2026-12-19T06:02:25.0343248Z with:
+daily-email	Checkout repository	2026-12-19T06:02:25.0343874Z   persist-credentials: true
+daily-email	Checkout repository	2026-12-19T06:02:25.0344664Z   repository: zwei-beiner/bioarxiv_feed
+daily-email	Checkout repository	2026-12-19T06:02:25.0350763Z   token: ***
+daily-email	Checkout repository	2026-12-19T06:02:25.0351500Z   ssh-strict: true
+daily-email	Checkout repository	2026-12-19T06:02:25.0352143Z   ssh-user: git
+daily-email	Checkout repository	2026-12-19T06:02:25.0352761Z   clean: true
+daily-email	Checkout repository	2026-12-19T06:02:25.0353426Z   sparse-checkout-cone-mode: true
+daily-email	Checkout repository	2026-12-19T06:02:25.0354196Z   fetch-depth: 1
+daily-email	Checkout repository	2026-12-19T06:02:25.0354877Z   fetch-tags: false
+daily-email	Checkout repository	2026-12-19T06:02:25.0355525Z   show-progress: true
+daily-email	Checkout repository	2026-12-19T06:02:25.0356200Z   lfs: false
+daily-email	Checkout repository	2026-12-19T06:02:25.0356804Z   submodules: false
+daily-email	Checkout repository	2026-12-19T06:02:25.0357468Z   set-safe-directory: true
+daily-email	Checkout repository	2026-12-19T06:02:25.0358213Z   allow-unsafe-pr-checkout: false
+daily-email	Checkout repository	2026-12-19T06:02:25.0359067Z ##[endgroup]
+daily-email	Checkout repository	2026-12-19T06:02:25.1375497Z Syncing repository: zwei-beiner/bioarxiv_feed
+daily-email	Checkout repository	2026-12-19T06:02:25.1378351Z ##[group]Getting Git version info
+daily-email	Checkout repository	2026-12-19T06:02:25.1379907Z Working directory is '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+daily-email	Checkout repository	2026-12-19T06:02:25.1483216Z [command]/usr/bin/git version
+daily-email	Checkout repository	2026-12-19T06:02:25.1591024Z git version 2.56.1
+daily-email	Checkout repository	2026-12-19T06:02:25.1645910Z ##[endgroup]
+daily-email	Checkout repository	2026-12-19T06:02:25.1657019Z Temporarily overriding HOME='/home/runner/work/_temp/01e2ef8b-a9f5-490c-8dfb-183f1b73ad60' before making global git config changes
+daily-email	Checkout repository	2026-12-19T06:02:25.1660434Z Adding repository directory to the temporary git global config as a safe directory
+daily-email	Checkout repository	2026-12-19T06:02:25.1663676Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+daily-email	Checkout repository	2026-12-19T06:02:25.1906242Z Deleting the contents of '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+daily-email	Checkout repository	2026-12-19T06:02:25.1918221Z ##[group]Determining repository object format
+daily-email	Checkout repository	2026-12-19T06:02:25.1920409Z ##[endgroup]
+daily-email	Checkout repository	2026-12-19T06:02:25.1922337Z ##[group]Initializing the repository
+daily-email	Checkout repository	2026-12-19T06:02:25.1954305Z [command]/usr/bin/git init /home/runner/work/bioarxiv_feed/bioarxiv_feed
+daily-email	Checkout repository	2026-12-19T06:02:25.2109649Z hint: Using 'master' as the name for the initial branch. This default branch name
+daily-email	Checkout repository	2026-12-19T06:02:25.2112867Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+daily-email	Checkout repository	2026-12-19T06:02:25.2115732Z hint: to use in all of your new repositories, which will suppress this warning,
+daily-email	Checkout repository	2026-12-19T06:02:25.2117626Z hint: call:
+daily-email	Checkout repository	2026-12-19T06:02:25.2118799Z hint:
+daily-email	Checkout repository	2026-12-19T06:02:25.2120219Z hint: 	git config --global init.defaultBranch <name>
+daily-email	Checkout repository	2026-12-19T06:02:25.2122018Z hint:
+daily-email	Checkout repository	2026-12-19T06:02:25.2123652Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+daily-email	Checkout repository	2026-12-19T06:02:25.2126020Z hint: 'development'. The just-created branch can be renamed via this command:
+daily-email	Checkout repository	2026-12-19T06:02:25.2127910Z hint:
+daily-email	Checkout repository	2026-12-19T06:02:25.2129030Z hint: 	git branch -m <name>
+daily-email	Checkout repository	2026-12-19T06:02:25.2130261Z hint:
+daily-email	Checkout repository	2026-12-19T06:02:25.2132091Z hint: Disable this message with "git config set advice.defaultBranchName false"
+daily-email	Checkout repository	2026-12-19T06:02:25.2135077Z Initialized empty Git repository in /home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/
+daily-email	Checkout repository	2026-12-19T06:02:25.2165308Z [command]/usr/bin/git remote add origin https://github.com/zwei-beiner/bioarxiv_feed
+daily-email	Checkout repository	2026-12-19T06:02:25.4506040Z ##[endgroup]
+daily-email	Checkout repository	2026-12-19T06:02:25.4508130Z ##[group]Disabling automatic garbage collection
+daily-email	Checkout repository	2026-12-19T06:02:25.4509938Z [command]/usr/bin/git config --local gc.auto 0
+daily-email	Checkout repository	2026-12-19T06:02:25.4582700Z ##[endgroup]
+daily-email	Checkout repository	2026-12-19T06:02:25.4584606Z ##[group]Setting up auth
+daily-email	Checkout repository	2026-12-19T06:02:25.4586081Z Removing SSH command configuration
+daily-email	Checkout repository	2026-12-19T06:02:25.4588152Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+daily-email	Checkout repository	2026-12-19T06:02:25.4625849Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+daily-email	Checkout repository	2026-12-19T06:02:25.5000043Z Removing HTTP extra header
+daily-email	Checkout repository	2026-12-19T06:02:25.5006341Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+daily-email	Checkout repository	2026-12-19T06:02:25.5042319Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+daily-email	Checkout repository	2026-12-19T06:02:25.5315341Z Removing includeIf entries pointing to credentials config files
+daily-email	Checkout repository	2026-12-19T06:02:25.5318710Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+daily-email	Checkout repository	2026-12-19T06:02:25.5356687Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+daily-email	Checkout repository	2026-12-19T06:02:25.5661020Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-766894c5-630c-4201-b0a4-b2ad8659f72b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+daily-email	Checkout repository	2026-12-19T06:02:25.5878793Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path /home/runner/work/_temp/git-credentials-766894c5-630c-4201-b0a4-b2ad8659f72b.config
+daily-email	Checkout repository	2026-12-19T06:02:25.6106708Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-766894c5-630c-4201-b0a4-b2ad8659f72b.config
+daily-email	Checkout repository	2026-12-19T06:02:25.6491601Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-766894c5-630c-4201-b0a4-b2ad8659f72b.config
+daily-email	Checkout repository	2026-12-19T06:02:25.6811909Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-766894c5-630c-4201-b0a4-b2ad8659f72b.config
+daily-email	Checkout repository	2026-12-19T06:02:25.7213438Z ##[endgroup]
+daily-email	Checkout repository	2026-12-19T06:02:25.7217331Z ##[group]Fetching the repository
+daily-email	Checkout repository	2026-12-19T06:02:25.7220845Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +60e6027630b1af1845ee556f4e887901d467554c:refs/remotes/origin/main
+daily-email	Checkout repository	2026-12-19T06:02:26.1940988Z From https://github.com/zwei-beiner/bioarxiv_feed
+daily-email	Checkout repository	2026-12-19T06:02:26.1944292Z  * [new ref]         60e6027630b1af1845ee556f4e887901d467554c -> origin/main
+daily-email	Checkout repository	2026-12-19T06:02:26.1954097Z [command]/usr/bin/git branch --list --remote origin/main
+daily-email	Checkout repository	2026-12-19T06:02:26.1985586Z   origin/main
+daily-email	Checkout repository	2026-12-19T06:02:26.1994400Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+daily-email	Checkout repository	2026-12-19T06:02:26.2023327Z 60e6027630b1af1845ee556f4e887901d467554c
+daily-email	Checkout repository	2026-12-19T06:02:26.2029774Z ##[endgroup]
+daily-email	Checkout repository	2026-12-19T06:02:26.2031929Z ##[group]Determining the checkout info
+daily-email	Checkout repository	2026-12-19T06:02:26.2034072Z ##[endgroup]
+daily-email	Checkout repository	2026-12-19T06:02:26.2035642Z [command]/usr/bin/git sparse-checkout disable
+daily-email	Checkout repository	2026-12-19T06:02:26.2087265Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+daily-email	Checkout repository	2026-12-19T06:02:26.2125022Z ##[group]Checking out the ref
+daily-email	Checkout repository	2026-12-19T06:02:26.2127737Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+daily-email	Checkout repository	2026-12-19T06:02:26.2203710Z Switched to a new branch 'main'
+daily-email	Checkout repository	2026-12-19T06:02:26.2208554Z branch 'main' set up to track 'origin/main'.
+daily-email	Checkout repository	2026-12-19T06:02:26.2216979Z ##[endgroup]
+daily-email	Checkout repository	2026-12-19T06:02:26.2266189Z [command]/usr/bin/git log -1 --format=%H
+daily-email	Checkout repository	2026-12-19T06:02:26.2297999Z 60e6027630b1af1845ee556f4e887901d467554c
+daily-email	Set up Python	﻿2026-12-19T06:02:26.2615325Z ##[group]Run actions/setup-python@v7
+daily-email	Set up Python	2026-12-19T06:02:26.2616159Z with:
+daily-email	Set up Python	2026-12-19T06:02:26.2616767Z   python-version: 3.12
+daily-email	Set up Python	2026-12-19T06:02:26.2617452Z   check-latest: false
+daily-email	Set up Python	2026-12-19T06:02:26.2623361Z   token: ***
+daily-email	Set up Python	2026-12-19T06:02:26.2624276Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+daily-email	Set up Python	2026-12-19T06:02:26.2625387Z   update-environment: true
+daily-email	Set up Python	2026-12-19T06:02:26.2626142Z   allow-prereleases: false
+daily-email	Set up Python	2026-12-19T06:02:26.2626856Z   freethreaded: false
+daily-email	Set up Python	2026-12-19T06:02:26.2627523Z ##[endgroup]
+daily-email	Set up Python	2026-12-19T06:02:26.3637640Z ##[group]Installed versions
+daily-email	Set up Python	2026-12-19T06:02:26.3723568Z Successfully set up CPython (3.12.16)
+daily-email	Set up Python	2026-12-19T06:02:26.3725876Z ##[endgroup]
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	﻿2026-12-19T06:02:26.4084505Z ##[group]Run python -m pip install pypdf==7.2.0
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:26.4086131Z [36;1mpython -m pip install pypdf==7.2.0[0m
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:26.4187127Z shell: /usr/bin/bash -e {0}
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:26.4188328Z env:
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:26.4189543Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:26.4191635Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:26.4193569Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:26.4195320Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:26.4197087Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:26.4198875Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:26.4200373Z ##[endgroup]
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:27.2237088Z Collecting pypdf==7.2.0
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:27.2836506Z   Downloading pypdf-7.2.0-py3-none-any.whl.metadata (7.6 kB)
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:27.2998698Z Downloading pypdf-7.2.0-py3-none-any.whl (428 kB)
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:27.4053636Z Installing collected packages: pypdf
+daily-email	Install pypdf, for reading affiliations from arXiv PDFs	2026-12-19T06:02:27.6839409Z Successfully installed pypdf-7.2.0
+daily-email	Send the bioRxiv email and the arXiv email	﻿2026-12-19T06:02:27.7540847Z ##[group]Run python biorxiv_digest.py
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7541677Z [36;1mpython biorxiv_digest.py[0m
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7585362Z shell: /usr/bin/bash -e {0}
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7585670Z env:
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7585983Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7586419Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7586858Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7587249Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7587649Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7588085Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7588652Z   SMTP_USER: ***
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7588950Z   SMTP_PASSWORD: ***
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7589237Z   EMAIL_TO: ***
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7589541Z   SMTP_HOST: smtp.gmail.com
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7589821Z   SMTP_PORT: 465
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7590266Z   PYTHONUNBUFFERED: 1
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.7590575Z ##[endgroup]
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:02:27.8711376Z Checking bioRxiv 2026-12-06 through 2026-12-19; Sunday full history=False
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:09:26.3780414Z bioRxiv's website shows 9 of 9 papers; 0 queued for a later run, 0 couldn't be checked (0 posted at least 3 days ago and 0 listed in bioRxiv's feeds, so sent)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:09:26.3781871Z Checking arXiv 2026-12-13 through 2026-12-19
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4070719Z Ignoring wrong pointing object 6 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4071648Z Ignoring wrong pointing object 8 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4082010Z Ignoring wrong pointing object 10 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4082717Z Ignoring wrong pointing object 12 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4091953Z Ignoring wrong pointing object 14 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4099758Z Ignoring wrong pointing object 23 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4100532Z Ignoring wrong pointing object 28 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4121938Z Ignoring wrong pointing object 36 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4128174Z Ignoring wrong pointing object 38 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4131746Z Ignoring wrong pointing object 40 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4152008Z Ignoring wrong pointing object 45 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4171806Z Ignoring wrong pointing object 47 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4185212Z Ignoring wrong pointing object 56 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4191870Z Ignoring wrong pointing object 67 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4192444Z Ignoring wrong pointing object 69 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4192835Z Ignoring wrong pointing object 80 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4193213Z Ignoring wrong pointing object 85 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4193604Z Ignoring wrong pointing object 100 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4193995Z Ignoring wrong pointing object 102 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4194400Z Ignoring wrong pointing object 104 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4194791Z Ignoring wrong pointing object 106 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4195225Z Ignoring wrong pointing object 108 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4195621Z Ignoring wrong pointing object 110 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4196009Z Ignoring wrong pointing object 112 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4196386Z Ignoring wrong pointing object 114 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4196778Z Ignoring wrong pointing object 116 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4197175Z Ignoring wrong pointing object 118 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4197613Z Ignoring wrong pointing object 143 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4198004Z Ignoring wrong pointing object 152 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4198419Z Ignoring wrong pointing object 154 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4198822Z Ignoring wrong pointing object 156 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4199218Z Ignoring wrong pointing object 158 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4199636Z Ignoring wrong pointing object 160 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4200028Z Ignoring wrong pointing object 162 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4211920Z Ignoring wrong pointing object 170 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4217762Z Ignoring wrong pointing object 178 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4221681Z Ignoring wrong pointing object 180 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4240187Z Ignoring wrong pointing object 186 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4261852Z Ignoring wrong pointing object 188 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4262349Z Ignoring wrong pointing object 190 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4281776Z Ignoring wrong pointing object 192 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:13:53.4289100Z Ignoring wrong pointing object 197 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8177246Z Ignoring wrong pointing object 6 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8177840Z Ignoring wrong pointing object 8 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8178248Z Ignoring wrong pointing object 10 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8178685Z Ignoring wrong pointing object 12 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8179123Z Ignoring wrong pointing object 14 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8179541Z Ignoring wrong pointing object 20 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8180637Z Ignoring wrong pointing object 22 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8181056Z Ignoring wrong pointing object 33 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8181657Z Ignoring wrong pointing object 38 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8182069Z Ignoring wrong pointing object 43 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8182704Z Ignoring wrong pointing object 105 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8201990Z Ignoring wrong pointing object 107 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8221769Z Ignoring wrong pointing object 121 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8241856Z Ignoring wrong pointing object 123 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8261780Z Ignoring wrong pointing object 128 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8281655Z Ignoring wrong pointing object 130 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8301698Z Ignoring wrong pointing object 132 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8321667Z Ignoring wrong pointing object 137 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8341594Z Ignoring wrong pointing object 139 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8361637Z Ignoring wrong pointing object 145 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8381824Z Ignoring wrong pointing object 147 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8382252Z Ignoring wrong pointing object 170 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:16:25.8382644Z Ignoring wrong pointing object 224 0 (offset 0)
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:26:38.1042957Z Found: {'new': 5, 'revised': 4, 'related': 0, 'older': 0} arXiv: {'new': 13, 'cross': 8, 'replaced': 8, 'related': 18, 'older': 0} queue: 0
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:26:41.0289801Z The bioRxiv email was accepted by SMTP. Permanently recorded 9 new DOI/version IDs.
+daily-email	Send the bioRxiv email and the arXiv email	2026-12-19T06:26:44.1972741Z The arXiv email was accepted by SMTP. Permanently recorded 47 new DOI/version IDs.
+daily-email	Save delivered-paper state	﻿2026-12-19T06:26:44.2380207Z ##[group]Run if [[ -n "$(git status --porcelain -- state.json)" ]]; then
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2380642Z [36;1mif [[ -n "$(git status --porcelain -- state.json)" ]]; then[0m
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2380948Z [36;1m  git config user.name 'github-actions[bot]'[0m
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2381630Z [36;1m  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'[0m
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2381970Z [36;1m  git add state.json[0m
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2382268Z [36;1m  git commit -m 'Save delivered bioRxiv and arXiv paper versions [skip ci]'[0m
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2382573Z [36;1m  git push[0m
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2382753Z [36;1melse[0m
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2382937Z [36;1m  echo 'State file unchanged.'[0m
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2383145Z [36;1mfi[0m
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2425795Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2426070Z env:
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2426291Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2426620Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2426988Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2427284Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2427586Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2427895Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2428156Z ##[endgroup]
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2655354Z [main 14f1022] Save delivered bioRxiv and arXiv paper versions [skip ci]
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.2656110Z  1 file changed, 59 insertions(+), 3 deletions(-)
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.8415832Z To https://github.com/zwei-beiner/bioarxiv_feed
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.8416643Z  ! [rejected]        main -> main (fetch first)
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.8417201Z error: failed to push some refs to 'https://github.com/zwei-beiner/bioarxiv_feed'
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.8432325Z hint: Updates were rejected because the remote contains work that you do not
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.8432948Z hint: have locally. This is usually caused by another repository pushing to
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.8433453Z hint: the same ref. If you want to integrate the remote changes, use
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.8433866Z hint: 'git pull' before pushing again.
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.8434286Z hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+daily-email	Save delivered-paper state	2026-12-19T06:26:44.8454147Z ##[error]Process completed with exit code 1.
+daily-email	Post Checkout repository	﻿2026-12-19T06:26:44.8572179Z Post job cleanup.
+daily-email	Post Checkout repository	2026-12-19T06:26:44.9415297Z [command]/usr/bin/git version
+daily-email	Post Checkout repository	2026-12-19T06:26:44.9537016Z git version 2.56.1
+daily-email	Post Checkout repository	2026-12-19T06:26:44.9615401Z Temporarily overriding HOME='/home/runner/work/_temp/b9244bdd-ba12-4b9e-9ba1-d4c069cfc267' before making global git config changes
+daily-email	Post Checkout repository	2026-12-19T06:26:44.9616848Z Adding repository directory to the temporary git global config as a safe directory
+daily-email	Post Checkout repository	2026-12-19T06:26:44.9617921Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+daily-email	Post Checkout repository	2026-12-19T06:26:44.9688876Z Removing SSH command configuration
+daily-email	Post Checkout repository	2026-12-19T06:26:44.9689693Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+daily-email	Post Checkout repository	2026-12-19T06:26:44.9776180Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+daily-email	Post Checkout repository	2026-12-19T06:26:45.0441510Z Removing HTTP extra header
+daily-email	Post Checkout repository	2026-12-19T06:26:45.0442479Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+daily-email	Post Checkout repository	2026-12-19T06:26:45.0544316Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+daily-email	Post Checkout repository	2026-12-19T06:26:45.0898744Z Removing includeIf entries pointing to credentials config files
+daily-email	Post Checkout repository	2026-12-19T06:26:45.0906889Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+daily-email	Post Checkout repository	2026-12-19T06:26:45.0948441Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+daily-email	Post Checkout repository	2026-12-19T06:26:45.0949163Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+daily-email	Post Checkout repository	2026-12-19T06:26:45.0949726Z includeif.gitdir:/github/workspace/.git.path
+daily-email	Post Checkout repository	2026-12-19T06:26:45.0950225Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+daily-email	Post Checkout repository	2026-12-19T06:26:45.0953989Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+daily-email	Post Checkout repository	2026-12-19T06:26:45.0982395Z /home/runner/work/_temp/git-credentials-766894c5-630c-4201-b0a4-b2ad8659f72b.config
+daily-email	Post Checkout repository	2026-12-19T06:26:45.0994699Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-766894c5\-630c\-4201\-b0a4\-b2ad8659f72b\.config
+daily-email	Post Checkout repository	2026-12-19T06:26:45.1062638Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+daily-email	Post Checkout repository	2026-12-19T06:26:45.1095937Z /home/runner/work/_temp/git-credentials-766894c5-630c-4201-b0a4-b2ad8659f72b.config
+daily-email	Post Checkout repository	2026-12-19T06:26:45.1116270Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-766894c5\-630c\-4201\-b0a4\-b2ad8659f72b\.config
+daily-email	Post Checkout repository	2026-12-19T06:26:45.1165340Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+daily-email	Post Checkout repository	2026-12-19T06:26:45.1184825Z /github/runner_temp/git-credentials-766894c5-630c-4201-b0a4-b2ad8659f72b.config
+daily-email	Post Checkout repository	2026-12-19T06:26:45.1197616Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-766894c5\-630c\-4201\-b0a4\-b2ad8659f72b\.config
+daily-email	Post Checkout repository	2026-12-19T06:26:45.1244539Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+daily-email	Post Checkout repository	2026-12-19T06:26:45.1274032Z /github/runner_temp/git-credentials-766894c5-630c-4201-b0a4-b2ad8659f72b.config
+daily-email	Post Checkout repository	2026-12-19T06:26:45.1280009Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-766894c5\-630c\-4201\-b0a4\-b2ad8659f72b\.config
+daily-email	Post Checkout repository	2026-12-19T06:26:45.1320061Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+daily-email	Post Checkout repository	2026-12-19T06:26:45.1640198Z Removing credentials config '/home/runner/work/_temp/git-credentials-766894c5-630c-4201-b0a4-b2ad8659f72b.config'
+daily-email	Complete job	﻿2026-12-19T06:26:45.1810924Z Cleaning up orphan processes

@@ -1,0 +1,175 @@
+digest	UNKNOWN STEP	﻿2026-11-02T09:18:23.6993809Z Current runner version: '2.338.2'
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7022281Z ##[group]Runner Image Provisioner
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7023314Z Hosted Compute Agent
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7024078Z Version: 20261021.618
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7024914Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7026042Z Build Date: 2026-10-21T00:45:21Z
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7027022Z Worker ID: {99f89126-6dc2-4b83-b3a1-d01b001baa29}
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7027907Z Region: eastus
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7028655Z Cloud: Azure
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7029367Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7031233Z ##[group]Operating System
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7032046Z Ubuntu
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7032699Z 24.04.5
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7033487Z LTS
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7034136Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7034862Z ##[group]Runner Image
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7035810Z Image: ubuntu-24.04
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7036973Z Version: 20261025.353.1
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7038602Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261025.353/images/ubuntu/Ubuntu2404-Readme.md
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7040704Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261025.353
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7042050Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7043435Z ##[group]GITHUB_TOKEN Permissions
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7045973Z Contents: write
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7046727Z Metadata: read
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7047530Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7049928Z Secret source: Actions
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7051174Z Cache mode: write
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7052265Z Prepare workflow directory
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7608999Z Prepare all required actions
+digest	UNKNOWN STEP	2026-11-02T09:18:23.7724797Z Getting action download info
+digest	UNKNOWN STEP	2026-11-02T09:18:23.9851184Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+digest	UNKNOWN STEP	2026-11-02T09:18:24.3472264Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+digest	UNKNOWN STEP	2026-11-02T09:18:24.7515152Z Complete job name: digest
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8219899Z ##[group]Run actions/checkout@v4
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8220639Z with:
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8221041Z   persist-credentials: true
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8221503Z   repository: zwei-beiner/bioarxiv_feed
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8224794Z   token: ***
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8225174Z   ssh-strict: true
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8226354Z   ssh-user: git
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8226770Z   clean: true
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8227157Z   sparse-checkout-cone-mode: true
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8227600Z   fetch-depth: 1
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8227965Z   fetch-tags: false
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8228343Z   show-progress: true
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8228776Z   lfs: false
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8229264Z   submodules: false
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8229900Z   set-safe-directory: true
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8230332Z   allow-unsafe-pr-checkout: false
+digest	UNKNOWN STEP	2026-11-02T09:18:24.8230927Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:25.7084516Z Syncing repository: zwei-beiner/bioarxiv_feed
+digest	UNKNOWN STEP	2026-11-02T09:18:25.7087256Z ##[group]Getting Git version info
+digest	UNKNOWN STEP	2026-11-02T09:18:25.7090059Z Working directory is '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+digest	UNKNOWN STEP	2026-11-02T09:18:25.7091936Z [command]/usr/bin/git version
+digest	UNKNOWN STEP	2026-11-02T09:18:25.8676993Z git version 2.56.0
+digest	UNKNOWN STEP	2026-11-02T09:18:25.8680529Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:25.8686197Z Temporarily overriding HOME='/home/runner/work/_temp/4e588c95-0e5f-42ca-8069-f014fc3c7724' before making global git config changes
+digest	UNKNOWN STEP	2026-11-02T09:18:25.8687154Z Adding repository directory to the temporary git global config as a safe directory
+digest	UNKNOWN STEP	2026-11-02T09:18:25.8688127Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+digest	UNKNOWN STEP	2026-11-02T09:18:25.8690354Z Deleting the contents of '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+digest	UNKNOWN STEP	2026-11-02T09:18:25.8691283Z ##[group]Initializing the repository
+digest	UNKNOWN STEP	2026-11-02T09:18:25.8691877Z [command]/usr/bin/git init /home/runner/work/bioarxiv_feed/bioarxiv_feed
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9171168Z hint: Using 'master' as the name for the initial branch. This default branch name
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9172435Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9173835Z hint: to use in all of your new repositories, which will suppress this warning,
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9174648Z hint: call:
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9175146Z hint:
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9175885Z hint: 	git config --global init.defaultBranch <name>
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9176579Z hint:
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9178038Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9179032Z hint: 'development'. The just-created branch can be renamed via this command:
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9180517Z hint:
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9181771Z hint: 	git branch -m <name>
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9183605Z hint:
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9184381Z hint: Disable this message with "git config set advice.defaultBranchName false"
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9185458Z Initialized empty Git repository in /home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9202048Z [command]/usr/bin/git remote add origin https://github.com/zwei-beiner/bioarxiv_feed
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9395652Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9396394Z ##[group]Disabling automatic garbage collection
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9397023Z [command]/usr/bin/git config --local gc.auto 0
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9398500Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9399054Z ##[group]Setting up auth
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9399614Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9407452Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9864461Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+digest	UNKNOWN STEP	2026-11-02T09:18:25.9868943Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+digest	UNKNOWN STEP	2026-11-02T09:18:26.0044108Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+digest	UNKNOWN STEP	2026-11-02T09:18:26.0088162Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+digest	UNKNOWN STEP	2026-11-02T09:18:26.0309153Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+digest	UNKNOWN STEP	2026-11-02T09:18:26.0354827Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:26.0355748Z ##[group]Fetching the repository
+digest	UNKNOWN STEP	2026-11-02T09:18:26.0368182Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +da08b0b8f51a6eaf334099cb1b4086bbf9e0a36d:refs/remotes/origin/main
+digest	UNKNOWN STEP	2026-11-02T09:18:26.2784899Z From https://github.com/zwei-beiner/bioarxiv_feed
+digest	UNKNOWN STEP	2026-11-02T09:18:26.2786370Z  * [new ref]         da08b0b8f51a6eaf334099cb1b4086bbf9e0a36d -> origin/main
+digest	UNKNOWN STEP	2026-11-02T09:18:26.2789010Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:26.2792456Z ##[group]Determining the checkout info
+digest	UNKNOWN STEP	2026-11-02T09:18:26.2793216Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:26.2793702Z [command]/usr/bin/git sparse-checkout disable
+digest	UNKNOWN STEP	2026-11-02T09:18:26.2803456Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+digest	UNKNOWN STEP	2026-11-02T09:18:26.2841664Z ##[group]Checking out the ref
+digest	UNKNOWN STEP	2026-11-02T09:18:26.2858327Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+digest	UNKNOWN STEP	2026-11-02T09:18:26.3538798Z Switched to a new branch 'main'
+digest	UNKNOWN STEP	2026-11-02T09:18:26.3554225Z branch 'main' set up to track 'origin/main'.
+digest	UNKNOWN STEP	2026-11-02T09:18:26.3556632Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:26.3581545Z [command]/usr/bin/git log -1 --format=%H
+digest	UNKNOWN STEP	2026-11-02T09:18:26.3612403Z da08b0b8f51a6eaf334099cb1b4086bbf9e0a36d
+digest	UNKNOWN STEP	2026-11-02T09:18:26.4153968Z ##[group]Run actions/setup-python@v5
+digest	UNKNOWN STEP	2026-11-02T09:18:26.4154263Z with:
+digest	UNKNOWN STEP	2026-11-02T09:18:26.4154486Z   python-version: 3.12
+digest	UNKNOWN STEP	2026-11-02T09:18:26.4154717Z   check-latest: false
+digest	UNKNOWN STEP	2026-11-02T09:18:26.4157237Z   token: ***
+digest	UNKNOWN STEP	2026-11-02T09:18:26.4157467Z   update-environment: true
+digest	UNKNOWN STEP	2026-11-02T09:18:26.4157724Z   allow-prereleases: false
+digest	UNKNOWN STEP	2026-11-02T09:18:26.4158153Z   freethreaded: false
+digest	UNKNOWN STEP	2026-11-02T09:18:26.4158383Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:26.5714060Z ##[group]Installed versions
+digest	UNKNOWN STEP	2026-11-02T09:18:26.5788680Z (node:1990) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+digest	UNKNOWN STEP	2026-11-02T09:18:26.5789676Z (Use `node --trace-deprecation ...` to show where the warning was created)
+digest	UNKNOWN STEP	2026-11-02T09:18:26.5790168Z Successfully set up CPython (3.12.15)
+digest	UNKNOWN STEP	2026-11-02T09:18:26.5790913Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6139987Z ##[group]Run python biorxiv_digest.py
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6140553Z [36;1mpython biorxiv_digest.py[0m
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6476773Z shell: /usr/bin/bash -e {0}
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6477117Z env:
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6477419Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.15/x64
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6477834Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib/pkgconfig
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6478231Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6478616Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6478969Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6479316Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6479840Z   SMTP_USER: ***
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6480092Z   SMTP_PASSWORD: ***
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6480331Z   EMAIL_TO: ***
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6480558Z   SMTP_HOST: smtp.gmail.com
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6480791Z   SMTP_PORT: 465
+digest	UNKNOWN STEP	2026-11-02T09:18:26.6481052Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8188081Z Daily 2026-11-01: 0 new; 0 revisions; 0 related; 0 earlier-date additions (checked 2026-11-01 through 2026-11-01)
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8188876Z No previously unreported papers; no email sent
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8189397Z Updated /home/runner/work/bioarxiv_feed/bioarxiv_feed/state.json
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8340386Z ##[group]Run if ! git diff --quiet -- state.json || [ -n "$(git ls-files --others --exclude-standard -- state.json)" ]; then
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8341080Z [36;1mif ! git diff --quiet -- state.json || [ -n "$(git ls-files --others --exclude-standard -- state.json)" ]; then[0m
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8341532Z [36;1m  git config user.name 'github-actions[bot]'[0m
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8341906Z [36;1m  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'[0m
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8342249Z [36;1m  git add state.json[0m
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8342544Z [36;1m  git commit -m 'Update delivered bioRxiv digest state [skip ci]'[0m
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8342840Z [36;1m  git push[0m
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8343029Z [36;1mfi[0m
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8361476Z shell: /usr/bin/bash -e {0}
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8361705Z env:
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8361937Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.15/x64
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8362339Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib/pkgconfig
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8362688Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8362991Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8363308Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8363607Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8363867Z ##[endgroup]
+digest	UNKNOWN STEP	2026-11-02T09:18:34.8517960Z Post job cleanup.
+digest	UNKNOWN STEP	2026-11-02T09:18:34.9556006Z (node:2005) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+digest	UNKNOWN STEP	2026-11-02T09:18:34.9557393Z (Use `node --trace-deprecation ...` to show where the warning was created)
+digest	UNKNOWN STEP	2026-11-02T09:18:34.9794977Z Post job cleanup.
+digest	UNKNOWN STEP	2026-11-02T09:18:35.0695932Z [command]/usr/bin/git version
+digest	UNKNOWN STEP	2026-11-02T09:18:35.0766489Z git version 2.56.0
+digest	UNKNOWN STEP	2026-11-02T09:18:35.0856458Z Temporarily overriding HOME='/home/runner/work/_temp/768d2c3f-40ea-4a8e-97cf-ae7b22478ceb' before making global git config changes
+digest	UNKNOWN STEP	2026-11-02T09:18:35.0857558Z Adding repository directory to the temporary git global config as a safe directory
+digest	UNKNOWN STEP	2026-11-02T09:18:35.0870118Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+digest	UNKNOWN STEP	2026-11-02T09:18:35.0918890Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+digest	UNKNOWN STEP	2026-11-02T09:18:35.0977044Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+digest	UNKNOWN STEP	2026-11-02T09:18:35.1357035Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+digest	UNKNOWN STEP	2026-11-02T09:18:35.1411109Z http.https://github.com/.extraheader
+digest	UNKNOWN STEP	2026-11-02T09:18:35.1418132Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+digest	UNKNOWN STEP	2026-11-02T09:18:35.1513725Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+digest	UNKNOWN STEP	2026-11-02T09:18:35.1756561Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+digest	UNKNOWN STEP	2026-11-02T09:18:35.1789369Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+digest	UNKNOWN STEP	2026-11-02T09:18:35.2151029Z Cleaning up orphan processes
+digest	UNKNOWN STEP	2026-11-02T09:18:35.2446057Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

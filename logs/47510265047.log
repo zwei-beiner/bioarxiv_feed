@@ -1,0 +1,193 @@
+probe	Set up job	﻿2026-12-05T10:36:46.9180324Z Current runner version: '2.338.2'
+probe	Set up job	2026-12-05T10:36:46.9208993Z ##[group]Runner Image Provisioner
+probe	Set up job	2026-12-05T10:36:46.9210276Z Hosted Compute Agent
+probe	Set up job	2026-12-05T10:36:46.9211025Z Version: 20261111.635
+probe	Set up job	2026-12-05T10:36:46.9211935Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+probe	Set up job	2026-12-05T10:36:46.9212854Z Build Date: 2026-11-11T01:49:01Z
+probe	Set up job	2026-12-05T10:36:46.9213720Z Worker ID: {9ec69f14-8f24-435a-b710-36beeab10cf9}
+probe	Set up job	2026-12-05T10:36:46.9214698Z Region: westus3
+probe	Set up job	2026-12-05T10:36:46.9215420Z Cloud: Azure
+probe	Set up job	2026-12-05T10:36:46.9216050Z ##[endgroup]
+probe	Set up job	2026-12-05T10:36:46.9217836Z ##[group]Operating System
+probe	Set up job	2026-12-05T10:36:46.9218608Z Ubuntu
+probe	Set up job	2026-12-05T10:36:46.9219595Z 26.04.1
+probe	Set up job	2026-12-05T10:36:46.9220323Z LTS
+probe	Set up job	2026-12-05T10:36:46.9220967Z ##[endgroup]
+probe	Set up job	2026-12-05T10:36:46.9221736Z ##[group]Runner Image
+probe	Set up job	2026-12-05T10:36:46.9222476Z Image: ubuntu-26.04
+probe	Set up job	2026-12-05T10:36:46.9223227Z Version: 20261129.15.1
+probe	Set up job	2026-12-05T10:36:46.9224617Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+probe	Set up job	2026-12-05T10:36:46.9226886Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+probe	Set up job	2026-12-05T10:36:46.9228128Z ##[endgroup]
+probe	Set up job	2026-12-05T10:36:46.9229859Z ##[group]GITHUB_TOKEN Permissions
+probe	Set up job	2026-12-05T10:36:46.9232229Z Contents: read
+probe	Set up job	2026-12-05T10:36:46.9233020Z Metadata: read
+probe	Set up job	2026-12-05T10:36:46.9233719Z ##[endgroup]
+probe	Set up job	2026-12-05T10:36:46.9235964Z Secret source: Actions
+probe	Set up job	2026-12-05T10:36:46.9237229Z Cache mode: write
+probe	Set up job	2026-12-05T10:36:46.9238032Z Prepare workflow directory
+probe	Set up job	2026-12-05T10:36:46.9614675Z Prepare all required actions
+probe	Set up job	2026-12-05T10:36:46.9670427Z Getting action download info
+probe	Set up job	2026-12-05T10:36:47.2772399Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+probe	Set up job	2026-12-05T10:36:47.3643089Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+probe	Set up job	2026-12-05T10:36:47.5944422Z Complete job name: probe
+probe	Run actions/checkout@v7	﻿2026-12-05T10:36:47.6612017Z ##[group]Run actions/checkout@v7
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6612715Z with:
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6613094Z   repository: zwei-beiner/bioarxiv_feed
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6616055Z   token: ***
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6616416Z   ssh-strict: true
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6616789Z   ssh-user: git
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6617155Z   persist-credentials: true
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6617554Z   clean: true
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6617922Z   sparse-checkout-cone-mode: true
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6618345Z   fetch-depth: 1
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6618697Z   fetch-tags: false
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6619055Z   show-progress: true
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6619561Z   lfs: false
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6619900Z   submodules: false
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6620272Z   set-safe-directory: true
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6620686Z   allow-unsafe-pr-checkout: false
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.6621257Z ##[endgroup]
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9124639Z Syncing repository: zwei-beiner/bioarxiv_feed
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9144858Z ##[group]Getting Git version info
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9147450Z Working directory is '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9150813Z [command]/usr/bin/git version
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9210055Z git version 2.56.1
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9268087Z ##[endgroup]
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9277575Z Temporarily overriding HOME='/home/runner/work/_temp/cec50f11-a5cd-4624-9b5d-53f55ef769ca' before making global git config changes
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9280930Z Adding repository directory to the temporary git global config as a safe directory
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9286154Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9330921Z Deleting the contents of '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9333196Z ##[group]Determining repository object format
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9335015Z ##[endgroup]
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9336278Z ##[group]Initializing the repository
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9337814Z [command]/usr/bin/git init /home/runner/work/bioarxiv_feed/bioarxiv_feed
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9420698Z hint: Using 'master' as the name for the initial branch. This default branch name
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9423161Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9425314Z hint: to use in all of your new repositories, which will suppress this warning,
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9442774Z hint: call:
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9444001Z hint:
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9444980Z hint: 	git config --global init.defaultBranch <name>
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9446291Z hint:
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9457565Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9459624Z hint: 'development'. The just-created branch can be renamed via this command:
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9461056Z hint:
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9462194Z hint: 	git branch -m <name>
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9464847Z hint:
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9465756Z hint: Disable this message with "git config set advice.defaultBranchName false"
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9467220Z Initialized empty Git repository in /home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/
+probe	Run actions/checkout@v7	2026-12-05T10:36:47.9470255Z [command]/usr/bin/git remote add origin https://github.com/zwei-beiner/bioarxiv_feed
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0530671Z ##[endgroup]
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0532431Z ##[group]Disabling automatic garbage collection
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0534320Z [command]/usr/bin/git config --local gc.auto 0
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0538229Z ##[endgroup]
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0539627Z ##[group]Setting up auth
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0540193Z Removing SSH command configuration
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0540873Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0545354Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0552827Z Removing HTTP extra header
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0559823Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0591211Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0828932Z Removing includeIf entries pointing to credentials config files
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0832621Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.0870634Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.1142056Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a6178ba3-7641-41e8-a652-4a4c0fbc95a4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.1161010Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path /home/runner/work/_temp/git-credentials-a6178ba3-7641-41e8-a652-4a4c0fbc95a4.config
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.1190241Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a6178ba3-7641-41e8-a652-4a4c0fbc95a4.config
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.1231609Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a6178ba3-7641-41e8-a652-4a4c0fbc95a4.config
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.1269663Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a6178ba3-7641-41e8-a652-4a4c0fbc95a4.config
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.1290771Z ##[endgroup]
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.1291971Z ##[group]Fetching the repository
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.1294328Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +[removed]:refs/remotes/origin/biorxiv-status-probe
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.5847493Z From https://github.com/zwei-beiner/bioarxiv_feed
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.5849729Z  * [new ref]         [removed] -> origin/biorxiv-status-probe
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.5859505Z [command]/usr/bin/git branch --list --remote origin/biorxiv-status-probe
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.5884640Z   origin/biorxiv-status-probe
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.5890908Z [command]/usr/bin/git rev-parse refs/remotes/origin/biorxiv-status-probe
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.5913390Z [removed]
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.5916305Z ##[endgroup]
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.5917628Z ##[group]Determining the checkout info
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.5919099Z ##[endgroup]
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.5920514Z [command]/usr/bin/git sparse-checkout disable
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.5975075Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.6005476Z ##[group]Checking out the ref
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.6010107Z [command]/usr/bin/git checkout --progress --force -B biorxiv-status-probe refs/remotes/origin/biorxiv-status-probe
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.6077572Z Switched to a new branch 'biorxiv-status-probe'
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.6089589Z branch 'biorxiv-status-probe' set up to track 'origin/biorxiv-status-probe'.
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.6092535Z ##[endgroup]
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.6132417Z [command]/usr/bin/git log -1 --format=%H
+probe	Run actions/checkout@v7	2026-12-05T10:36:48.6157641Z [removed]
+probe	Run actions/setup-python@v7	﻿2026-12-05T10:36:48.6471650Z ##[group]Run actions/setup-python@v7
+probe	Run actions/setup-python@v7	2026-12-05T10:36:48.6472288Z with:
+probe	Run actions/setup-python@v7	2026-12-05T10:36:48.6472685Z   python-version: 3.12
+probe	Run actions/setup-python@v7	2026-12-05T10:36:48.6473173Z   check-latest: false
+probe	Run actions/setup-python@v7	2026-12-05T10:36:48.6480061Z   token: ***
+probe	Run actions/setup-python@v7	2026-12-05T10:36:48.6480807Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+probe	Run actions/setup-python@v7	2026-12-05T10:36:48.6481806Z   update-environment: true
+probe	Run actions/setup-python@v7	2026-12-05T10:36:48.6482352Z   allow-prereleases: false
+probe	Run actions/setup-python@v7	2026-12-05T10:36:48.6482869Z   freethreaded: false
+probe	Run actions/setup-python@v7	2026-12-05T10:36:48.6483325Z ##[endgroup]
+probe	Run actions/setup-python@v7	2026-12-05T10:36:48.7545120Z ##[group]Installed versions
+probe	Run actions/setup-python@v7	2026-12-05T10:36:48.7614936Z Successfully set up CPython (3.12.16)
+probe	Run actions/setup-python@v7	2026-12-05T10:36:48.7616878Z ##[endgroup]
+probe	Run python -u probe_status.py	﻿2026-12-05T10:36:48.7797949Z ##[group]Run python -u probe_status.py
+probe	Run python -u probe_status.py	2026-12-05T10:36:48.7799085Z [36;1mpython -u probe_status.py[0m
+probe	Run python -u probe_status.py	2026-12-05T10:36:48.7855585Z shell: /usr/bin/bash -e {0}
+probe	Run python -u probe_status.py	2026-12-05T10:36:48.7967072Z env:
+probe	Run python -u probe_status.py	2026-12-05T10:36:48.7968145Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+probe	Run python -u probe_status.py	2026-12-05T10:36:48.7970047Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+probe	Run python -u probe_status.py	2026-12-05T10:36:48.7971689Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+probe	Run python -u probe_status.py	2026-12-05T10:36:48.7973124Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+probe	Run python -u probe_status.py	2026-12-05T10:36:48.7974557Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+probe	Run python -u probe_status.py	2026-12-05T10:36:48.7976014Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+probe	Run python -u probe_status.py	2026-12-05T10:36:48.7977186Z ##[endgroup]
+probe	Run python -u probe_status.py	2026-12-05T10:36:52.0971445Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.08.18.745512v2 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:36:55.1352668Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.04.16.718999v2 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:36:58.1742924Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.11.27.769664v1 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:37:01.2116635Z 2026-12-03 https://www.biorxiv.org/content/10.1101/2024.04.22.590610v2 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:37:04.2526259Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.06.03.729557v2 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:37:07.2906017Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.11.26.769383v1 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:37:10.3352643Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.12.02.770741v1 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:37:13.3712045Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.11.25.769253v1 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:37:16.4108335Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.12.02.770729v1 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:37:19.4478990Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.11.25.769207v1 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:37:22.4828764Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.11.25.769212v1 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:37:25.5199880Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.11.25.769320v1 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:37:28.5560445Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.11.16.767190v3 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:37:31.5909348Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.12.02.770964v1 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:37:34.6299548Z 2026-12-03 https://www.biorxiv.org/content/10.64898/2026.12.02.770971v1 -> HTTP 403 retry-after=None server=cloudflare cf-mitigated=challenge body=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/htm'
+probe	Run python -u probe_status.py	2026-12-05T10:37:37.6313291Z summary: {'HTTP 403': 15}
+probe	Post Run actions/setup-python@v7	﻿2026-12-05T10:37:37.6506945Z Post job cleanup.
+probe	Post Run actions/checkout@v7	﻿2026-12-05T10:37:37.7691207Z Post job cleanup.
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.8553305Z [command]/usr/bin/git version
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.8654641Z git version 2.56.1
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.8673749Z Temporarily overriding HOME='/home/runner/work/_temp/923ac813-c4d0-45e4-a8b5-5d06d07ccc14' before making global git config changes
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.8674979Z Adding repository directory to the temporary git global config as a safe directory
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.8676311Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.8779945Z Removing SSH command configuration
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.8789952Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.8829341Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9177464Z Removing HTTP extra header
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9178378Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9281226Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9651916Z Removing includeIf entries pointing to credentials config files
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9653210Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9677410Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9678444Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9679981Z includeif.gitdir:/github/workspace/.git.path
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9680788Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9690317Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9708057Z /home/runner/work/_temp/git-credentials-a6178ba3-7641-41e8-a652-4a4c0fbc95a4.config
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9718750Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-a6178ba3\-7641\-41e8\-a652\-4a4c0fbc95a4\.config
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9753663Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9782691Z /home/runner/work/_temp/git-credentials-a6178ba3-7641-41e8-a652-4a4c0fbc95a4.config
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9790614Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-a6178ba3\-7641\-41e8\-a652\-4a4c0fbc95a4\.config
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9826270Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9842636Z /github/runner_temp/git-credentials-a6178ba3-7641-41e8-a652-4a4c0fbc95a4.config
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9856798Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-a6178ba3\-7641\-41e8\-a652\-4a4c0fbc95a4\.config
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9882396Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9904244Z /github/runner_temp/git-credentials-a6178ba3-7641-41e8-a652-4a4c0fbc95a4.config
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9910581Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a6178ba3\-7641\-41e8\-a652\-4a4c0fbc95a4\.config
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:37.9946541Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+probe	Post Run actions/checkout@v7	2026-12-05T10:37:38.0178863Z Removing credentials config '/home/runner/work/_temp/git-credentials-a6178ba3-7641-41e8-a652-4a4c0fbc95a4.config'
+probe	Complete job	﻿2026-12-05T10:37:38.0324520Z Cleaning up orphan processes

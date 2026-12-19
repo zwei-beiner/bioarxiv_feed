@@ -1,0 +1,93 @@
+started_utc	run_id	workflow	trigger	branch	result	commit
+2026-11-02T08:20:50Z	41412383808	Daily bioRxiv Bioinformatics email	workflow_dispatch	main	success	17b0ad3f6486819eed5c754f6d90b2201b3adafb
+2026-11-02T08:27:27Z	41413201884	Daily bioRxiv Bioinformatics email	workflow_dispatch	main	success	228b2792a9b5fcae37e272f65141adadd3515d86
+2026-11-02T08:54:39Z	41416485088	Daily bioRxiv Bioinformatics email	workflow_dispatch	main	success	065d3806f57578aeac5ce14222fc19b87eecee24
+2026-11-02T08:58:35Z	41416965527	Daily bioRxiv Bioinformatics email	workflow_dispatch	main	success	25a0d756759baa6313513c29699bcdacb2c755ac
+2026-11-02T09:16:15Z	41419256739	Daily bioRxiv Bioinformatics email	workflow_dispatch	main	success	da08b0b8f51a6eaf334099cb1b4086bbf9e0a36d
+2026-11-02T09:17:34Z	41419434942	Daily bioRxiv Bioinformatics email	workflow_dispatch	main	success	e9295ba6af0209c61b86a9309878982f545674ea
+2026-11-02T09:49:42Z	41423814383	bioRxiv Bioinformatics — one daily email at 5 PM UK	workflow_dispatch	main	success	280db714b1af2a904816c4f1a6a332774f90df02
+2026-11-02T09:50:50Z	41423966716	bioRxiv Bioinformatics — one daily email at 5 PM UK	workflow_dispatch	main	success	492c676b3b5830749313d6862720aa7a3f9e74d4
+2026-11-02T23:45:57Z	41547908451	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	6a1c50ad611a5ecb670f292329d4e117add24ffd
+2026-11-03T22:10:30Z	41728441312	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	e6b3b081b5e6ff5f862828e373f77e614bbd5b38
+2026-11-04T22:19:36Z	41924276249	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	2364bde9f2c7954d8acb635a4bf259dc27a19f47
+2026-11-05T22:28:42Z	42121815017	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	3c5a32266793e14cbfdfa8d3a00f3da1a5ab66de
+2026-11-06T21:54:12Z	42300483779	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	bc9b85257fbfb80d39fa82d05ed931872371531e
+2026-11-07T20:38:09Z	42412003556	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	9283d1e2478d91b8719d4b6d2f70a07b070b1855
+2026-11-08T20:56:21Z	42522632813	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	43dfc55e9e686850f5fc4df9ac69f754295f49eb
+2026-11-10T00:31:17Z	42728928807	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	failure	dacb12cc9ccd313f8d8846dafd702c383b7a4fad
+2026-11-10T22:06:37Z	42911442403	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	dacb12cc9ccd313f8d8846dafd702c383b7a4fad
+2026-11-11T23:15:30Z	43118419705	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	8cc63b4da2ebc8d8bb270edf4480869446c53023
+2026-11-12T22:31:36Z	43320700019	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	b19fdc8611880fb7e4241891b03640c2bb6d947c
+2026-11-13T22:20:08Z	43518419905	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	ec8486e8f9085c70d27a6831438188fcd2332d87
+2026-11-14T21:03:27Z	43640748243	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	224abf83fe724efa27554213c918e0839ec68690
+2026-11-15T21:25:33Z	43763615839	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	9d29909082e78e91229e7a86030b35c9700a8256
+2026-11-17T00:36:36Z	43989000578	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	failure	6d708f2d12d2859db1fd8c8391208da07f514d67
+2026-11-17T09:09:39Z	44052989511	Tests	push	main	success	335f9c23223c9f064c992dfe6af69b671f3296c3
+2026-11-17T09:26:54Z	44055659426	Tests	push	main	success	3e76e05df68cea39ac85cb0a57d807e79b6c7469
+2026-11-17T23:42:31Z	44201711682	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	3e76e05df68cea39ac85cb0a57d807e79b6c7469
+2026-11-18T23:14:33Z	44419008383	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	b69a16a01832e0bc6f9fb87fdcda74d3c4eb01c4
+2026-11-19T07:13:00Z	44477890760	Tests	push	main	success	299b58d10354be5d29d8ec5b1e0c40bfea048970
+2026-11-19T07:34:22Z	44480646417	Tests	push	main	success	5d373d73a870f1528c9a50f6420a2e41825d20eb
+2026-11-19T23:22:30Z	44637108906	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	5d373d73a870f1528c9a50f6420a2e41825d20eb
+2026-11-20T22:54:22Z	44832710859	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	3b0f330b64c8a15ee339f9f19e8895898d270845
+2026-11-21T21:58:19Z	44954260291	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	fc17ca4687999261bf1f1773c97112234b50e38d
+2026-11-22T22:15:45Z	45076721501	bioRxiv Bioinformatics — one daily email at 5 PM UK	schedule	main	success	be13d464b7154d0076387178d4e68dfe6c58dbe1
+2026-11-23T12:20:56Z	45173440479	Tests	push	main	success	caa30d81ce398d29a7667c7bf3c26f35d37790fa
+2026-11-23T12:51:35Z	45178272394	Tests	push	main	success	e4add8cffc0e5c9da27a11f1e8f5efae0ebf3eeb
+2026-11-23T13:20:57Z	45183029056	Tests	push	main	success	1f981e630e3d6abcb9ed3a4adac15ccf052dfe6d
+2026-11-23T13:43:55Z	45186812907	Tests	push	main	success	0a5b1e177e437ddf4ddc85136123af9162945b71
+2026-11-23T14:59:10Z	45200103600	Tests	push	(deleted test branch)	success	[removed]
+2026-11-23T14:59:10Z	45200104115	arXiv check from a GitHub runner (temporary)	push	(deleted test branch)	success	[removed]
+2026-11-23T15:17:33Z	45203578461	Tests	push	main	success	27455cd05b29c045c371a3dee6190e3b51eeecba
+2026-11-24T03:07:31Z	45317282825	bioRxiv & arXiv — one daily email at 5 PM UK	schedule	main	success	27455cd05b29c045c371a3dee6190e3b51eeecba
+2026-11-24T07:32:15Z	45348752634	Tests	push	(deleted test branch)	success	[removed]
+2026-11-24T07:32:15Z	45348752702	bioRxiv link check from a GitHub runner (temporary)	push	(deleted test branch)	success	[removed]
+2026-11-24T07:50:09Z	45351063127	Tests	push	main	success	ca57dda672a6eb3147488523292c53978dc65af2
+2026-11-25T01:08:00Z	45523434931	bioRxiv & arXiv — one daily email at 16:47 UK	schedule	main	success	ca57dda672a6eb3147488523292c53978dc65af2
+2026-11-26T00:43:00Z	45730701222	bioRxiv & arXiv — one daily email at 16:47 UK	schedule	main	success	67f1c13d52724ddd4f923a4f244f88704480bcc6
+2026-11-27T00:50:50Z	45919125754	bioRxiv & arXiv — one daily email at 16:47 UK	schedule	main	success	d7afe94933ed6581e0a20fdeaf9f0ac9b1170d8f
+2026-11-27T11:22:14Z	45989907216	Tests	push	main	success	e9fb30a645ffd2963cbdfedca2d1248ce927191c
+2026-11-27T11:27:39Z	45990652142	Tests	push	(deleted test branch)	success	[removed]
+2026-11-27T11:27:39Z	45990652417	bioRxiv per-paper check probe (temporary)	push	(deleted test branch)	success	[removed]
+2026-11-27T11:38:37Z	45992155966	Tests	push	(deleted test branch)	success	[removed]
+2026-11-27T11:38:37Z	45992156023	Full dry run on a GitHub runner (temporary)	push	(deleted test branch)	success	[removed]
+2026-11-27T12:06:47Z	45995916403	Tests	push	(deleted test branch)	success	[removed]
+2026-11-27T12:06:47Z	45995916573	Full dry run on a GitHub runner (temporary)	push	(deleted test branch)	success	[removed]
+2026-11-27T12:30:24Z	45999197844	Tests	push	main	success	e7022fbf20d08e3e7271a1d2a5149dd76fb8b90c
+2026-11-27T14:15:07Z	46014218839	Tests	push	main	success	9c8df83c31583cf64e723bdc6a3468d79a260e71
+2026-11-28T00:18:46Z	46087205113	bioRxiv & arXiv — one daily email at 5 PM UK	schedule	main	success	9c8df83c31583cf64e723bdc6a3468d79a260e71
+2026-11-28T22:38:43Z	46197686953	bioRxiv & arXiv — one daily email at 5 PM UK	schedule	main	success	4e99f51c847d1acc2f24aa5541ba5a8e7c523604
+2026-11-29T22:57:13Z	46320599106	bioRxiv & arXiv — one daily email at 5 PM UK	schedule	main	success	ffb363ab69a67cc89dddac0e17366ff7ea33d0a3
+2026-12-01T07:28:00Z	46598569566	bioRxiv & arXiv — one daily email at 5 PM UK	schedule	main	success	af9e306a772bf3e8eb2518f9ab66e58109f00f5e
+2026-12-02T14:15:51Z	46900572136	bioRxiv & arXiv — one daily email at 5 PM UK	schedule	main	success	da89104ae92f2b260799b23b142fbde7c5ff7a24
+2026-12-02T14:59:42Z	46909150166	Tests	push	main	success	882fa27b37d9834dc237f9fcad17c780833aaa6e
+2026-12-02T15:41:02Z	46917577555	Tests	push	main	success	8a8f02b4fc0c08b4be4a7b8b55c2177cb723622a
+2026-12-02T17:14:16Z	46932510643	Tests	push	main	success	705461aead4e8ccc424a0596d57c59dff3792646
+2026-12-03T18:34:47Z	47175383895	bioRxiv & arXiv — one daily email at 5 PM UK	schedule	main	success	705461aead4e8ccc424a0596d57c59dff3792646
+2026-12-04T23:37:21Z	47448209827	bioRxiv & arXiv — one daily email at 5 PM UK	schedule	main	success	888c243cffb0fc79438d8c9dd9b9d202dd1e0880
+2026-12-05T10:36:42Z	47510264960	Tests	push	(deleted test branch)	success	[removed]
+2026-12-05T10:36:42Z	47510265047	bioRxiv status probe (temporary)	push	(deleted test branch)	success	[removed]
+2026-12-05T10:44:59Z	47510946655	Tests	push	main	success	df6754cc9417b9a49583c0aade396b264fd5eb6c
+2026-12-05T12:04:55Z	47517733634	Tests	push	main	success	bba15f920c4613e0c2623e3eea47188d49ac451f
+2026-12-05T15:22:33Z	47535836204	Tests	push	main	success	a5da6928cecd058dba9e181d73dc037c25df162c
+2026-12-05T15:54:22Z	47538885719	Tests	push	main	success	f3494d387af96a91c52f6a6e2a3e52d6e6207eaf
+2026-12-05T16:12:50Z	47540676676	Tests	push	main	success	30081ccf141d69029c89c8c7d77e94c06231d14c
+2026-12-05T22:54:16Z	47579474260	bioRxiv & arXiv — one daily email at 5 PM UK	schedule	main	success	30081ccf141d69029c89c8c7d77e94c06231d14c
+2026-12-06T23:01:13Z	47713595534	bioRxiv & arXiv — one daily email at 5 PM UK	schedule	main	success	10de4450085a002076ef8bd61929f7e8f963f32c
+2026-12-07T07:27:09Z	47771888831	Tests	push	main	success	20878e1f9e95b444a91b4edd9d0af93be675fecd
+2026-12-08T05:30:02Z	47994724563	bioRxiv & arXiv — two daily emails at 5 PM UK	schedule	main	success	20878e1f9e95b444a91b4edd9d0af93be675fecd
+2026-12-08T12:27:39Z	48059850064	Tests	push	main	success	aaebf69fffdc58bb06d38d617424af14f00fee83
+2026-12-08T13:37:21Z	48072152271	Tests	push	main	success	2ddca0e983d32744d9230e371bfcaa9dbd0c1b4c
+2026-12-09T02:14:27Z	48211444946	bioRxiv & arXiv — two daily emails at 5 PM UK	schedule	main	success	2ddca0e983d32744d9230e371bfcaa9dbd0c1b4c
+2026-12-10T06:30:44Z	48487944806	bioRxiv & arXiv — two daily emails at 5 PM UK	schedule	main	success	7d73ab4dc70140ec6b48cd28fd742539e38d7618
+2026-12-11T08:17:52Z	48743559597	bioRxiv & arXiv — two daily emails at 5 PM UK	schedule	main	success	59a032df0126756f7d3cbaf8dda1ff1bc3d43f56
+2026-12-12T08:31:59Z	48952739327	bioRxiv & arXiv — two daily emails at 5 PM UK	schedule	main	success	401af3cbb94d16b71cd8ed6c5b1dd6bdb7e18f65
+2026-12-13T06:41:37Z	49077935896	bioRxiv & arXiv — two daily emails at 5 PM UK	schedule	main	success	70cebd4803a6b9ad02ccf0d8654eb833bce119b2
+2026-12-14T06:53:37Z	49230655336	bioRxiv & arXiv — two daily emails at 5 PM UK	schedule	main	success	a46917fed4af9546be12c86ebd777928f206a235
+2026-12-15T13:07:01Z	49547101622	bioRxiv & arXiv — two daily emails at 5 PM UK	schedule	main	success	f4e2639364aaa3d4c1ae6146c4c40795b9dcae3e
+2026-12-16T07:50:06Z	49747359074	bioRxiv & arXiv — two daily emails at 5 PM UK	schedule	main	success	a7f556bdf4d353ba2dc0f06063006dca654f1118
+2026-12-16T23:17:59Z	49930017593	bioRxiv & arXiv — two daily emails at 5 PM UK	schedule	main	success	08b7708cc92296aaba36e14a1d2c95e4803c836a
+2026-12-17T20:52:41Z	50155006425	bioRxiv & arXiv — two daily emails at 5 PM UK	schedule	main	success	e2f99011d743f1550791fc237e4c6bca63a2dbe7
+2026-12-18T20:54:08Z	50386317757	bioRxiv & arXiv — two daily emails at 5 PM UK	schedule	main	success	efc39ab700543c1e3c796e8b52dc05c75ee2eb05
+2026-12-19T06:02:13Z	50452038105	bioRxiv & arXiv — two daily emails at 5 PM UK	workflow_dispatch	main	failure	60e6027630b1af1845ee556f4e887901d467554c
+2026-12-19T06:05:04Z	50452300711	bioRxiv & arXiv — two daily emails at 5 PM UK	workflow_dispatch	main	failure	e0dd68625f2b9c373cdc1af3d782b326be3d7e14

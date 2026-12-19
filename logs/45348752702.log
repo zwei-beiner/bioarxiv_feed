@@ -1,0 +1,67 @@
+probe	Set up job	﻿2026-11-24T07:32:19.6571330Z Current runner version: '2.338.2'
+probe	Set up job	2026-11-24T07:32:19.6606474Z ##[group]Runner Image Provisioner
+probe	Set up job	2026-11-24T07:32:19.6607627Z Hosted Compute Agent
+probe	Set up job	2026-11-24T07:32:19.6608381Z Version: 20261111.635
+probe	Set up job	2026-11-24T07:32:19.6609154Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+probe	Set up job	2026-11-24T07:32:19.6610204Z Build Date: 2026-11-11T01:49:01Z
+probe	Set up job	2026-11-24T07:32:19.6611102Z Worker ID: {30cbfe5d-1525-474a-a046-befdb815fb6b}
+probe	Set up job	2026-11-24T07:32:19.6612026Z Region: eastus3
+probe	Set up job	2026-11-24T07:32:19.6612813Z Cloud: Azure
+probe	Set up job	2026-11-24T07:32:19.6613512Z ##[endgroup]
+probe	Set up job	2026-11-24T07:32:19.6615601Z ##[group]Operating System
+probe	Set up job	2026-11-24T07:32:19.6617889Z Ubuntu
+probe	Set up job	2026-11-24T07:32:19.6618594Z 26.04.1
+probe	Set up job	2026-11-24T07:32:19.6619358Z LTS
+probe	Set up job	2026-11-24T07:32:19.6620069Z ##[endgroup]
+probe	Set up job	2026-11-24T07:32:19.6620807Z ##[group]Runner Image
+probe	Set up job	2026-11-24T07:32:19.6621600Z Image: ubuntu-26.04
+probe	Set up job	2026-11-24T07:32:19.6622367Z Version: 20261116.202.1
+probe	Set up job	2026-11-24T07:32:19.6623974Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261116.202/images/ubuntu/Ubuntu2604-Readme.md
+probe	Set up job	2026-11-24T07:32:19.6626643Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261116.202
+probe	Set up job	2026-11-24T07:32:19.6628203Z ##[endgroup]
+probe	Set up job	2026-11-24T07:32:19.6629799Z ##[group]GITHUB_TOKEN Permissions
+probe	Set up job	2026-11-24T07:32:19.6632963Z Contents: read
+probe	Set up job	2026-11-24T07:32:19.6633763Z Metadata: read
+probe	Set up job	2026-11-24T07:32:19.6634559Z ##[endgroup]
+probe	Set up job	2026-11-24T07:32:19.6637878Z Secret source: Actions
+probe	Set up job	2026-11-24T07:32:19.6639262Z Cache mode: write
+probe	Set up job	2026-11-24T07:32:19.6640482Z Prepare workflow directory
+probe	Set up job	2026-11-24T07:32:19.7121670Z Prepare all required actions
+probe	Set up job	2026-11-24T07:32:19.7270019Z Complete job name: probe
+probe	Where bioRxiv's DOI lookup sends each paper	﻿2026-11-24T07:32:19.8545677Z ##[group]Run UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8547488Z [36;1mUA='Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'[0m
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8548588Z [36;1mcheck() {[0m
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8549144Z [36;1m  printf '%s  ' "$1"[0m
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8549990Z [36;1m  curl -sS -o /dev/null -A "$UA" --max-redirs 0 -w '%{http_code} %{redirect_url}\n' "$2" || true[0m
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8550912Z [36;1m  sleep 20[0m
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8551418Z [36;1m}[0m
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8552346Z [36;1mcheck 'posted 11-19 lookup ' https://www.biorxiv.org/lookup/doi/10.64898/2026.01.16.699330[0m
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8553522Z [36;1mcheck 'posted 11-22 lookup ' https://www.biorxiv.org/lookup/doi/10.1101/2025.09.04.670545[0m
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8554694Z [36;1mcheck 'posted 11-19 email link' https://www.biorxiv.org/content/10.64898/2026.01.16.699330v4[0m
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8556194Z [36;1mcheck 'posted 11-23 lookup deeprok' https://www.biorxiv.org/lookup/doi/10.64898/2026.11.21.768321[0m
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8557485Z [36;1mcheck 'posted 11-23 lookup ' https://www.biorxiv.org/lookup/doi/10.64898/2026.11.20.768221[0m
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8558700Z [36;1mcheck 'posted 11-23 lookup ' https://www.biorxiv.org/lookup/doi/10.64898/2026.11.12.766080[0m
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8903398Z shell: /usr/bin/bash -e {0}
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:19.8904277Z ##[endgroup]
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:20.4363798Z posted 11-19 lookup   301 https://www.biorxiv.org/content/10.64898/2026.01.16.699330v4
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:32:40.8180462Z posted 11-22 lookup   301 https://www.biorxiv.org/content/10.1101/2025.09.04.670545v2
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:33:00.8464367Z posted 11-19 email link  429 
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:33:21.4803043Z posted 11-23 lookup deeprok  404 
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:33:41.5105063Z posted 11-23 lookup   429 
+probe	Where bioRxiv's DOI lookup sends each paper	2026-11-24T07:34:02.2287679Z posted 11-23 lookup   404 
+probe	Newest papers on bioRxiv's Bioinformatics listing	﻿2026-11-24T07:34:22.2442002Z ##[group]Run UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:22.2442883Z [36;1mUA='Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'[0m
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:22.2443752Z [36;1mcurl -sS -A "$UA" -o page.html -w 'listing %{http_code}\n' https://www.biorxiv.org/collection/bioinformatics || true[0m
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:22.2444775Z [36;1mgrep -o 'href="/content/10\.[0-9]*/2026\.11\.[0-9.]*v[0-9]*' page.html | sort -u | tail -20 || true[0m
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:22.2467204Z shell: /usr/bin/bash -e {0}
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:22.2467602Z ##[endgroup]
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:24.6642615Z listing 200
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:24.6705208Z href="/content/10.64898/2026.11.01.763494v2
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:24.6709757Z href="/content/10.64898/2026.11.02.763657v2
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:24.6710700Z href="/content/10.64898/2026.11.12.766196v1
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:24.6721252Z href="/content/10.64898/2026.11.13.766327v2
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:24.6723128Z href="/content/10.64898/2026.11.16.767190v2
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:24.6728607Z href="/content/10.64898/2026.11.17.767465v1
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:24.6729639Z href="/content/10.64898/2026.11.18.767742v1
+probe	Newest papers on bioRxiv's Bioinformatics listing	2026-11-24T07:34:24.6730510Z href="/content/10.64898/2026.11.20.768117v1
+probe	Complete job	﻿2026-11-24T07:34:24.6823548Z Cleaning up orphan processes

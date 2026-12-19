@@ -1,0 +1,666 @@
+unittest (3.10)	UNKNOWN STEP	﻿2026-12-05T15:22:37.4784406Z Current runner version: '2.338.2'
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4866074Z ##[group]Runner Image Provisioner
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4867921Z Hosted Compute Agent
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4869233Z Version: 20261111.635
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4870377Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4871792Z Build Date: 2026-11-11T01:49:01Z
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4873326Z Worker ID: {89bb0d34-de3e-4b57-8e6a-c558388b5e14}
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4874659Z Region: eastus
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4875832Z Cloud: Azure
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4876827Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4879397Z ##[group]Operating System
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4880602Z Ubuntu
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4881533Z 26.04.1
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4882564Z LTS
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4903969Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4905270Z ##[group]Runner Image
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4906424Z Image: ubuntu-26.04
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4907576Z Version: 20261129.15.1
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4909942Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4913320Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4915224Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4917463Z ##[group]GITHUB_TOKEN Permissions
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4920333Z Contents: read
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4921652Z Metadata: read
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4922715Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4946310Z Secret source: Actions
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4947830Z Cache mode: write
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.4949434Z Prepare workflow directory
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.5617375Z Prepare all required actions
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.5679180Z Getting action download info
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.7744979Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:37.9412124Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.1632498Z Complete job name: unittest (3.10)
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2698927Z ##[group]Run actions/checkout@v7
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2700024Z with:
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2700567Z   repository: zwei-beiner/bioarxiv_feed
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2705644Z   token: ***
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2706158Z   ssh-strict: true
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2706660Z   ssh-user: git
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2707170Z   persist-credentials: true
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2707746Z   clean: true
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2708261Z   sparse-checkout-cone-mode: true
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2708872Z   fetch-depth: 1
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2709391Z   fetch-tags: false
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2709927Z   show-progress: true
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2710464Z   lfs: false
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2710968Z   submodules: false
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2711502Z   set-safe-directory: true
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2712100Z   allow-unsafe-pr-checkout: false
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.2713151Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.7278538Z Syncing repository: zwei-beiner/bioarxiv_feed
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.7314117Z ##[group]Getting Git version info
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.7317070Z Working directory is '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.7321229Z [command]/usr/bin/git version
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.7323330Z git version 2.56.1
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.7329793Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.7340569Z Temporarily overriding HOME='/home/runner/work/_temp/e2650788-7065-4ebf-beee-dd17591209fc' before making global git config changes
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.7347006Z Adding repository directory to the temporary git global config as a safe directory
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.7352453Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.7360069Z Deleting the contents of '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.7365705Z ##[group]Determining repository object format
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8563525Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8567098Z ##[group]Initializing the repository
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8582653Z [command]/usr/bin/git init /home/runner/work/bioarxiv_feed/bioarxiv_feed
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8587034Z hint: Using 'master' as the name for the initial branch. This default branch name
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8593775Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8598719Z hint: to use in all of your new repositories, which will suppress this warning,
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8602646Z hint: call:
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8604610Z hint:
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8607378Z hint: 	git config --global init.defaultBranch <name>
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8610589Z hint:
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8614431Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8619017Z hint: 'development'. The just-created branch can be renamed via this command:
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8622541Z hint:
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8625611Z hint: 	git branch -m <name>
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8628150Z hint:
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8635954Z hint: Disable this message with "git config set advice.defaultBranchName false"
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8641219Z Initialized empty Git repository in /home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8649653Z [command]/usr/bin/git remote add origin https://github.com/zwei-beiner/bioarxiv_feed
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8658011Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8662195Z ##[group]Disabling automatic garbage collection
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8665493Z [command]/usr/bin/git config --local gc.auto 0
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8675612Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8679080Z ##[group]Setting up auth
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8681544Z Removing SSH command configuration
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8684658Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8702514Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8977645Z Removing HTTP extra header
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.8990759Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.9083448Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.9460337Z Removing includeIf entries pointing to credentials config files
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.9468522Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.9511569Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.9864970Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-39acc7be-d84f-4126-bc66-4d3d3bb8ea1f.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.9917728Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path /home/runner/work/_temp/git-credentials-39acc7be-d84f-4126-bc66-4d3d3bb8ea1f.config
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.9957614Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-39acc7be-d84f-4126-bc66-4d3d3bb8ea1f.config
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:38.9998145Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-39acc7be-d84f-4126-bc66-4d3d3bb8ea1f.config
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.0040590Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-39acc7be-d84f-4126-bc66-4d3d3bb8ea1f.config
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.0083488Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.0086928Z ##[group]Fetching the repository
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.0093288Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a5da6928cecd058dba9e181d73dc037c25df162c:refs/remotes/origin/main
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2558477Z From https://github.com/zwei-beiner/bioarxiv_feed
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2561628Z  * [new ref]         a5da6928cecd058dba9e181d73dc037c25df162c -> origin/main
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2577066Z [command]/usr/bin/git branch --list --remote origin/main
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2610833Z   origin/main
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2624070Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2654414Z a5da6928cecd058dba9e181d73dc037c25df162c
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2675382Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2678584Z ##[group]Determining the checkout info
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2682005Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2691747Z [command]/usr/bin/git sparse-checkout disable
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2725446Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2760509Z ##[group]Checking out the ref
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2764557Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2840909Z Switched to a new branch 'main'
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2854774Z branch 'main' set up to track 'origin/main'.
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2861827Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2908140Z [command]/usr/bin/git log -1 --format=%H
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.2938795Z a5da6928cecd058dba9e181d73dc037c25df162c
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.3393851Z ##[group]Run actions/setup-python@v7
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.3395099Z with:
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.3396017Z   python-version: 3.10
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.3397041Z   check-latest: false
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.3407975Z   token: ***
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.3409348Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.3411050Z   update-environment: true
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.3412129Z   allow-prereleases: false
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.3413280Z   freethreaded: false
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.3414244Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.4789542Z ##[group]Installed versions
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:39.5568150Z Version 3.10 was not found in the local cache
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:40.2749440Z Version 3.10 is available for downloading
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:40.2750505Z Download from "https://github.com/actions/python-versions/releases/download/3.10.22-36876129702/python-3.10.22-linux-26.04-x64.tar.gz"
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:41.0944342Z Extract downloaded archive
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:41.1434810Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/5679efbb-25ca-4386-8b95-615d93d09431 -f /home/runner/work/_temp/d32b3f07-0e41-4d07-99ac-d8c21dc05e91
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:42.2366906Z Execute installation script
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:42.2565410Z Check if Python hostedtoolcache folder exist...
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:42.2567025Z Create Python 3.10.22 folder
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:42.2602147Z Copy Python binaries to hostedtoolcache folder
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:42.7861669Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:42.7981710Z Upgrading pip...
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:45.0062544Z Collecting pip
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:45.0279090Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:45.0544448Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 85.5 MB/s eta 0:00:00
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:45.0545485Z 
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:45.1174684Z Installing collected packages: pip
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:45.1206601Z Attempting uninstall: pip
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:45.1223549Z     Found existing installation: pip 23.0.1
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:45.2996070Z Uninstalling pip-23.0.1:
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:45.3066544Z Successfully uninstalled pip-23.0.1
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.2256244Z Successfully installed pip-26.3
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3132828Z Create complete file
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3363590Z Successfully set up CPython (3.10.22)
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3393875Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3564316Z ##[group]Run python -m pip install pypdf==7.2.0
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3564804Z [36;1mpython -m pip install pypdf==7.2.0[0m
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3608087Z shell: /usr/bin/bash -e {0}
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3608422Z env:
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3608767Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3609345Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3609917Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3610720Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3611276Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3611799Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:46.3612260Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.4052353Z Collecting pypdf==7.2.0
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.4428311Z   Downloading pypdf-7.2.0-py3-none-any.whl.metadata (7.6 kB)
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.4687725Z Collecting typing_extensions>=4.0 (from pypdf==7.2.0)
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.4743780Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.4815234Z Downloading pypdf-7.2.0-py3-none-any.whl (428 kB)
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.4965300Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.5628221Z Installing collected packages: typing_extensions, pypdf
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.8813905Z 
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.8834327Z Successfully installed pypdf-7.2.0 typing_extensions-4.16.0
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.9519931Z ##[group]Run python -m unittest -v
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.9520426Z [36;1mpython -m unittest -v[0m
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.9559020Z shell: /usr/bin/bash -e {0}
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.9559429Z env:
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.9559872Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.9560606Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.9561332Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.9561998Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.9562655Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.9563599Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:47.9564148Z ##[endgroup]
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.1484212Z test_arxiv_abstracts_are_plain_text (test_affiliations.AbstractTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.1485706Z test_markup_becomes_plain_paragraphs (test_affiliations.AbstractTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.1487162Z test_missing_abstract (test_affiliations.AbstractTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.1540852Z test_biorxiv_xml_when_crossref_has_nothing (test_affiliations.AffiliationLookupTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.1544377Z test_corresponding_author_fallback (test_affiliations.AffiliationLookupTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.1549620Z test_crossref_affiliations_plus_corresponding_author (test_affiliations.AffiliationLookupTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.1551335Z test_jats_reads_only_article_metadata (test_affiliations.AffiliationLookupTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.1554729Z test_malformed_responses_are_marked_unavailable (test_affiliations.AffiliationLookupTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.1561641Z test_only_fetches_https_biorxiv_xml (test_affiliations.AffiliationLookupTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.1602036Z test_every_paper_is_looked_up_however_long_it_takes (test_affiliations.AnnotateTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.1610918Z test_lookups_are_paced (test_affiliations.AnnotateTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.1619715Z test_only_corresponding_author_checked_after_the_run_deadline (test_affiliations.AnnotateTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.1628307Z test_survives_a_failing_lookup (test_affiliations.AnnotateTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2494606Z test_author_list_without_affiliations_is_unavailable (test_affiliations.ArxivAffiliationTests) ... invalid pdf header: b'not a'
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2496041Z EOF marker not found
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2496771Z ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2531273Z test_paper_without_an_html_version_falls_back_to_its_pdf (test_affiliations.ArxivAffiliationTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2540045Z test_paper_without_an_html_version_or_readable_pdf_is_unavailable (test_affiliations.ArxivAffiliationTests) ... invalid pdf header: b'not a'
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2541812Z EOF marker not found
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2542600Z ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2552482Z test_reads_only_the_author_list_of_the_html_version (test_affiliations.ArxivAffiliationTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2567052Z test_unclosed_markup_never_reaches_the_abstract_or_paper (test_affiliations.ArxivAffiliationTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2584187Z test_without_pypdf_there_is_no_pdf_fallback (test_affiliations.ArxivAffiliationTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2603919Z test_department_after_other_text (test_affiliations.DepartmentTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2605295Z test_department_school_and_faculty_names (test_affiliations.DepartmentTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2606644Z test_explicit_units_need_no_department_wording (test_affiliations.DepartmentTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2608053Z test_other_departments_do_not_match (test_affiliations.DepartmentTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2889601Z test_ai_methods_are_badged (test_affiliations.EmailTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2916024Z test_ai_papers_get_their_own_section_after_flagged (test_affiliations.EmailTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2934690Z test_arxiv_papers_are_flagged_for_institutions_only (test_affiliations.EmailTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2951783Z test_arxiv_papers_show_their_categories_and_link_to_arxiv (test_affiliations.EmailTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2974818Z test_each_paper_is_labelled_with_its_category (test_affiliations.EmailTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.2989460Z test_empty_digest_says_so (test_affiliations.EmailTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3006775Z test_failed_arxiv_check_is_announced (test_affiliations.EmailTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3034750Z test_flagged_papers_get_their_own_first_section (test_affiliations.EmailTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3048770Z test_matches_are_badged (test_affiliations.EmailTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3066494Z test_paper_metadata_is_escaped_in_html (test_affiliations.EmailTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3094051Z test_subject_counts_each_server (test_affiliations.EmailTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3114179Z test_unchecked_affiliations_are_flagged (test_affiliations.EmailTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3137288Z test_unchecked_biorxiv_links_get_one_line_in_the_header (test_affiliations.EmailTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3144369Z test_broad_institute_name_alone_is_not_mit (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3155480Z test_each_institution_name_matches (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3158081Z test_kempner_institute_comes_with_harvard (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3161757Z test_mit_acronym_must_be_upper_case (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3168824Z test_place_names_alone_do_not_match (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3183561Z test_similar_names_do_not_match (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3197947Z test_spelling_variants (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3201476Z test_footnote_marks_dont_hide_the_word_after_them (test_affiliations.PdfFrontMatterTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3206448Z test_keeps_affiliation_footnotes_but_not_the_paper (test_affiliations.PdfFrontMatterTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3207715Z test_stops_at_the_abstract (test_affiliations.PdfFrontMatterTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3234957Z test_duplicate_across_a_page_boundary_is_kept_once (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3245751Z test_duplicate_rows_are_kept_once (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3257950Z test_fewer_rows_than_total_fails (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3266025Z test_malformed_response_fails (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3277141Z test_more_rows_than_total_fails (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3288307Z test_reads_every_page_in_order (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3294256Z test_record_without_version_fails (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3306220Z test_repeated_page_fails (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3316870Z test_total_changing_mid_read_fails (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3321054Z test_versions_of_one_paper_are_separate_records (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3323500Z test_dna_and_rna_count_only_in_capitals (test_digest.ArxivCandidateTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3337781Z test_main_categories_in_full_and_related_by_keyword (test_digest.ArxivCandidateTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3345008Z test_metadata_only_updates_of_old_versions_are_skipped (test_digest.ArxivCandidateTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3346555Z test_sections_follow_arxiv_listings (test_digest.ArxivGroupTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3348096Z test_deleted_record (test_digest.ArxivPaperTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3349455Z test_record_becomes_a_paper (test_digest.ArxivPaperTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3351589Z test_record_without_version_fails (test_digest.ArxivPaperTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3363328Z test_a_challenge_for_every_automated_request_is_raised (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3376203Z test_a_paper_not_shown_yet_ends_at_an_empty_page_or_not_found (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3383396Z test_a_shown_paper_keeps_its_link (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3392508Z test_each_paper_waits_until_the_website_shows_it (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3402796Z test_gives_up_after_ten_rounds (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3410310Z test_one_try_cant_always_tell (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3419031Z test_papers_older_than_a_week_are_not_checked (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3430813Z test_papers_that_cant_be_checked_wait_three_days_after_posting (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3439745Z test_stops_at_once_when_challenged (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3446701Z test_stops_checking_at_the_run_deadline (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3456080Z test_unanswered_papers_are_tried_again_each_round (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3466770Z test_full_history_reads_weekly_windows (test_digest.CandidateTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3471889Z test_main_categories_in_full_and_related_by_keyword (test_digest.CandidateTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3554057Z test_a_run_that_reaches_its_limit_still_sends_what_it_has (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3619802Z test_affiliation_matches_reach_the_email (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3691170Z test_arxiv_papers_announced_since_the_last_email_count_as_new (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3773457Z test_arxiv_papers_are_emailed_once_and_recorded (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3904734Z test_arxiv_rechecks_a_week_even_on_sundays (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.3994447Z test_backfill_start_extends_monitoring (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.4054214Z test_dry_run_sends_nothing_and_keeps_state (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.4144886Z test_emails_unseen_versions_once_and_records_them (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.4213991Z test_failed_arxiv_check_still_sends_biorxiv_papers (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.4294239Z test_failed_send_records_nothing (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.4625089Z test_nothing_new_still_sends_a_no_new_papers_email (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.4694253Z test_papers_biorxiv_doesnt_show_yet_wait_for_a_later_email (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.4774180Z test_papers_posted_since_the_last_email_or_held_back_count_as_new (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.4853933Z test_papers_whose_affiliations_couldnt_be_looked_up_wait_for_the_next_run (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.4943996Z test_sunday_rescans_monitored_history_in_weekly_windows (test_digest.DailyRunTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.4945861Z test_backs_off_even_when_told_to_retry_at_once (test_digest.HttpTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.4963708Z test_can_report_where_redirects_ended (test_digest.HttpTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.4983630Z test_can_try_more_often (test_digest.HttpTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5003615Z test_does_not_retry_permanent_errors (test_digest.HttpTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5004831Z test_gives_up_after_four_attempts (test_digest.HttpTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5023578Z test_only_https_is_allowed (test_digest.HttpTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5033795Z test_oversized_response_is_rejected (test_digest.HttpTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5037129Z test_retries_transient_errors (test_digest.HttpTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5053717Z test_waits_as_long_as_a_busy_server_asks (test_digest.HttpTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5059325Z test_category_sets (test_digest.OaiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5083650Z test_empty_date_range (test_digest.OaiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5085466Z test_errors_and_malformed_responses_fail (test_digest.OaiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5097161Z test_reads_every_page (test_digest.OaiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5123759Z test_repeated_page_fails (test_digest.OaiRecordsTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5128276Z test_arxiv_rechecks_last_seven_days (test_digest.RangeStartTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5143958Z test_catches_up_after_missed_runs (test_digest.RangeStartTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5154262Z test_first_run_checks_today (test_digest.RangeStartTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5155680Z test_never_starts_before_monitoring_began (test_digest.RangeStartTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5161858Z test_sunday_rescans_all_monitored_history (test_digest.RangeStartTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5164135Z test_weekday_rechecks_last_fourteen_days (test_digest.RangeStartTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5262373Z test_other_ports_use_starttls (test_digest.SendTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5300258Z test_oversized_digest_is_not_sent (test_digest.SendTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5321321Z test_requires_a_recipient (test_digest.SendTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5422185Z test_sends_one_message_over_ssl (test_digest.SendTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5430074Z test_corrupt_history_is_not_reset (test_digest.StateTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5450853Z test_missing_file_starts_empty (test_digest.StateTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5451944Z test_round_trip_leaves_no_temporary_file (test_digest.StateTests) ... ok
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5452618Z 
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5453215Z ----------------------------------------------------------------------
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5454159Z Ran 118 tests in 0.396s
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5454534Z 
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.5454822Z OK
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.6006132Z Post job cleanup.
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.7654940Z Post job cleanup.
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.9054092Z [command]/usr/bin/git version
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.9215889Z git version 2.56.1
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.9306192Z Temporarily overriding HOME='/home/runner/work/_temp/37df6034-a67a-4f50-b561-f198850043e4' before making global git config changes
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.9333747Z Adding repository directory to the temporary git global config as a safe directory
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.9335075Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.9469835Z Removing SSH command configuration
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.9486032Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:48.9635188Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.0693738Z Removing HTTP extra header
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.0714915Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.0844714Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1468938Z Removing includeIf entries pointing to credentials config files
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1483623Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1550147Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1551734Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1558667Z includeif.gitdir:/github/workspace/.git.path
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1580055Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1613286Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1640129Z /home/runner/work/_temp/git-credentials-39acc7be-d84f-4126-bc66-4d3d3bb8ea1f.config
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1676641Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-39acc7be\-d84f\-4126\-bc66\-4d3d3bb8ea1f\.config
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1728094Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1763912Z /home/runner/work/_temp/git-credentials-39acc7be-d84f-4126-bc66-4d3d3bb8ea1f.config
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1804806Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-39acc7be\-d84f\-4126\-bc66\-4d3d3bb8ea1f\.config
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1844630Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1866705Z /github/runner_temp/git-credentials-39acc7be-d84f-4126-bc66-4d3d3bb8ea1f.config
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1894991Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-39acc7be\-d84f\-4126\-bc66\-4d3d3bb8ea1f\.config
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1963977Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.1974166Z /github/runner_temp/git-credentials-39acc7be-d84f-4126-bc66-4d3d3bb8ea1f.config
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.2016886Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-39acc7be\-d84f\-4126\-bc66\-4d3d3bb8ea1f\.config
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.2062088Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.2544625Z Removing credentials config '/home/runner/work/_temp/git-credentials-39acc7be-d84f-4126-bc66-4d3d3bb8ea1f.config'
+unittest (3.10)	UNKNOWN STEP	2026-12-05T15:22:49.2865362Z Cleaning up orphan processes
+unittest (3.12)	UNKNOWN STEP	﻿2026-12-05T15:22:37.4234759Z Current runner version: '2.338.2'
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4263060Z ##[group]Runner Image Provisioner
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4264340Z Hosted Compute Agent
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4265088Z Version: 20261111.635
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4265891Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4266813Z Build Date: 2026-11-11T01:49:01Z
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4267692Z Worker ID: {aa5a8bd8-d5aa-4a24-9e00-4c67cc0074cb}
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4268650Z Region: westus2
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4269316Z Cloud: Azure
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4269945Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4272387Z ##[group]Operating System
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4273215Z Ubuntu
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4273888Z 26.04.1
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4274588Z LTS
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4275202Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4275944Z ##[group]Runner Image
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4276708Z Image: ubuntu-26.04
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4277437Z Version: 20261129.15.1
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4279006Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4281006Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4282479Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4283999Z ##[group]GITHUB_TOKEN Permissions
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4286288Z Contents: read
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4287517Z Metadata: read
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4288286Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4290604Z Secret source: Actions
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4292116Z Cache mode: write
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4292982Z Prepare workflow directory
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4733388Z Prepare all required actions
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.4789805Z Getting action download info
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.7886254Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:37.8934106Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.1454868Z Complete job name: unittest (3.12)
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2118529Z ##[group]Run actions/checkout@v7
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2119223Z with:
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2119605Z   repository: zwei-beiner/bioarxiv_feed
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2122896Z   token: ***
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2123261Z   ssh-strict: true
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2123632Z   ssh-user: git
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2123998Z   persist-credentials: true
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2124396Z   clean: true
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2124761Z   sparse-checkout-cone-mode: true
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2125179Z   fetch-depth: 1
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2125531Z   fetch-tags: false
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2125924Z   show-progress: true
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2126492Z   lfs: false
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2126893Z   submodules: false
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2127253Z   set-safe-directory: true
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2127670Z   allow-unsafe-pr-checkout: false
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.2128292Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.5926319Z Syncing repository: zwei-beiner/bioarxiv_feed
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.5928476Z ##[group]Getting Git version info
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.5929618Z Working directory is '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6222532Z [command]/usr/bin/git version
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6282201Z git version 2.56.1
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6306318Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6313468Z Temporarily overriding HOME='/home/runner/work/_temp/79997662-eb40-43b9-8554-2182e4d535ef' before making global git config changes
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6317421Z Adding repository directory to the temporary git global config as a safe directory
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6319600Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6393948Z Deleting the contents of '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6395879Z ##[group]Determining repository object format
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6397362Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6398580Z ##[group]Initializing the repository
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6403746Z [command]/usr/bin/git init /home/runner/work/bioarxiv_feed/bioarxiv_feed
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6622612Z hint: Using 'master' as the name for the initial branch. This default branch name
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6625142Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6626904Z hint: to use in all of your new repositories, which will suppress this warning,
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6656179Z hint: call:
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6656950Z hint:
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6657864Z hint: 	git config --global init.defaultBranch <name>
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6658880Z hint:
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6659864Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6661340Z hint: 'development'. The just-created branch can be renamed via this command:
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6665577Z hint:
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6666376Z hint: 	git branch -m <name>
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6667264Z hint:
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6668319Z hint: Disable this message with "git config set advice.defaultBranchName false"
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6670209Z Initialized empty Git repository in /home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6673447Z [command]/usr/bin/git remote add origin https://github.com/zwei-beiner/bioarxiv_feed
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6748036Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6749560Z ##[group]Disabling automatic garbage collection
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6750775Z [command]/usr/bin/git config --local gc.auto 0
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6818832Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6820010Z ##[group]Setting up auth
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6820980Z Removing SSH command configuration
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6833024Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.6868775Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.9335174Z Removing HTTP extra header
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.9336802Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.9340518Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.9485193Z Removing includeIf entries pointing to credentials config files
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.9487015Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.9524366Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.9767168Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4917ede0-f391-42f3-b947-12c086726237.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.9802060Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path /home/runner/work/_temp/git-credentials-4917ede0-f391-42f3-b947-12c086726237.config
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.9830954Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4917ede0-f391-42f3-b947-12c086726237.config
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:38.9863330Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4917ede0-f391-42f3-b947-12c086726237.config
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.1176028Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4917ede0-f391-42f3-b947-12c086726237.config
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.1183653Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.1185415Z ##[group]Fetching the repository
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.1189246Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a5da6928cecd058dba9e181d73dc037c25df162c:refs/remotes/origin/main
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6233966Z From https://github.com/zwei-beiner/bioarxiv_feed
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6237301Z  * [new ref]         a5da6928cecd058dba9e181d73dc037c25df162c -> origin/main
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6240154Z [command]/usr/bin/git branch --list --remote origin/main
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6253482Z   origin/main
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6262744Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6285680Z a5da6928cecd058dba9e181d73dc037c25df162c
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6288839Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6289829Z ##[group]Determining the checkout info
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6290734Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6293244Z [command]/usr/bin/git sparse-checkout disable
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6338992Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6368119Z ##[group]Checking out the ref
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6371139Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6432853Z Switched to a new branch 'main'
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6438197Z branch 'main' set up to track 'origin/main'.
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6443584Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6482701Z [command]/usr/bin/git log -1 --format=%H
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6508130Z a5da6928cecd058dba9e181d73dc037c25df162c
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6753782Z ##[group]Run actions/setup-python@v7
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6754070Z with:
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6754283Z   python-version: 3.12
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6754515Z   check-latest: false
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6756562Z   token: ***
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6756872Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6757241Z   update-environment: true
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6757496Z   allow-prereleases: false
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6757733Z   freethreaded: false
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.6757951Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.7704712Z ##[group]Installed versions
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.7787486Z Successfully set up CPython (3.12.16)
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.7788500Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.8087037Z ##[group]Run python -m pip install pypdf==7.2.0
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.8087646Z [36;1mpython -m pip install pypdf==7.2.0[0m
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.8143682Z shell: /usr/bin/bash -e {0}
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.8144131Z env:
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.8144549Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.8145193Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.8145831Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.8146407Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.8146967Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.8147604Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:39.8148095Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:40.9515835Z Collecting pypdf==7.2.0
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:40.9885393Z   Downloading pypdf-7.2.0-py3-none-any.whl.metadata (7.6 kB)
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:40.9996268Z Downloading pypdf-7.2.0-py3-none-any.whl (428 kB)
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:41.0707026Z Installing collected packages: pypdf
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:41.3244966Z Successfully installed pypdf-7.2.0
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:41.3691006Z ##[group]Run python -m unittest -v
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:41.3691297Z [36;1mpython -m unittest -v[0m
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:41.3722680Z shell: /usr/bin/bash -e {0}
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:41.3722884Z env:
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:41.3723107Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:41.3723452Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:41.3723790Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:41.3724080Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:41.3724371Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:41.3724672Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:41.3724929Z ##[endgroup]
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.2014489Z test_arxiv_abstracts_are_plain_text (test_affiliations.AbstractTests.test_arxiv_abstracts_are_plain_text) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.2015896Z test_markup_becomes_plain_paragraphs (test_affiliations.AbstractTests.test_markup_becomes_plain_paragraphs) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.2017469Z test_missing_abstract (test_affiliations.AbstractTests.test_missing_abstract) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.2048540Z test_biorxiv_xml_when_crossref_has_nothing (test_affiliations.AffiliationLookupTests.test_biorxiv_xml_when_crossref_has_nothing) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.2049963Z test_corresponding_author_fallback (test_affiliations.AffiliationLookupTests.test_corresponding_author_fallback) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.2054458Z test_crossref_affiliations_plus_corresponding_author (test_affiliations.AffiliationLookupTests.test_crossref_affiliations_plus_corresponding_author) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.2056075Z test_jats_reads_only_article_metadata (test_affiliations.AffiliationLookupTests.test_jats_reads_only_article_metadata) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.2057732Z test_malformed_responses_are_marked_unavailable (test_affiliations.AffiliationLookupTests.test_malformed_responses_are_marked_unavailable) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.2060714Z test_only_fetches_https_biorxiv_xml (test_affiliations.AffiliationLookupTests.test_only_fetches_https_biorxiv_xml) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.2099297Z test_every_paper_is_looked_up_however_long_it_takes (test_affiliations.AnnotateTests.test_every_paper_is_looked_up_however_long_it_takes) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.2104631Z test_lookups_are_paced (test_affiliations.AnnotateTests.test_lookups_are_paced) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.2109708Z test_only_corresponding_author_checked_after_the_run_deadline (test_affiliations.AnnotateTests.test_only_corresponding_author_checked_after_the_run_deadline) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.2122995Z test_survives_a_failing_lookup (test_affiliations.AnnotateTests.test_survives_a_failing_lookup) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3325444Z test_author_list_without_affiliations_is_unavailable (test_affiliations.ArxivAffiliationTests.test_author_list_without_affiliations_is_unavailable) ... invalid pdf header: b'not a'
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3326886Z EOF marker not found
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3327447Z ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3348822Z test_paper_without_an_html_version_falls_back_to_its_pdf (test_affiliations.ArxivAffiliationTests.test_paper_without_an_html_version_falls_back_to_its_pdf) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3352869Z test_paper_without_an_html_version_or_readable_pdf_is_unavailable (test_affiliations.ArxivAffiliationTests.test_paper_without_an_html_version_or_readable_pdf_is_unavailable) ... invalid pdf header: b'not a'
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3354267Z EOF marker not found
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3354726Z ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3362202Z test_reads_only_the_author_list_of_the_html_version (test_affiliations.ArxivAffiliationTests.test_reads_only_the_author_list_of_the_html_version) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3368574Z test_unclosed_markup_never_reaches_the_abstract_or_paper (test_affiliations.ArxivAffiliationTests.test_unclosed_markup_never_reaches_the_abstract_or_paper) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3371991Z test_without_pypdf_there_is_no_pdf_fallback (test_affiliations.ArxivAffiliationTests.test_without_pypdf_there_is_no_pdf_fallback) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3373483Z test_department_after_other_text (test_affiliations.DepartmentTests.test_department_after_other_text) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3375032Z test_department_school_and_faculty_names (test_affiliations.DepartmentTests.test_department_school_and_faculty_names) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3392866Z test_explicit_units_need_no_department_wording (test_affiliations.DepartmentTests.test_explicit_units_need_no_department_wording) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3398586Z test_other_departments_do_not_match (test_affiliations.DepartmentTests.test_other_departments_do_not_match) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3794290Z test_ai_methods_are_badged (test_affiliations.EmailTests.test_ai_methods_are_badged) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3824249Z test_ai_papers_get_their_own_section_after_flagged (test_affiliations.EmailTests.test_ai_papers_get_their_own_section_after_flagged) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3852685Z test_arxiv_papers_are_flagged_for_institutions_only (test_affiliations.EmailTests.test_arxiv_papers_are_flagged_for_institutions_only) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3872805Z test_arxiv_papers_show_their_categories_and_link_to_arxiv (test_affiliations.EmailTests.test_arxiv_papers_show_their_categories_and_link_to_arxiv) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3880283Z test_each_paper_is_labelled_with_its_category (test_affiliations.EmailTests.test_each_paper_is_labelled_with_its_category) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3902507Z test_empty_digest_says_so (test_affiliations.EmailTests.test_empty_digest_says_so) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3914670Z test_failed_arxiv_check_is_announced (test_affiliations.EmailTests.test_failed_arxiv_check_is_announced) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3933105Z test_flagged_papers_get_their_own_first_section (test_affiliations.EmailTests.test_flagged_papers_get_their_own_first_section) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3946118Z test_matches_are_badged (test_affiliations.EmailTests.test_matches_are_badged) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3958728Z test_paper_metadata_is_escaped_in_html (test_affiliations.EmailTests.test_paper_metadata_is_escaped_in_html) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3981932Z test_subject_counts_each_server (test_affiliations.EmailTests.test_subject_counts_each_server) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.3996046Z test_unchecked_affiliations_are_flagged (test_affiliations.EmailTests.test_unchecked_affiliations_are_flagged) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4012145Z test_unchecked_biorxiv_links_get_one_line_in_the_header (test_affiliations.EmailTests.test_unchecked_biorxiv_links_get_one_line_in_the_header) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4015685Z test_broad_institute_name_alone_is_not_mit (test_affiliations.InstitutionTests.test_broad_institute_name_alone_is_not_mit) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4022249Z test_each_institution_name_matches (test_affiliations.InstitutionTests.test_each_institution_name_matches) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4023687Z test_kempner_institute_comes_with_harvard (test_affiliations.InstitutionTests.test_kempner_institute_comes_with_harvard) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4025197Z test_mit_acronym_must_be_upper_case (test_affiliations.InstitutionTests.test_mit_acronym_must_be_upper_case) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4028796Z test_place_names_alone_do_not_match (test_affiliations.InstitutionTests.test_place_names_alone_do_not_match) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4038515Z test_similar_names_do_not_match (test_affiliations.InstitutionTests.test_similar_names_do_not_match) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4062527Z test_spelling_variants (test_affiliations.InstitutionTests.test_spelling_variants) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4070643Z test_footnote_marks_dont_hide_the_word_after_them (test_affiliations.PdfFrontMatterTests.test_footnote_marks_dont_hide_the_word_after_them) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4072442Z test_keeps_affiliation_footnotes_but_not_the_paper (test_affiliations.PdfFrontMatterTests.test_keeps_affiliation_footnotes_but_not_the_paper) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4073759Z test_stops_at_the_abstract (test_affiliations.PdfFrontMatterTests.test_stops_at_the_abstract) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4075333Z test_duplicate_across_a_page_boundary_is_kept_once (test_digest.ApiRecordsTests.test_duplicate_across_a_page_boundary_is_kept_once) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4076581Z test_duplicate_rows_are_kept_once (test_digest.ApiRecordsTests.test_duplicate_rows_are_kept_once) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4080700Z test_fewer_rows_than_total_fails (test_digest.ApiRecordsTests.test_fewer_rows_than_total_fails) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4084784Z test_malformed_response_fails (test_digest.ApiRecordsTests.test_malformed_response_fails) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4090880Z test_more_rows_than_total_fails (test_digest.ApiRecordsTests.test_more_rows_than_total_fails) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4097658Z test_reads_every_page_in_order (test_digest.ApiRecordsTests.test_reads_every_page_in_order) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4100070Z test_record_without_version_fails (test_digest.ApiRecordsTests.test_record_without_version_fails) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4113797Z test_repeated_page_fails (test_digest.ApiRecordsTests.test_repeated_page_fails) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4120161Z test_total_changing_mid_read_fails (test_digest.ApiRecordsTests.test_total_changing_mid_read_fails) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4122364Z test_versions_of_one_paper_are_separate_records (test_digest.ApiRecordsTests.test_versions_of_one_paper_are_separate_records) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4123694Z test_dna_and_rna_count_only_in_capitals (test_digest.ArxivCandidateTests.test_dna_and_rna_count_only_in_capitals) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4132264Z test_main_categories_in_full_and_related_by_keyword (test_digest.ArxivCandidateTests.test_main_categories_in_full_and_related_by_keyword) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4136110Z test_metadata_only_updates_of_old_versions_are_skipped (test_digest.ArxivCandidateTests.test_metadata_only_updates_of_old_versions_are_skipped) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4137303Z test_sections_follow_arxiv_listings (test_digest.ArxivGroupTests.test_sections_follow_arxiv_listings) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4152597Z test_deleted_record (test_digest.ArxivPaperTests.test_deleted_record) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4153564Z test_record_becomes_a_paper (test_digest.ArxivPaperTests.test_record_becomes_a_paper) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4154800Z test_record_without_version_fails (test_digest.ArxivPaperTests.test_record_without_version_fails) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4156179Z test_a_challenge_for_every_automated_request_is_raised (test_digest.BiorxivWebsiteTests.test_a_challenge_for_every_automated_request_is_raised) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4157743Z test_a_paper_not_shown_yet_ends_at_an_empty_page_or_not_found (test_digest.BiorxivWebsiteTests.test_a_paper_not_shown_yet_ends_at_an_empty_page_or_not_found) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4159146Z test_a_shown_paper_keeps_its_link (test_digest.BiorxivWebsiteTests.test_a_shown_paper_keeps_its_link) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4160465Z test_each_paper_waits_until_the_website_shows_it (test_digest.BiorxivWebsiteTests.test_each_paper_waits_until_the_website_shows_it) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4163497Z test_gives_up_after_ten_rounds (test_digest.BiorxivWebsiteTests.test_gives_up_after_ten_rounds) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4166681Z test_one_try_cant_always_tell (test_digest.BiorxivWebsiteTests.test_one_try_cant_always_tell) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4172436Z test_papers_older_than_a_week_are_not_checked (test_digest.BiorxivWebsiteTests.test_papers_older_than_a_week_are_not_checked) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4179318Z test_papers_that_cant_be_checked_wait_three_days_after_posting (test_digest.BiorxivWebsiteTests.test_papers_that_cant_be_checked_wait_three_days_after_posting) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4183921Z test_stops_at_once_when_challenged (test_digest.BiorxivWebsiteTests.test_stops_at_once_when_challenged) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4186690Z test_stops_checking_at_the_run_deadline (test_digest.BiorxivWebsiteTests.test_stops_checking_at_the_run_deadline) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4203297Z test_unanswered_papers_are_tried_again_each_round (test_digest.BiorxivWebsiteTests.test_unanswered_papers_are_tried_again_each_round) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4213294Z test_full_history_reads_weekly_windows (test_digest.CandidateTests.test_full_history_reads_weekly_windows) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4214705Z test_main_categories_in_full_and_related_by_keyword (test_digest.CandidateTests.test_main_categories_in_full_and_related_by_keyword) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4236882Z test_a_run_that_reaches_its_limit_still_sends_what_it_has (test_digest.DailyRunTests.test_a_run_that_reaches_its_limit_still_sends_what_it_has) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4264321Z test_affiliation_matches_reach_the_email (test_digest.DailyRunTests.test_affiliation_matches_reach_the_email) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4294575Z test_arxiv_papers_announced_since_the_last_email_count_as_new (test_digest.DailyRunTests.test_arxiv_papers_announced_since_the_last_email_count_as_new) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4326524Z test_arxiv_papers_are_emailed_once_and_recorded (test_digest.DailyRunTests.test_arxiv_papers_are_emailed_once_and_recorded) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4524695Z test_arxiv_rechecks_a_week_even_on_sundays (test_digest.DailyRunTests.test_arxiv_rechecks_a_week_even_on_sundays) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4551326Z test_backfill_start_extends_monitoring (test_digest.DailyRunTests.test_backfill_start_extends_monitoring) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4575646Z test_dry_run_sends_nothing_and_keeps_state (test_digest.DailyRunTests.test_dry_run_sends_nothing_and_keeps_state) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4606786Z test_emails_unseen_versions_once_and_records_them (test_digest.DailyRunTests.test_emails_unseen_versions_once_and_records_them) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4637252Z test_failed_arxiv_check_still_sends_biorxiv_papers (test_digest.DailyRunTests.test_failed_arxiv_check_still_sends_biorxiv_papers) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4660186Z test_failed_send_records_nothing (test_digest.DailyRunTests.test_failed_send_records_nothing) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4685868Z test_nothing_new_still_sends_a_no_new_papers_email (test_digest.DailyRunTests.test_nothing_new_still_sends_a_no_new_papers_email) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4743320Z test_papers_biorxiv_doesnt_show_yet_wait_for_a_later_email (test_digest.DailyRunTests.test_papers_biorxiv_doesnt_show_yet_wait_for_a_later_email) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4776790Z test_papers_posted_since_the_last_email_or_held_back_count_as_new (test_digest.DailyRunTests.test_papers_posted_since_the_last_email_or_held_back_count_as_new) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4814862Z test_papers_whose_affiliations_couldnt_be_looked_up_wait_for_the_next_run (test_digest.DailyRunTests.test_papers_whose_affiliations_couldnt_be_looked_up_wait_for_the_next_run) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4839772Z test_sunday_rescans_monitored_history_in_weekly_windows (test_digest.DailyRunTests.test_sunday_rescans_monitored_history_in_weekly_windows) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4846385Z test_backs_off_even_when_told_to_retry_at_once (test_digest.HttpTests.test_backs_off_even_when_told_to_retry_at_once) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4848966Z test_can_report_where_redirects_ended (test_digest.HttpTests.test_can_report_where_redirects_ended) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4854802Z test_can_try_more_often (test_digest.HttpTests.test_can_try_more_often) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4859742Z test_does_not_retry_permanent_errors (test_digest.HttpTests.test_does_not_retry_permanent_errors) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4864265Z test_gives_up_after_four_attempts (test_digest.HttpTests.test_gives_up_after_four_attempts) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4866726Z test_only_https_is_allowed (test_digest.HttpTests.test_only_https_is_allowed) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4871104Z test_oversized_response_is_rejected (test_digest.HttpTests.test_oversized_response_is_rejected) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4875658Z test_retries_transient_errors (test_digest.HttpTests.test_retries_transient_errors) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4879707Z test_waits_as_long_as_a_busy_server_asks (test_digest.HttpTests.test_waits_as_long_as_a_busy_server_asks) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4880973Z test_category_sets (test_digest.OaiRecordsTests.test_category_sets) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4884881Z test_empty_date_range (test_digest.OaiRecordsTests.test_empty_date_range) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4896042Z test_errors_and_malformed_responses_fail (test_digest.OaiRecordsTests.test_errors_and_malformed_responses_fail) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4902712Z test_reads_every_page (test_digest.OaiRecordsTests.test_reads_every_page) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4906925Z test_repeated_page_fails (test_digest.OaiRecordsTests.test_repeated_page_fails) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4908008Z test_arxiv_rechecks_last_seven_days (test_digest.RangeStartTests.test_arxiv_rechecks_last_seven_days) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4909216Z test_catches_up_after_missed_runs (test_digest.RangeStartTests.test_catches_up_after_missed_runs) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4910267Z test_first_run_checks_today (test_digest.RangeStartTests.test_first_run_checks_today) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4911401Z test_never_starts_before_monitoring_began (test_digest.RangeStartTests.test_never_starts_before_monitoring_began) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4913126Z test_sunday_rescans_all_monitored_history (test_digest.RangeStartTests.test_sunday_rescans_all_monitored_history) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4914345Z test_weekday_rechecks_last_fourteen_days (test_digest.RangeStartTests.test_weekday_rechecks_last_fourteen_days) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.4995891Z test_other_ports_use_starttls (test_digest.SendTests.test_other_ports_use_starttls) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.5031450Z test_oversized_digest_is_not_sent (test_digest.SendTests.test_oversized_digest_is_not_sent) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.5046409Z test_requires_a_recipient (test_digest.SendTests.test_requires_a_recipient) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.5110924Z test_sends_one_message_over_ssl (test_digest.SendTests.test_sends_one_message_over_ssl) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.5114721Z test_corrupt_history_is_not_reset (test_digest.StateTests.test_corrupt_history_is_not_reset) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.5116786Z test_missing_file_starts_empty (test_digest.StateTests.test_missing_file_starts_empty) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.5120690Z test_round_trip_leaves_no_temporary_file (test_digest.StateTests.test_round_trip_leaves_no_temporary_file) ... ok
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.5121476Z 
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.5122022Z ----------------------------------------------------------------------
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.5122638Z Ran 118 tests in 0.311s
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.5122937Z 
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.5123166Z OK
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.5464989Z Post job cleanup.
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.6661301Z Post job cleanup.
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.7486752Z [command]/usr/bin/git version
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.7550257Z git version 2.56.1
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.7611170Z Temporarily overriding HOME='/home/runner/work/_temp/f571da3d-0288-405d-8a02-b64fa56e4b30' before making global git config changes
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.7626383Z Adding repository directory to the temporary git global config as a safe directory
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.7654694Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.7682534Z Removing SSH command configuration
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.7701693Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.7713854Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8092925Z Removing HTTP extra header
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8103790Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8162852Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8592659Z Removing includeIf entries pointing to credentials config files
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8608574Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8635093Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8636022Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8642581Z includeif.gitdir:/github/workspace/.git.path
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8643212Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8702721Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8720075Z /home/runner/work/_temp/git-credentials-4917ede0-f391-42f3-b947-12c086726237.config
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8775755Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-4917ede0\-f391\-42f3\-b947\-12c086726237\.config
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8820462Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8830277Z /home/runner/work/_temp/git-credentials-4917ede0-f391-42f3-b947-12c086726237.config
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8832765Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-4917ede0\-f391\-42f3\-b947\-12c086726237\.config
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8888446Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8903744Z /github/runner_temp/git-credentials-4917ede0-f391-42f3-b947-12c086726237.config
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.8963766Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-4917ede0\-f391\-42f3\-b947\-12c086726237\.config
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.9017764Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.9025098Z /github/runner_temp/git-credentials-4917ede0-f391-42f3-b947-12c086726237.config
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.9030268Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-4917ede0\-f391\-42f3\-b947\-12c086726237\.config
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.9048666Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.9424920Z Removing credentials config '/home/runner/work/_temp/git-credentials-4917ede0-f391-42f3-b947-12c086726237.config'
+unittest (3.12)	UNKNOWN STEP	2026-12-05T15:22:43.9581171Z Cleaning up orphan processes

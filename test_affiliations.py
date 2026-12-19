@@ -308,15 +308,15 @@ class ArxivAffiliationTests(unittest.TestCase):
 
     def test_byline_leaves_out_labels_notes_and_contact_details(self):
         # As in arXiv 2612.08387 and 2612.08616, December 2026.
-        page = b"""<div class="ltx_authors"><span class="ltx_creator ltx_role_author"><span class="ltx_personname">Z. Liu
+        page = b"""<div class="ltx_authors"><span class="ltx_creator ltx_role_author"><span class="ltx_personname">A. Author
           <span class="ltx_note ltx_role_thanks"><sup class="ltx_note_mark">\xe2\x80\xa0</sup>thanks: Correspondence</span>
           </span><span class="ltx_author_notes"><span class="ltx_contact ltx_role_affiliation"><span
           class="ltx_contact_name">Affiliation: </span><span class="ltx_text">Texas Therapeutics Institute, Houston, TX,
-          USA<sup class="ltx_sup">*</sup>Corresponding author: <span class="ltx_text">liu@uth.edu</span></span></span>
-          <span class="ltx_contact ltx_role_email"><span class="ltx_contact_name">Email: </span>liu@uth.edu</span>
+          USA<sup class="ltx_sup">*</sup>Corresponding author: <span class="ltx_text">author@example.org</span></span></span>
+          <span class="ltx_contact ltx_role_email"><span class="ltx_contact_name">Email: </span>author@example.org</span>
           </span></span></div>"""
         self.lookup(page)
-        self.assertEqual(self.byline, {"authors": [("Z. Liu", ["Texas Therapeutics Institute, Houston, TX, USA"])]})
+        self.assertEqual(self.byline, {"authors": [("A. Author", ["Texas Therapeutics Institute, Houston, TX, USA"])]})
 
     def test_unclosed_markup_never_reaches_the_abstract_or_paper(self):
         unclosed = ARXIV_HTML.replace(b"Google DeepMind</span></span>", b"Google DeepMind")
@@ -332,7 +332,7 @@ class ArxivAffiliationTests(unittest.TestCase):
     @unittest.skipUnless(HAVE_PYPDF, "reading PDFs needs pypdf")
     def test_paper_without_an_html_version_falls_back_to_its_pdf(self):
         # As for arXiv 2612.06250 on 4 December 2026, written in Word: no HTML version, affiliations in the PDF.
-        pdf = tiny_pdf("A conservative scheme for the Nernst-Planck-Poisson equations", "Zakharov A.V.1,2",
+        pdf = tiny_pdf("A sample numerical scheme", "Doe J.1,2",
                        "1Department of Mathematics, University of Oxford, UK", "2Kazan state medical university",
                        "Abstract. We compare with a method from Stanford University.")
         self.assertEqual(self.lookup(HTTPError(ARXIV_HTML_URL, 404, "not found", {}, None), pdf),

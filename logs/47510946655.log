@@ -1,0 +1,660 @@
+unittest (3.12)	Set up job	﻿2026-12-05T10:45:04.2147757Z Current runner version: '2.338.2'
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2186638Z ##[group]Runner Image Provisioner
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2188382Z Hosted Compute Agent
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2189354Z Version: 20261111.635
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2190419Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2191768Z Build Date: 2026-11-11T01:49:01Z
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2192913Z Worker ID: {ccb62075-c3dc-4c4f-ab19-d31d361fe5a0}
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2194240Z Region: westus
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2195160Z Cloud: Azure
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2196033Z ##[endgroup]
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2198705Z ##[group]Operating System
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2199766Z Ubuntu
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2200814Z 26.04.1
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2201710Z LTS
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2202644Z ##[endgroup]
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2203738Z ##[group]Runner Image
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2204806Z Image: ubuntu-26.04
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2205847Z Version: 20261129.15.1
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2208074Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2211315Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2213104Z ##[endgroup]
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2215222Z ##[group]GITHUB_TOKEN Permissions
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2218163Z Contents: read
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2219793Z Metadata: read
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2221131Z ##[endgroup]
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2224839Z Secret source: Actions
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2226557Z Cache mode: write
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2228430Z Prepare workflow directory
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2815721Z Prepare all required actions
+unittest (3.12)	Set up job	2026-12-05T10:45:04.2891457Z Getting action download info
+unittest (3.12)	Set up job	2026-12-05T10:45:04.6608959Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+unittest (3.12)	Set up job	2026-12-05T10:45:04.7576654Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+unittest (3.12)	Set up job	2026-12-05T10:45:04.9333791Z Complete job name: unittest (3.12)
+unittest (3.12)	Checkout repository	﻿2026-12-05T10:45:05.0195049Z ##[group]Run actions/checkout@v7
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0195986Z with:
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0196463Z   repository: zwei-beiner/bioarxiv_feed
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0200401Z   token: ***
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0200855Z   ssh-strict: true
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0201302Z   ssh-user: git
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0201757Z   persist-credentials: true
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0202255Z   clean: true
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0202703Z   sparse-checkout-cone-mode: true
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0203222Z   fetch-depth: 1
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0203650Z   fetch-tags: false
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0204094Z   show-progress: true
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0204550Z   lfs: false
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0204969Z   submodules: false
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0205422Z   set-safe-directory: true
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0205937Z   allow-unsafe-pr-checkout: false
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.0206710Z ##[endgroup]
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3036269Z Syncing repository: zwei-beiner/bioarxiv_feed
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3039664Z ##[group]Getting Git version info
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3048402Z Working directory is '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3050746Z [command]/usr/bin/git version
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3051742Z git version 2.56.1
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3089048Z ##[endgroup]
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3119500Z Temporarily overriding HOME='/home/runner/work/_temp/09e2089a-2988-4d49-b681-b59a641d15da' before making global git config changes
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3146473Z Adding repository directory to the temporary git global config as a safe directory
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3149175Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3228071Z Deleting the contents of '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3230527Z ##[group]Determining repository object format
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3232456Z ##[endgroup]
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3233819Z ##[group]Initializing the repository
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3235275Z [command]/usr/bin/git init /home/runner/work/bioarxiv_feed/bioarxiv_feed
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3356441Z hint: Using 'master' as the name for the initial branch. This default branch name
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3370233Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3372734Z hint: to use in all of your new repositories, which will suppress this warning,
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3374158Z hint: call:
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3374979Z hint:
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3376418Z hint: 	git config --global init.defaultBranch <name>
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3377922Z hint:
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3379503Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3381206Z hint: 'development'. The just-created branch can be renamed via this command:
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3430296Z hint:
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3431315Z hint: 	git branch -m <name>
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3432294Z hint:
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3433522Z hint: Disable this message with "git config set advice.defaultBranchName false"
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3435563Z Initialized empty Git repository in /home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3439195Z [command]/usr/bin/git remote add origin https://github.com/zwei-beiner/bioarxiv_feed
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3515716Z ##[endgroup]
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3517357Z ##[group]Disabling automatic garbage collection
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.3521611Z [command]/usr/bin/git config --local gc.auto 0
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.4861508Z ##[endgroup]
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.4883768Z ##[group]Setting up auth
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.4885029Z Removing SSH command configuration
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.4889369Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.4894927Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.4900898Z Removing HTTP extra header
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.4902636Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.4910508Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.5141878Z Removing includeIf entries pointing to credentials config files
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.5146516Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.5198124Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.5519556Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-653ddbab-b798-4c6f-85bf-4594942f29e7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.5566086Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path /home/runner/work/_temp/git-credentials-653ddbab-b798-4c6f-85bf-4594942f29e7.config
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.5618389Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-653ddbab-b798-4c6f-85bf-4594942f29e7.config
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.5661835Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-653ddbab-b798-4c6f-85bf-4594942f29e7.config
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.5698308Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-653ddbab-b798-4c6f-85bf-4594942f29e7.config
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.5751667Z ##[endgroup]
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.5753156Z ##[group]Fetching the repository
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.5755965Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +df6754cc9417b9a49583c0aade396b264fd5eb6c:refs/remotes/origin/main
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9353830Z From https://github.com/zwei-beiner/bioarxiv_feed
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9366847Z  * [new ref]         df6754cc9417b9a49583c0aade396b264fd5eb6c -> origin/main
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9371262Z [command]/usr/bin/git branch --list --remote origin/main
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9412052Z   origin/main
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9416284Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9468118Z df6754cc9417b9a49583c0aade396b264fd5eb6c
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9473382Z ##[endgroup]
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9475770Z ##[group]Determining the checkout info
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9478780Z ##[endgroup]
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9480788Z [command]/usr/bin/git sparse-checkout disable
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9539297Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9576126Z ##[group]Checking out the ref
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9579617Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9663071Z Switched to a new branch 'main'
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9669899Z branch 'main' set up to track 'origin/main'.
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9681273Z ##[endgroup]
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9732957Z [command]/usr/bin/git log -1 --format=%H
+unittest (3.12)	Checkout repository	2026-12-05T10:45:05.9761738Z df6754cc9417b9a49583c0aade396b264fd5eb6c
+unittest (3.12)	Set up Python	﻿2026-12-05T10:45:06.0197829Z ##[group]Run actions/setup-python@v7
+unittest (3.12)	Set up Python	2026-12-05T10:45:06.0199159Z with:
+unittest (3.12)	Set up Python	2026-12-05T10:45:06.0200056Z   python-version: 3.12
+unittest (3.12)	Set up Python	2026-12-05T10:45:06.0201095Z   check-latest: false
+unittest (3.12)	Set up Python	2026-12-05T10:45:06.0210967Z   token: ***
+unittest (3.12)	Set up Python	2026-12-05T10:45:06.0212390Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+unittest (3.12)	Set up Python	2026-12-05T10:45:06.0214183Z   update-environment: true
+unittest (3.12)	Set up Python	2026-12-05T10:45:06.0215308Z   allow-prereleases: false
+unittest (3.12)	Set up Python	2026-12-05T10:45:06.0216402Z   freethreaded: false
+unittest (3.12)	Set up Python	2026-12-05T10:45:06.0217502Z ##[endgroup]
+unittest (3.12)	Set up Python	2026-12-05T10:45:06.1639567Z ##[group]Installed versions
+unittest (3.12)	Set up Python	2026-12-05T10:45:06.1738679Z Successfully set up CPython (3.12.16)
+unittest (3.12)	Set up Python	2026-12-05T10:45:06.1742253Z ##[endgroup]
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	﻿2026-12-05T10:45:06.2182028Z ##[group]Run python -m pip install pypdf==7.2.0
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:06.2184886Z [36;1mpython -m pip install pypdf==7.2.0[0m
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:06.2255127Z shell: /usr/bin/bash -e {0}
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:06.2256847Z env:
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:06.2258770Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:06.2261713Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:06.2264599Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:06.2267333Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:06.2270078Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:06.2272838Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:06.2275177Z ##[endgroup]
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:07.0340285Z Collecting pypdf==7.2.0
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:07.0566263Z   Downloading pypdf-7.2.0-py3-none-any.whl.metadata (7.6 kB)
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:07.0664268Z Downloading pypdf-7.2.0-py3-none-any.whl (428 kB)
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:07.1407733Z Installing collected packages: pypdf
+unittest (3.12)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:07.5394243Z Successfully installed pypdf-7.2.0
+unittest (3.12)	Run the offline tests	﻿2026-12-05T10:45:07.6113193Z ##[group]Run python -m unittest -v
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:07.6113652Z [36;1mpython -m unittest -v[0m
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:07.6148974Z shell: /usr/bin/bash -e {0}
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:07.6149295Z env:
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:07.6149615Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:07.6150127Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:07.6150621Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:07.6151066Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:07.6151509Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:07.6151951Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:07.6152355Z ##[endgroup]
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.0948882Z test_arxiv_abstracts_are_plain_text (test_affiliations.AbstractTests.test_arxiv_abstracts_are_plain_text) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.0968552Z test_markup_becomes_plain_paragraphs (test_affiliations.AbstractTests.test_markup_becomes_plain_paragraphs) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.0970817Z test_missing_abstract (test_affiliations.AbstractTests.test_missing_abstract) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.1003259Z test_biorxiv_xml_when_crossref_has_nothing (test_affiliations.AffiliationLookupTests.test_biorxiv_xml_when_crossref_has_nothing) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.1005919Z test_corresponding_author_fallback (test_affiliations.AffiliationLookupTests.test_corresponding_author_fallback) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.1018724Z test_crossref_affiliations_plus_corresponding_author (test_affiliations.AffiliationLookupTests.test_crossref_affiliations_plus_corresponding_author) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.1020897Z test_jats_reads_only_article_metadata (test_affiliations.AffiliationLookupTests.test_jats_reads_only_article_metadata) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.1023208Z test_malformed_responses_are_marked_unavailable (test_affiliations.AffiliationLookupTests.test_malformed_responses_are_marked_unavailable) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.1025444Z test_only_fetches_https_biorxiv_xml (test_affiliations.AffiliationLookupTests.test_only_fetches_https_biorxiv_xml) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.1072927Z test_every_paper_is_looked_up_however_long_it_takes (test_affiliations.AnnotateTests.test_every_paper_is_looked_up_however_long_it_takes) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.1080680Z test_lookups_are_paced (test_affiliations.AnnotateTests.test_lookups_are_paced) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.1088498Z test_only_corresponding_author_checked_after_the_run_deadline (test_affiliations.AnnotateTests.test_only_corresponding_author_checked_after_the_run_deadline) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.1095966Z test_survives_a_failing_lookup (test_affiliations.AnnotateTests.test_survives_a_failing_lookup) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4189946Z test_author_list_without_affiliations_is_unavailable (test_affiliations.ArxivAffiliationTests.test_author_list_without_affiliations_is_unavailable) ... invalid pdf header: b'not a'
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4192391Z EOF marker not found
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4193285Z ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4223739Z test_paper_without_an_html_version_falls_back_to_its_pdf (test_affiliations.ArxivAffiliationTests.test_paper_without_an_html_version_falls_back_to_its_pdf) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4248682Z test_paper_without_an_html_version_or_readable_pdf_is_unavailable (test_affiliations.ArxivAffiliationTests.test_paper_without_an_html_version_or_readable_pdf_is_unavailable) ... invalid pdf header: b'not a'
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4268510Z EOF marker not found
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4287499Z ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4288608Z test_reads_only_the_author_list_of_the_html_version (test_affiliations.ArxivAffiliationTests.test_reads_only_the_author_list_of_the_html_version) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4290689Z test_unclosed_markup_never_reaches_the_abstract_or_paper (test_affiliations.ArxivAffiliationTests.test_unclosed_markup_never_reaches_the_abstract_or_paper) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4292695Z test_without_pypdf_there_is_no_pdf_fallback (test_affiliations.ArxivAffiliationTests.test_without_pypdf_there_is_no_pdf_fallback) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4295029Z test_department_after_other_text (test_affiliations.DepartmentTests.test_department_after_other_text) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4296456Z test_department_school_and_faculty_names (test_affiliations.DepartmentTests.test_department_school_and_faculty_names) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4897344Z test_explicit_units_need_no_department_wording (test_affiliations.DepartmentTests.test_explicit_units_need_no_department_wording) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4899150Z test_other_departments_do_not_match (test_affiliations.DepartmentTests.test_other_departments_do_not_match) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4900432Z test_ai_methods_are_badged (test_affiliations.EmailTests.test_ai_methods_are_badged) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4938254Z test_ai_papers_get_their_own_section_after_flagged (test_affiliations.EmailTests.test_ai_papers_get_their_own_section_after_flagged) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.4978111Z test_arxiv_papers_are_flagged_for_institutions_only (test_affiliations.EmailTests.test_arxiv_papers_are_flagged_for_institutions_only) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5018159Z test_arxiv_papers_show_their_categories_and_link_to_arxiv (test_affiliations.EmailTests.test_arxiv_papers_show_their_categories_and_link_to_arxiv) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5088106Z test_each_paper_is_labelled_with_its_category (test_affiliations.EmailTests.test_each_paper_is_labelled_with_its_category) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5117780Z test_empty_digest_says_so (test_affiliations.EmailTests.test_empty_digest_says_so) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5146140Z test_failed_arxiv_check_is_announced (test_affiliations.EmailTests.test_failed_arxiv_check_is_announced) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5175050Z test_flagged_papers_get_their_own_first_section (test_affiliations.EmailTests.test_flagged_papers_get_their_own_first_section) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5197872Z test_matches_are_badged (test_affiliations.EmailTests.test_matches_are_badged) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5218527Z test_paper_metadata_is_escaped_in_html (test_affiliations.EmailTests.test_paper_metadata_is_escaped_in_html) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5242974Z test_subject_counts_each_server (test_affiliations.EmailTests.test_subject_counts_each_server) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5261937Z test_unchecked_affiliations_are_flagged (test_affiliations.EmailTests.test_unchecked_affiliations_are_flagged) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5281312Z test_unchecked_biorxiv_links_are_marked (test_affiliations.EmailTests.test_unchecked_biorxiv_links_are_marked) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5286905Z test_broad_institute_name_alone_is_not_mit (test_affiliations.InstitutionTests.test_broad_institute_name_alone_is_not_mit) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5296126Z test_each_institution_name_matches (test_affiliations.InstitutionTests.test_each_institution_name_matches) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5298430Z test_kempner_institute_comes_with_harvard (test_affiliations.InstitutionTests.test_kempner_institute_comes_with_harvard) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5317920Z test_mit_acronym_must_be_upper_case (test_affiliations.InstitutionTests.test_mit_acronym_must_be_upper_case) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5325424Z test_place_names_alone_do_not_match (test_affiliations.InstitutionTests.test_place_names_alone_do_not_match) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5345003Z test_similar_names_do_not_match (test_affiliations.InstitutionTests.test_similar_names_do_not_match) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5367785Z test_spelling_variants (test_affiliations.InstitutionTests.test_spelling_variants) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5385265Z test_footnote_marks_dont_hide_the_word_after_them (test_affiliations.PdfFrontMatterTests.test_footnote_marks_dont_hide_the_word_after_them) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5394936Z test_keeps_affiliation_footnotes_but_not_the_paper (test_affiliations.PdfFrontMatterTests.test_keeps_affiliation_footnotes_but_not_the_paper) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5396790Z test_stops_at_the_abstract (test_affiliations.PdfFrontMatterTests.test_stops_at_the_abstract) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5398982Z test_duplicate_across_a_page_boundary_is_kept_once (test_digest.ApiRecordsTests.test_duplicate_across_a_page_boundary_is_kept_once) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5401729Z test_duplicate_rows_are_kept_once (test_digest.ApiRecordsTests.test_duplicate_rows_are_kept_once) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5404947Z test_fewer_rows_than_total_fails (test_digest.ApiRecordsTests.test_fewer_rows_than_total_fails) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5406669Z test_malformed_response_fails (test_digest.ApiRecordsTests.test_malformed_response_fails) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5428118Z test_more_rows_than_total_fails (test_digest.ApiRecordsTests.test_more_rows_than_total_fails) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5458080Z test_reads_every_page_in_order (test_digest.ApiRecordsTests.test_reads_every_page_in_order) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5459688Z test_record_without_version_fails (test_digest.ApiRecordsTests.test_record_without_version_fails) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5461479Z test_repeated_page_fails (test_digest.ApiRecordsTests.test_repeated_page_fails) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5478023Z test_total_changing_mid_read_fails (test_digest.ApiRecordsTests.test_total_changing_mid_read_fails) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5479991Z test_versions_of_one_paper_are_separate_records (test_digest.ApiRecordsTests.test_versions_of_one_paper_are_separate_records) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5481943Z test_dna_and_rna_count_only_in_capitals (test_digest.ArxivCandidateTests.test_dna_and_rna_count_only_in_capitals) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5489452Z test_main_categories_in_full_and_related_by_keyword (test_digest.ArxivCandidateTests.test_main_categories_in_full_and_related_by_keyword) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5494913Z test_metadata_only_updates_of_old_versions_are_skipped (test_digest.ArxivCandidateTests.test_metadata_only_updates_of_old_versions_are_skipped) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5496668Z test_sections_follow_arxiv_listings (test_digest.ArxivGroupTests.test_sections_follow_arxiv_listings) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5518251Z test_deleted_record (test_digest.ArxivPaperTests.test_deleted_record) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5523659Z test_record_becomes_a_paper (test_digest.ArxivPaperTests.test_record_becomes_a_paper) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5525134Z test_record_without_version_fails (test_digest.ArxivPaperTests.test_record_without_version_fails) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5527347Z test_a_paper_not_shown_yet_ends_at_an_empty_page_or_not_found (test_digest.BiorxivWebsiteTests.test_a_paper_not_shown_yet_ends_at_an_empty_page_or_not_found) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5529662Z test_a_shown_paper_keeps_its_link (test_digest.BiorxivWebsiteTests.test_a_shown_paper_keeps_its_link) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5531453Z test_each_paper_waits_until_the_website_shows_it (test_digest.BiorxivWebsiteTests.test_each_paper_waits_until_the_website_shows_it) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5533195Z test_gives_up_after_ten_rounds (test_digest.BiorxivWebsiteTests.test_gives_up_after_ten_rounds) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5536781Z test_one_try_cant_always_tell (test_digest.BiorxivWebsiteTests.test_one_try_cant_always_tell) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5543528Z test_papers_older_than_a_week_are_not_checked (test_digest.BiorxivWebsiteTests.test_papers_older_than_a_week_are_not_checked) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5550187Z test_papers_that_cant_be_checked_are_sent_marked (test_digest.BiorxivWebsiteTests.test_papers_that_cant_be_checked_are_sent_marked) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5554927Z test_stops_checking_at_the_run_deadline (test_digest.BiorxivWebsiteTests.test_stops_checking_at_the_run_deadline) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5560876Z test_unanswered_papers_are_tried_again_each_round (test_digest.BiorxivWebsiteTests.test_unanswered_papers_are_tried_again_each_round) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5565306Z test_full_history_reads_weekly_windows (test_digest.CandidateTests.test_full_history_reads_weekly_windows) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5569348Z test_main_categories_in_full_and_related_by_keyword (test_digest.CandidateTests.test_main_categories_in_full_and_related_by_keyword) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5608338Z test_a_run_that_reaches_its_limit_still_sends_what_it_has (test_digest.DailyRunTests.test_a_run_that_reaches_its_limit_still_sends_what_it_has) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5642112Z test_affiliation_matches_reach_the_email (test_digest.DailyRunTests.test_affiliation_matches_reach_the_email) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5679405Z test_arxiv_papers_announced_since_the_last_email_count_as_new (test_digest.DailyRunTests.test_arxiv_papers_announced_since_the_last_email_count_as_new) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5721600Z test_arxiv_papers_are_emailed_once_and_recorded (test_digest.DailyRunTests.test_arxiv_papers_are_emailed_once_and_recorded) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5795197Z test_arxiv_rechecks_a_week_even_on_sundays (test_digest.DailyRunTests.test_arxiv_rechecks_a_week_even_on_sundays) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5826624Z test_backfill_start_extends_monitoring (test_digest.DailyRunTests.test_backfill_start_extends_monitoring) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5855782Z test_dry_run_sends_nothing_and_keeps_state (test_digest.DailyRunTests.test_dry_run_sends_nothing_and_keeps_state) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5893005Z test_emails_unseen_versions_once_and_records_them (test_digest.DailyRunTests.test_emails_unseen_versions_once_and_records_them) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5928663Z test_failed_arxiv_check_still_sends_biorxiv_papers (test_digest.DailyRunTests.test_failed_arxiv_check_still_sends_biorxiv_papers) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5958356Z test_failed_send_records_nothing (test_digest.DailyRunTests.test_failed_send_records_nothing) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.5989202Z test_nothing_new_still_sends_a_no_new_papers_email (test_digest.DailyRunTests.test_nothing_new_still_sends_a_no_new_papers_email) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6023071Z test_papers_biorxiv_doesnt_show_yet_wait_for_a_later_email (test_digest.DailyRunTests.test_papers_biorxiv_doesnt_show_yet_wait_for_a_later_email) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6073189Z test_papers_posted_since_the_last_email_or_held_back_count_as_new (test_digest.DailyRunTests.test_papers_posted_since_the_last_email_or_held_back_count_as_new) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6103654Z test_sunday_rescans_monitored_history_in_weekly_windows (test_digest.DailyRunTests.test_sunday_rescans_monitored_history_in_weekly_windows) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6110905Z test_backs_off_even_when_told_to_retry_at_once (test_digest.HttpTests.test_backs_off_even_when_told_to_retry_at_once) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6115088Z test_can_report_where_redirects_ended (test_digest.HttpTests.test_can_report_where_redirects_ended) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6122870Z test_can_try_more_often (test_digest.HttpTests.test_can_try_more_often) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6127201Z test_does_not_retry_permanent_errors (test_digest.HttpTests.test_does_not_retry_permanent_errors) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6134671Z test_gives_up_after_four_attempts (test_digest.HttpTests.test_gives_up_after_four_attempts) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6138567Z test_only_https_is_allowed (test_digest.HttpTests.test_only_https_is_allowed) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6143446Z test_oversized_response_is_rejected (test_digest.HttpTests.test_oversized_response_is_rejected) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6150474Z test_retries_transient_errors (test_digest.HttpTests.test_retries_transient_errors) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6155955Z test_waits_as_long_as_a_busy_server_asks (test_digest.HttpTests.test_waits_as_long_as_a_busy_server_asks) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6157538Z test_category_sets (test_digest.OaiRecordsTests.test_category_sets) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6161420Z test_empty_date_range (test_digest.OaiRecordsTests.test_empty_date_range) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6175567Z test_errors_and_malformed_responses_fail (test_digest.OaiRecordsTests.test_errors_and_malformed_responses_fail) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6184699Z test_reads_every_page (test_digest.OaiRecordsTests.test_reads_every_page) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6190349Z test_repeated_page_fails (test_digest.OaiRecordsTests.test_repeated_page_fails) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6191832Z test_arxiv_rechecks_last_seven_days (test_digest.RangeStartTests.test_arxiv_rechecks_last_seven_days) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6193660Z test_catches_up_after_missed_runs (test_digest.RangeStartTests.test_catches_up_after_missed_runs) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6195047Z test_first_run_checks_today (test_digest.RangeStartTests.test_first_run_checks_today) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6196574Z test_never_starts_before_monitoring_began (test_digest.RangeStartTests.test_never_starts_before_monitoring_began) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6198603Z test_sunday_rescans_all_monitored_history (test_digest.RangeStartTests.test_sunday_rescans_all_monitored_history) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6200274Z test_weekday_rechecks_last_fourteen_days (test_digest.RangeStartTests.test_weekday_rechecks_last_fourteen_days) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6305450Z test_other_ports_use_starttls (test_digest.SendTests.test_other_ports_use_starttls) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6340095Z test_oversized_digest_is_not_sent (test_digest.SendTests.test_oversized_digest_is_not_sent) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6361008Z test_requires_a_recipient (test_digest.SendTests.test_requires_a_recipient) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6448147Z test_sends_one_message_over_ssl (test_digest.SendTests.test_sends_one_message_over_ssl) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6453545Z test_corrupt_history_is_not_reset (test_digest.StateTests.test_corrupt_history_is_not_reset) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6456605Z test_missing_file_starts_empty (test_digest.StateTests.test_missing_file_starts_empty) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6462124Z test_round_trip_leaves_no_temporary_file (test_digest.StateTests.test_round_trip_leaves_no_temporary_file) ... ok
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6463108Z 
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6463537Z ----------------------------------------------------------------------
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6464212Z Ran 115 tests in 0.553s
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6464547Z 
+unittest (3.12)	Run the offline tests	2026-12-05T10:45:08.6464765Z OK
+unittest (3.12)	Post Set up Python	﻿2026-12-05T10:45:08.6926637Z Post job cleanup.
+unittest (3.12)	Post Checkout repository	﻿2026-12-05T10:45:08.8432134Z Post job cleanup.
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:08.9528689Z [command]/usr/bin/git version
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:08.9608001Z git version 2.56.1
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:08.9709960Z Temporarily overriding HOME='/home/runner/work/_temp/957391a8-d4b3-40b0-a345-3edf36867f44' before making global git config changes
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:08.9718340Z Adding repository directory to the temporary git global config as a safe directory
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:08.9770807Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:08.9817490Z Removing SSH command configuration
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:08.9837997Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:08.9978315Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.0657720Z Removing HTTP extra header
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.0666346Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.0789698Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1387635Z Removing includeIf entries pointing to credentials config files
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1389198Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1407891Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1428319Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1430849Z includeif.gitdir:/github/workspace/.git.path
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1431745Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1434127Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1480853Z /home/runner/work/_temp/git-credentials-653ddbab-b798-4c6f-85bf-4594942f29e7.config
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1538805Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-653ddbab\-b798\-4c6f\-85bf\-4594942f29e7\.config
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1564788Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1636762Z /home/runner/work/_temp/git-credentials-653ddbab-b798-4c6f-85bf-4594942f29e7.config
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1683151Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-653ddbab\-b798\-4c6f\-85bf\-4594942f29e7\.config
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1700034Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1760507Z /github/runner_temp/git-credentials-653ddbab-b798-4c6f-85bf-4594942f29e7.config
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1770308Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-653ddbab\-b798\-4c6f\-85bf\-4594942f29e7\.config
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1848624Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1881954Z /github/runner_temp/git-credentials-653ddbab-b798-4c6f-85bf-4594942f29e7.config
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1899711Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-653ddbab\-b798\-4c6f\-85bf\-4594942f29e7\.config
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.1970622Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unittest (3.12)	Post Checkout repository	2026-12-05T10:45:09.2421276Z Removing credentials config '/home/runner/work/_temp/git-credentials-653ddbab-b798-4c6f-85bf-4594942f29e7.config'
+unittest (3.12)	Complete job	﻿2026-12-05T10:45:09.2666540Z Cleaning up orphan processes
+unittest (3.10)	Set up job	﻿2026-12-05T10:45:04.5584222Z Current runner version: '2.338.2'
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5615774Z ##[group]Runner Image Provisioner
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5616917Z Hosted Compute Agent
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5617636Z Version: 20261111.635
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5618369Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5619384Z Build Date: 2026-11-11T01:49:01Z
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5620216Z Worker ID: {2c77ad0f-573e-4ac6-8f26-5340b3c0335e}
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5621205Z Region: westus2
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5621889Z Cloud: Azure
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5622740Z ##[endgroup]
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5624677Z ##[group]Operating System
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5625404Z Ubuntu
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5626113Z 26.04.1
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5626761Z LTS
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5627386Z ##[endgroup]
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5628178Z ##[group]Runner Image
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5628957Z Image: ubuntu-26.04
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5629684Z Version: 20261129.15.1
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5631020Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5633569Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5634828Z ##[endgroup]
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5636201Z ##[group]GITHUB_TOKEN Permissions
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5638414Z Contents: read
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5639707Z Metadata: read
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5640416Z ##[endgroup]
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5643454Z Secret source: Actions
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5644785Z Cache mode: write
+unittest (3.10)	Set up job	2026-12-05T10:45:04.5645690Z Prepare workflow directory
+unittest (3.10)	Set up job	2026-12-05T10:45:04.6205828Z Prepare all required actions
+unittest (3.10)	Set up job	2026-12-05T10:45:04.6249597Z Getting action download info
+unittest (3.10)	Set up job	2026-12-05T10:45:04.9350738Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+unittest (3.10)	Set up job	2026-12-05T10:45:05.0361797Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+unittest (3.10)	Set up job	2026-12-05T10:45:05.2918592Z Complete job name: unittest (3.10)
+unittest (3.10)	Checkout repository	﻿2026-12-05T10:45:05.3729822Z ##[group]Run actions/checkout@v7
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3730544Z with:
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3730920Z   repository: zwei-beiner/bioarxiv_feed
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3734164Z   token: ***
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3734524Z   ssh-strict: true
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3734883Z   ssh-user: git
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3735248Z   persist-credentials: true
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3735643Z   clean: true
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3736006Z   sparse-checkout-cone-mode: true
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3736428Z   fetch-depth: 1
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3736782Z   fetch-tags: false
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3737239Z   show-progress: true
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3737804Z   lfs: false
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3738139Z   submodules: false
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3738502Z   set-safe-directory: true
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3738913Z   allow-unsafe-pr-checkout: false
+unittest (3.10)	Checkout repository	2026-12-05T10:45:05.3739526Z ##[endgroup]
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.2939782Z Syncing repository: zwei-beiner/bioarxiv_feed
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.2944505Z ##[group]Getting Git version info
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.2947016Z Working directory is '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.2950975Z [command]/usr/bin/git version
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3026869Z git version 2.56.1
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3055572Z ##[endgroup]
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3066464Z Temporarily overriding HOME='/home/runner/work/_temp/68b53393-73df-41da-9971-dfd4c8aaea54' before making global git config changes
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3070100Z Adding repository directory to the temporary git global config as a safe directory
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3073657Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3188313Z Deleting the contents of '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3190702Z ##[group]Determining repository object format
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3203536Z ##[endgroup]
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3206264Z ##[group]Initializing the repository
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3208590Z [command]/usr/bin/git init /home/runner/work/bioarxiv_feed/bioarxiv_feed
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3334799Z hint: Using 'master' as the name for the initial branch. This default branch name
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3347206Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3359768Z hint: to use in all of your new repositories, which will suppress this warning,
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3377538Z hint: call:
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3379209Z hint:
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3381018Z hint: 	git config --global init.defaultBranch <name>
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3383349Z hint:
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3385653Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3391658Z hint: 'development'. The just-created branch can be renamed via this command:
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3394708Z hint:
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3397758Z hint: 	git branch -m <name>
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3399151Z hint:
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3400929Z hint: Disable this message with "git config set advice.defaultBranchName false"
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3404049Z Initialized empty Git repository in /home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3409358Z [command]/usr/bin/git remote add origin https://github.com/zwei-beiner/bioarxiv_feed
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3501460Z ##[endgroup]
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3503931Z ##[group]Disabling automatic garbage collection
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3505725Z [command]/usr/bin/git config --local gc.auto 0
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3793645Z ##[endgroup]
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3795864Z ##[group]Setting up auth
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3797228Z Removing SSH command configuration
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3799108Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.3805120Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.4246629Z Removing HTTP extra header
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.4251595Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.4287169Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.4545262Z Removing includeIf entries pointing to credentials config files
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.4556670Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.4594430Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.4857415Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-156b7db2-ff86-4f3a-9c1f-14a3d5196146.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.4894622Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path /home/runner/work/_temp/git-credentials-156b7db2-ff86-4f3a-9c1f-14a3d5196146.config
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.4926456Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-156b7db2-ff86-4f3a-9c1f-14a3d5196146.config
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.4964975Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-156b7db2-ff86-4f3a-9c1f-14a3d5196146.config
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.5001179Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-156b7db2-ff86-4f3a-9c1f-14a3d5196146.config
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.5034143Z ##[endgroup]
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.5036495Z ##[group]Fetching the repository
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.5040444Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +df6754cc9417b9a49583c0aade396b264fd5eb6c:refs/remotes/origin/main
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.8795052Z From https://github.com/zwei-beiner/bioarxiv_feed
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.8805334Z  * [new ref]         df6754cc9417b9a49583c0aade396b264fd5eb6c -> origin/main
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.8807825Z [command]/usr/bin/git branch --list --remote origin/main
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.8832732Z   origin/main
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.8841021Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.8863193Z df6754cc9417b9a49583c0aade396b264fd5eb6c
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.8885790Z ##[endgroup]
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.8888580Z ##[group]Determining the checkout info
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.8889649Z ##[endgroup]
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.8890239Z [command]/usr/bin/git sparse-checkout disable
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.8930729Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.8969500Z ##[group]Checking out the ref
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.8970359Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.9026768Z Switched to a new branch 'main'
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.9034116Z branch 'main' set up to track 'origin/main'.
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.9042200Z ##[endgroup]
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.9082593Z [command]/usr/bin/git log -1 --format=%H
+unittest (3.10)	Checkout repository	2026-12-05T10:45:06.9108748Z df6754cc9417b9a49583c0aade396b264fd5eb6c
+unittest (3.10)	Set up Python	﻿2026-12-05T10:45:06.9371679Z ##[group]Run actions/setup-python@v7
+unittest (3.10)	Set up Python	2026-12-05T10:45:06.9372258Z with:
+unittest (3.10)	Set up Python	2026-12-05T10:45:06.9372482Z   python-version: 3.10
+unittest (3.10)	Set up Python	2026-12-05T10:45:06.9372716Z   check-latest: false
+unittest (3.10)	Set up Python	2026-12-05T10:45:06.9374667Z   token: ***
+unittest (3.10)	Set up Python	2026-12-05T10:45:06.9374981Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+unittest (3.10)	Set up Python	2026-12-05T10:45:06.9375354Z   update-environment: true
+unittest (3.10)	Set up Python	2026-12-05T10:45:06.9375610Z   allow-prereleases: false
+unittest (3.10)	Set up Python	2026-12-05T10:45:06.9375849Z   freethreaded: false
+unittest (3.10)	Set up Python	2026-12-05T10:45:06.9376074Z ##[endgroup]
+unittest (3.10)	Set up Python	2026-12-05T10:45:07.0374587Z ##[group]Installed versions
+unittest (3.10)	Set up Python	2026-12-05T10:45:07.0442347Z Version 3.10 was not found in the local cache
+unittest (3.10)	Set up Python	2026-12-05T10:45:08.0577127Z Version 3.10 is available for downloading
+unittest (3.10)	Set up Python	2026-12-05T10:45:08.0577910Z Download from "https://github.com/actions/python-versions/releases/download/3.10.22-36876129702/python-3.10.22-linux-26.04-x64.tar.gz"
+unittest (3.10)	Set up Python	2026-12-05T10:45:08.6805245Z Extract downloaded archive
+unittest (3.10)	Set up Python	2026-12-05T10:45:08.6941763Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/3b869a9b-7e82-4aee-9cef-deb663855e59 -f /home/runner/work/_temp/dcb45b22-6645-49da-99d7-0570d3c6466a
+unittest (3.10)	Set up Python	2026-12-05T10:45:09.5823973Z Execute installation script
+unittest (3.10)	Set up Python	2026-12-05T10:45:09.5946199Z Check if Python hostedtoolcache folder exist...
+unittest (3.10)	Set up Python	2026-12-05T10:45:09.5947535Z Create Python 3.10.22 folder
+unittest (3.10)	Set up Python	2026-12-05T10:45:09.5971253Z Copy Python binaries to hostedtoolcache folder
+unittest (3.10)	Set up Python	2026-12-05T10:45:10.1318851Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+unittest (3.10)	Set up Python	2026-12-05T10:45:10.1416028Z Upgrading pip...
+unittest (3.10)	Set up Python	2026-12-05T10:45:13.4915058Z Collecting pip
+unittest (3.10)	Set up Python	2026-12-05T10:45:13.5267639Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+unittest (3.10)	Set up Python	2026-12-05T10:45:13.6743757Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 13.7 MB/s eta 0:00:00
+unittest (3.10)	Set up Python	2026-12-05T10:45:13.6744479Z 
+unittest (3.10)	Set up Python	2026-12-05T10:45:13.7150896Z Installing collected packages: pip
+unittest (3.10)	Set up Python	2026-12-05T10:45:13.7152832Z Attempting uninstall: pip
+unittest (3.10)	Set up Python	2026-12-05T10:45:13.7156512Z Found existing installation: pip 23.0.1
+unittest (3.10)	Set up Python	2026-12-05T10:45:13.8509131Z Uninstalling pip-23.0.1:
+unittest (3.10)	Set up Python	2026-12-05T10:45:13.8564186Z Successfully uninstalled pip-23.0.1
+unittest (3.10)	Set up Python	2026-12-05T10:45:14.7931244Z Successfully installed pip-26.3
+unittest (3.10)	Set up Python	2026-12-05T10:45:14.8478520Z Create complete file
+unittest (3.10)	Set up Python	2026-12-05T10:45:14.8536611Z Successfully set up CPython (3.10.22)
+unittest (3.10)	Set up Python	2026-12-05T10:45:14.8563232Z ##[endgroup]
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	﻿2026-12-05T10:45:14.8714456Z ##[group]Run python -m pip install pypdf==7.2.0
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:14.8714836Z [36;1mpython -m pip install pypdf==7.2.0[0m
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:14.8750751Z shell: /usr/bin/bash -e {0}
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:14.8750991Z env:
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:14.8751223Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:14.8751589Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:14.8751922Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:14.8752649Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:14.8752954Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:14.8753248Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:14.8753502Z ##[endgroup]
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:15.4673129Z Collecting pypdf==7.2.0
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:15.4978436Z   Downloading pypdf-7.2.0-py3-none-any.whl.metadata (7.6 kB)
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:15.7618227Z Collecting typing_extensions>=4.0 (from pypdf==7.2.0)
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:15.7683603Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:15.7778545Z Downloading pypdf-7.2.0-py3-none-any.whl (428 kB)
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:15.8060108Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:16.0267217Z Installing collected packages: typing_extensions, pypdf
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:16.2799668Z 
+unittest (3.10)	Install pypdf, for the PDF affiliation tests	2026-12-05T10:45:16.2834970Z Successfully installed pypdf-7.2.0 typing_extensions-4.16.0
+unittest (3.10)	Run the offline tests	﻿2026-12-05T10:45:16.3320466Z ##[group]Run python -m unittest -v
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.3320763Z [36;1mpython -m unittest -v[0m
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.3351605Z shell: /usr/bin/bash -e {0}
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.3351816Z env:
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.3352579Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.3352943Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.3353279Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.3353580Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.3353888Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.3354197Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.3354469Z ##[endgroup]
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.7639941Z test_arxiv_abstracts_are_plain_text (test_affiliations.AbstractTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.7640686Z test_markup_becomes_plain_paragraphs (test_affiliations.AbstractTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.7641347Z test_missing_abstract (test_affiliations.AbstractTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.7684660Z test_biorxiv_xml_when_crossref_has_nothing (test_affiliations.AffiliationLookupTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.7688985Z test_corresponding_author_fallback (test_affiliations.AffiliationLookupTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.7690748Z test_crossref_affiliations_plus_corresponding_author (test_affiliations.AffiliationLookupTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.7691886Z test_jats_reads_only_article_metadata (test_affiliations.AffiliationLookupTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.7694273Z test_malformed_responses_are_marked_unavailable (test_affiliations.AffiliationLookupTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.7712637Z test_only_fetches_https_biorxiv_xml (test_affiliations.AffiliationLookupTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.7745274Z test_every_paper_is_looked_up_however_long_it_takes (test_affiliations.AnnotateTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.7751415Z test_lookups_are_paced (test_affiliations.AnnotateTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.7757567Z test_only_corresponding_author_checked_after_the_run_deadline (test_affiliations.AnnotateTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.7763114Z test_survives_a_failing_lookup (test_affiliations.AnnotateTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8477102Z test_author_list_without_affiliations_is_unavailable (test_affiliations.ArxivAffiliationTests) ... invalid pdf header: b'not a'
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8478595Z EOF marker not found
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8659470Z ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8682807Z test_paper_without_an_html_version_falls_back_to_its_pdf (test_affiliations.ArxivAffiliationTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8695166Z test_paper_without_an_html_version_or_readable_pdf_is_unavailable (test_affiliations.ArxivAffiliationTests) ... invalid pdf header: b'not a'
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8697791Z EOF marker not found
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8698069Z ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8698755Z test_reads_only_the_author_list_of_the_html_version (test_affiliations.ArxivAffiliationTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8700032Z test_unclosed_markup_never_reaches_the_abstract_or_paper (test_affiliations.ArxivAffiliationTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8700894Z test_without_pypdf_there_is_no_pdf_fallback (test_affiliations.ArxivAffiliationTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8701613Z test_department_after_other_text (test_affiliations.DepartmentTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8702439Z test_department_school_and_faculty_names (test_affiliations.DepartmentTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8703176Z test_explicit_units_need_no_department_wording (test_affiliations.DepartmentTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8703879Z test_other_departments_do_not_match (test_affiliations.DepartmentTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8827712Z test_ai_methods_are_badged (test_affiliations.EmailTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8846099Z test_ai_papers_get_their_own_section_after_flagged (test_affiliations.EmailTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8858909Z test_arxiv_papers_are_flagged_for_institutions_only (test_affiliations.EmailTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8870378Z test_arxiv_papers_show_their_categories_and_link_to_arxiv (test_affiliations.EmailTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8886606Z test_each_paper_is_labelled_with_its_category (test_affiliations.EmailTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8896608Z test_empty_digest_says_so (test_affiliations.EmailTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8908246Z test_failed_arxiv_check_is_announced (test_affiliations.EmailTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8922731Z test_flagged_papers_get_their_own_first_section (test_affiliations.EmailTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8934413Z test_matches_are_badged (test_affiliations.EmailTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8946220Z test_paper_metadata_is_escaped_in_html (test_affiliations.EmailTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8974327Z test_subject_counts_each_server (test_affiliations.EmailTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.8988247Z test_unchecked_affiliations_are_flagged (test_affiliations.EmailTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9000397Z test_unchecked_biorxiv_links_are_marked (test_affiliations.EmailTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9004669Z test_broad_institute_name_alone_is_not_mit (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9010776Z test_each_institution_name_matches (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9013776Z test_kempner_institute_comes_with_harvard (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9015106Z test_mit_acronym_must_be_upper_case (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9018858Z test_place_names_alone_do_not_match (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9029137Z test_similar_names_do_not_match (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9038843Z test_spelling_variants (test_affiliations.InstitutionTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9041408Z test_footnote_marks_dont_hide_the_word_after_them (test_affiliations.PdfFrontMatterTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9044521Z test_keeps_affiliation_footnotes_but_not_the_paper (test_affiliations.PdfFrontMatterTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9045594Z test_stops_at_the_abstract (test_affiliations.PdfFrontMatterTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9062683Z test_duplicate_across_a_page_boundary_is_kept_once (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9069597Z test_duplicate_rows_are_kept_once (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9077921Z test_fewer_rows_than_total_fails (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9083213Z test_malformed_response_fails (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9090933Z test_more_rows_than_total_fails (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9098326Z test_reads_every_page_in_order (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9101943Z test_record_without_version_fails (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9110297Z test_repeated_page_fails (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9117399Z test_total_changing_mid_read_fails (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9120593Z test_versions_of_one_paper_are_separate_records (test_digest.ApiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9121579Z test_dna_and_rna_count_only_in_capitals (test_digest.ArxivCandidateTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9130483Z test_main_categories_in_full_and_related_by_keyword (test_digest.ArxivCandidateTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9135015Z test_metadata_only_updates_of_old_versions_are_skipped (test_digest.ArxivCandidateTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9136143Z test_sections_follow_arxiv_listings (test_digest.ArxivGroupTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9144384Z test_deleted_record (test_digest.ArxivPaperTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9146749Z test_record_becomes_a_paper (test_digest.ArxivPaperTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9147409Z test_record_without_version_fails (test_digest.ArxivPaperTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9152712Z test_a_paper_not_shown_yet_ends_at_an_empty_page_or_not_found (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9156961Z test_a_shown_paper_keeps_its_link (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9163691Z test_each_paper_waits_until_the_website_shows_it (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9170455Z test_gives_up_after_ten_rounds (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9177888Z test_one_try_cant_always_tell (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9188310Z test_papers_older_than_a_week_are_not_checked (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9191928Z test_papers_that_cant_be_checked_are_sent_marked (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9196641Z test_stops_checking_at_the_run_deadline (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9202914Z test_unanswered_papers_are_tried_again_each_round (test_digest.BiorxivWebsiteTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9206739Z test_full_history_reads_weekly_windows (test_digest.CandidateTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9210073Z test_main_categories_in_full_and_related_by_keyword (test_digest.CandidateTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9250396Z test_a_run_that_reaches_its_limit_still_sends_what_it_has (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9281615Z test_affiliation_matches_reach_the_email (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9318105Z test_arxiv_papers_announced_since_the_last_email_count_as_new (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9360383Z test_arxiv_papers_are_emailed_once_and_recorded (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9532964Z test_arxiv_rechecks_a_week_even_on_sundays (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9546799Z test_backfill_start_extends_monitoring (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9582944Z test_dry_run_sends_nothing_and_keeps_state (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9612860Z test_emails_unseen_versions_once_and_records_them (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9646172Z test_failed_arxiv_check_still_sends_biorxiv_papers (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9679575Z test_failed_send_records_nothing (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9777197Z test_nothing_new_still_sends_a_no_new_papers_email (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9808829Z test_papers_biorxiv_doesnt_show_yet_wait_for_a_later_email (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9844541Z test_papers_posted_since_the_last_email_or_held_back_count_as_new (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9873468Z test_sunday_rescans_monitored_history_in_weekly_windows (test_digest.DailyRunTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9882701Z test_backs_off_even_when_told_to_retry_at_once (test_digest.HttpTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9886164Z test_can_report_where_redirects_ended (test_digest.HttpTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9893420Z test_can_try_more_often (test_digest.HttpTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9905264Z test_does_not_retry_permanent_errors (test_digest.HttpTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9912900Z test_gives_up_after_four_attempts (test_digest.HttpTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9916863Z test_only_https_is_allowed (test_digest.HttpTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9921352Z test_oversized_response_is_rejected (test_digest.HttpTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9927935Z test_retries_transient_errors (test_digest.HttpTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9934256Z test_waits_as_long_as_a_busy_server_asks (test_digest.HttpTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9935033Z test_category_sets (test_digest.OaiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9939310Z test_empty_date_range (test_digest.OaiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9953917Z test_errors_and_malformed_responses_fail (test_digest.OaiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9961592Z test_reads_every_page (test_digest.OaiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9967068Z test_repeated_page_fails (test_digest.OaiRecordsTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9968034Z test_arxiv_rechecks_last_seven_days (test_digest.RangeStartTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9969207Z test_catches_up_after_missed_runs (test_digest.RangeStartTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9970377Z test_first_run_checks_today (test_digest.RangeStartTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9971500Z test_never_starts_before_monitoring_began (test_digest.RangeStartTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9972620Z test_sunday_rescans_all_monitored_history (test_digest.RangeStartTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:16.9973791Z test_weekday_rechecks_last_fourteen_days (test_digest.RangeStartTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:17.0059665Z test_other_ports_use_starttls (test_digest.SendTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:17.0086493Z test_oversized_digest_is_not_sent (test_digest.SendTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:17.0100836Z test_requires_a_recipient (test_digest.SendTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:17.0187587Z test_sends_one_message_over_ssl (test_digest.SendTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:17.0188540Z test_corrupt_history_is_not_reset (test_digest.StateTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:17.0190830Z test_missing_file_starts_empty (test_digest.StateTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:17.0192182Z test_round_trip_leaves_no_temporary_file (test_digest.StateTests) ... ok
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:17.0192810Z 
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:17.0193448Z ----------------------------------------------------------------------
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:17.0194082Z Ran 115 tests in 0.257s
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:17.0194647Z 
+unittest (3.10)	Run the offline tests	2026-12-05T10:45:17.0194905Z OK
+unittest (3.10)	Post Set up Python	﻿2026-12-05T10:45:17.0529499Z Post job cleanup.
+unittest (3.10)	Post Checkout repository	﻿2026-12-05T10:45:17.1714762Z Post job cleanup.
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.2642728Z [command]/usr/bin/git version
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.2748490Z git version 2.56.1
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.2753016Z Temporarily overriding HOME='/home/runner/work/_temp/341e00b8-1174-41f9-9475-7622a5d744ac' before making global git config changes
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.2754362Z Adding repository directory to the temporary git global config as a safe directory
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.2767096Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.2854275Z Removing SSH command configuration
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.2855016Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.2889516Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3372810Z Removing HTTP extra header
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3393638Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3396585Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3733855Z Removing includeIf entries pointing to credentials config files
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3741778Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3766877Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3767873Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3769095Z includeif.gitdir:/github/workspace/.git.path
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3769878Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3773843Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3796904Z /home/runner/work/_temp/git-credentials-156b7db2-ff86-4f3a-9c1f-14a3d5196146.config
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3806055Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-156b7db2\-ff86\-4f3a\-9c1f\-14a3d5196146\.config
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3843878Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3871295Z /home/runner/work/_temp/git-credentials-156b7db2-ff86-4f3a-9c1f-14a3d5196146.config
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.3884490Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-156b7db2\-ff86\-4f3a\-9c1f\-14a3d5196146\.config
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.4682369Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.4738026Z /github/runner_temp/git-credentials-156b7db2-ff86-4f3a-9c1f-14a3d5196146.config
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.4740821Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-156b7db2\-ff86\-4f3a\-9c1f\-14a3d5196146\.config
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.4836209Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.4837415Z /github/runner_temp/git-credentials-156b7db2-ff86-4f3a-9c1f-14a3d5196146.config
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.4884198Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-156b7db2\-ff86\-4f3a\-9c1f\-14a3d5196146\.config
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.4888029Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unittest (3.10)	Post Checkout repository	2026-12-05T10:45:17.5279603Z Removing credentials config '/home/runner/work/_temp/git-credentials-156b7db2-ff86-4f3a-9c1f-14a3d5196146.config'
+unittest (3.10)	Complete job	﻿2026-12-05T10:45:17.5475317Z Cleaning up orphan processes

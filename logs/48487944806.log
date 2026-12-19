@@ -1,0 +1,253 @@
+daily-email	UNKNOWN STEP	﻿2026-12-10T06:30:49.9091592Z Current runner version: '2.338.2'
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9127195Z ##[group]Runner Image Provisioner
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9128524Z Hosted Compute Agent
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9129682Z Version: 20261111.635
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9130723Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9131903Z Build Date: 2026-11-11T01:49:01Z
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9133187Z Worker ID: {c817429d-4248-4ac6-8450-8459155d24ba}
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9134367Z Region: westus3
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9135333Z Cloud: Azure
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9136245Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9138767Z ##[group]Operating System
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9140090Z Ubuntu
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9140970Z 26.04.1
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9141873Z LTS
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9142796Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9143731Z ##[group]Runner Image
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9144727Z Image: ubuntu-26.04
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9145646Z Version: 20261129.15.1
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9147785Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9150989Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9152564Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9154390Z ##[group]GITHUB_TOKEN Permissions
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9158091Z Contents: write
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9159060Z Metadata: read
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9160325Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9164024Z Secret source: Actions
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9165426Z Cache mode: write
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9166922Z Prepare workflow directory
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9659003Z Prepare all required actions
+daily-email	UNKNOWN STEP	2026-12-10T06:30:49.9733690Z Getting action download info
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.4280070Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.5005578Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.6418971Z Complete job name: daily-email
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7202880Z ##[group]Run actions/checkout@v7
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7203811Z with:
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7204424Z   persist-credentials: true
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7205119Z   repository: zwei-beiner/bioarxiv_feed
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7209134Z   token: ***
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7209946Z   ssh-strict: true
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7210470Z   ssh-user: git
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7210960Z   clean: true
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7211481Z   sparse-checkout-cone-mode: true
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7212104Z   fetch-depth: 1
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7212586Z   fetch-tags: false
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7213090Z   show-progress: true
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7213614Z   lfs: false
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7214105Z   submodules: false
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7214635Z   set-safe-directory: true
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7215183Z   allow-unsafe-pr-checkout: false
+daily-email	UNKNOWN STEP	2026-12-10T06:30:50.7216091Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0600735Z Syncing repository: zwei-beiner/bioarxiv_feed
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0616444Z ##[group]Getting Git version info
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0625174Z Working directory is '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0630792Z [command]/usr/bin/git version
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0642556Z git version 2.56.1
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0647100Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0657457Z Temporarily overriding HOME='/home/runner/work/_temp/7752712d-4d7e-44e6-ae44-79adcc9e2696' before making global git config changes
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0660876Z Adding repository directory to the temporary git global config as a safe directory
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0683977Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0690396Z Deleting the contents of '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0692781Z ##[group]Determining repository object format
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0694484Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0696189Z ##[group]Initializing the repository
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0697817Z [command]/usr/bin/git init /home/runner/work/bioarxiv_feed/bioarxiv_feed
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0882349Z hint: Using 'master' as the name for the initial branch. This default branch name
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0885164Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0898251Z hint: to use in all of your new repositories, which will suppress this warning,
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0910793Z hint: call:
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0934726Z hint:
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0936077Z hint: 	git config --global init.defaultBranch <name>
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0938948Z hint:
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0940662Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0943152Z hint: 'development'. The just-created branch can be renamed via this command:
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0945216Z hint:
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0946200Z hint: 	git branch -m <name>
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0947857Z hint:
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0949448Z hint: Disable this message with "git config set advice.defaultBranchName false"
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0952415Z Initialized empty Git repository in /home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0956977Z [command]/usr/bin/git remote add origin https://github.com/zwei-beiner/bioarxiv_feed
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0986420Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.0988235Z ##[group]Disabling automatic garbage collection
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.1000576Z [command]/usr/bin/git config --local gc.auto 0
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.1082874Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.1110318Z ##[group]Setting up auth
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.1130159Z Removing SSH command configuration
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.1152618Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.1197662Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.1688426Z Removing HTTP extra header
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.1691518Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.1721333Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.2030531Z Removing includeIf entries pointing to credentials config files
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.2032991Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.2038371Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.2260070Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9baa4f19-ec9b-45d2-a200-3f3be5c43d85.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.2303114Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path /home/runner/work/_temp/git-credentials-9baa4f19-ec9b-45d2-a200-3f3be5c43d85.config
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.2330409Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9baa4f19-ec9b-45d2-a200-3f3be5c43d85.config
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.2363688Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9baa4f19-ec9b-45d2-a200-3f3be5c43d85.config
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.2393133Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9baa4f19-ec9b-45d2-a200-3f3be5c43d85.config
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.2423784Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.2425926Z ##[group]Fetching the repository
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.2432832Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7d73ab4dc70140ec6b48cd28fd742539e38d7618:refs/remotes/origin/main
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7554646Z From https://github.com/zwei-beiner/bioarxiv_feed
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7558180Z  * [new ref]         7d73ab4dc70140ec6b48cd28fd742539e38d7618 -> origin/main
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7575499Z [command]/usr/bin/git branch --list --remote origin/main
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7578081Z   origin/main
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7584156Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7586733Z 7d73ab4dc70140ec6b48cd28fd742539e38d7618
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7594463Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7596534Z ##[group]Determining the checkout info
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7602093Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7604203Z [command]/usr/bin/git sparse-checkout disable
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7610969Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7616765Z ##[group]Checking out the ref
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7619720Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7673412Z Switched to a new branch 'main'
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7679323Z branch 'main' set up to track 'origin/main'.
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7690038Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7734165Z [command]/usr/bin/git log -1 --format=%H
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.7763491Z 7d73ab4dc70140ec6b48cd28fd742539e38d7618
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.8160290Z ##[group]Run actions/setup-python@v7
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.8161519Z with:
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.8162419Z   python-version: 3.12
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.8163447Z   check-latest: false
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.8173278Z   token: ***
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.8174649Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.8176313Z   update-environment: true
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.8177418Z   allow-prereleases: false
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.8178484Z   freethreaded: false
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.8179471Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9384019Z ##[group]Installed versions
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9490522Z Successfully set up CPython (3.12.16)
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9493939Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9802944Z ##[group]Run python -m pip install pypdf==7.2.0
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9805347Z [36;1mpython -m pip install pypdf==7.2.0[0m
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9872679Z shell: /usr/bin/bash -e {0}
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9874526Z env:
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9876414Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9879722Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9882425Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9884657Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9887674Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9890713Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+daily-email	UNKNOWN STEP	2026-12-10T06:30:51.9892946Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:52.8221027Z Collecting pypdf==7.2.0
+daily-email	UNKNOWN STEP	2026-12-10T06:30:52.8703810Z   Downloading pypdf-7.2.0-py3-none-any.whl.metadata (7.6 kB)
+daily-email	UNKNOWN STEP	2026-12-10T06:30:52.8861458Z Downloading pypdf-7.2.0-py3-none-any.whl (428 kB)
+daily-email	UNKNOWN STEP	2026-12-10T06:30:52.9712956Z Installing collected packages: pypdf
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.2732569Z Successfully installed pypdf-7.2.0
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3246053Z ##[group]Run python biorxiv_digest.py
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3246426Z [36;1mpython biorxiv_digest.py[0m
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3268570Z shell: /usr/bin/bash -e {0}
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3268846Z env:
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3269116Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3269743Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3270229Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3270599Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3270973Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3271347Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3271821Z   SMTP_USER: ***
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3272064Z   SMTP_PASSWORD: ***
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3272306Z   EMAIL_TO: ***
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3272516Z   SMTP_HOST: smtp.gmail.com
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3272739Z   SMTP_PORT: 465
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3273144Z   PYTHONUNBUFFERED: 1
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.3273368Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:30:53.4921297Z Checking bioRxiv 2026-11-27 through 2026-12-10; Sunday full history=False
+daily-email	UNKNOWN STEP	2026-12-10T06:32:35.8771899Z bioRxiv's website is challenging automated requests (HTTP 403), so links weren't checked
+daily-email	UNKNOWN STEP	2026-12-10T06:32:35.8773904Z bioRxiv's website shows 0 of 147 papers; 67 queued for a later run, 147 couldn't be checked (17 posted at least 3 days ago and 63 listed in bioRxiv's feeds, so sent)
+daily-email	UNKNOWN STEP	2026-12-10T06:32:35.8775344Z Checking arXiv 2026-12-04 through 2026-12-10
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.8998725Z Ignoring wrong pointing object 6 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9002119Z Ignoring wrong pointing object 8 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9009039Z Ignoring wrong pointing object 10 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9010355Z Ignoring wrong pointing object 12 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9011191Z Ignoring wrong pointing object 14 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9030527Z Ignoring wrong pointing object 20 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9043048Z Ignoring wrong pointing object 28 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9043981Z Ignoring wrong pointing object 68 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9056208Z Ignoring wrong pointing object 70 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9057046Z Ignoring wrong pointing object 76 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9057790Z Ignoring wrong pointing object 78 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9058532Z Ignoring wrong pointing object 86 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9059261Z Ignoring wrong pointing object 88 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9060211Z Ignoring wrong pointing object 90 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9060941Z Ignoring wrong pointing object 92 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9061681Z Ignoring wrong pointing object 106 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9062424Z Ignoring wrong pointing object 108 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9063159Z Ignoring wrong pointing object 110 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9063912Z Ignoring wrong pointing object 112 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9066093Z Ignoring wrong pointing object 143 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9067055Z Ignoring wrong pointing object 145 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9081545Z Ignoring wrong pointing object 147 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:34:17.9084481Z Ignoring wrong pointing object 152 0 (offset 0)
+daily-email	UNKNOWN STEP	2026-12-10T06:43:06.3443131Z fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/QEULYP+CMMI8', '/FirstChar': 26, '/FontDescriptor': IndirectObject(1783, 0, 139552894707152), '/LastChar': 76, '/Subtype': '/Type1', '/ToUnicode': IndirectObject(3001, 0, 139552894707152), '/Type': '/Font', '/Widths': IndirectObject(200, 0, 139552894707152)}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+daily-email	UNKNOWN STEP	2026-12-10T06:48:19.0834956Z Found: {'new': 59, 'revised': 16, 'related': 4, 'older': 0} arXiv: {'new': 7, 'cross': 11, 'replaced': 7, 'related': 15, 'older': 0} queue: 69
+daily-email	UNKNOWN STEP	2026-12-10T06:48:21.2712745Z The bioRxiv email was accepted by SMTP. Permanently recorded 79 new DOI/version IDs.
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.7466244Z The arXiv email was accepted by SMTP. Permanently recorded 40 new DOI/version IDs.
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.7974491Z ##[group]Run if [[ -n "$(git status --porcelain -- state.json)" ]]; then
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.7975010Z [36;1mif [[ -n "$(git status --porcelain -- state.json)" ]]; then[0m
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.7975394Z [36;1m  git config user.name 'github-actions[bot]'[0m
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.7975852Z [36;1m  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'[0m
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.7976266Z [36;1m  git add state.json[0m
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.7976624Z [36;1m  git commit -m 'Save delivered bioRxiv and arXiv paper versions [skip ci]'[0m
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.7977032Z [36;1m  git push[0m
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.7977239Z [36;1melse[0m
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.7977453Z [36;1m  echo 'State file unchanged.'[0m
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.7977707Z [36;1mfi[0m
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.8001535Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.8002078Z env:
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.8002369Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.8002852Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.8003275Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.8003660Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.8004046Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.8004416Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.8004737Z ##[endgroup]
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.8235006Z [main 59a032d] Save delivered bioRxiv and arXiv paper versions [skip ci]
+daily-email	UNKNOWN STEP	2026-12-10T06:48:22.8236081Z  1 file changed, 1315 insertions(+), 196 deletions(-)
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.3718345Z To https://github.com/zwei-beiner/bioarxiv_feed
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.3719276Z    7d73ab4..59a032d  main -> main
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.3868341Z Post job cleanup.
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.5273096Z Post job cleanup.
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.6864401Z [command]/usr/bin/git version
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.7021238Z git version 2.56.1
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.7132485Z Temporarily overriding HOME='/home/runner/work/_temp/7e77c698-669c-4af5-92b9-a84e41715a25' before making global git config changes
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.7150717Z Adding repository directory to the temporary git global config as a safe directory
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.7170735Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.7270375Z Removing SSH command configuration
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.7280871Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.7441068Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.8117879Z Removing HTTP extra header
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.8129847Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.8251499Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.8922199Z Removing includeIf entries pointing to credentials config files
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.8923212Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.8994139Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9011898Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9012839Z includeif.gitdir:/github/workspace/.git.path
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9030444Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9100755Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9102199Z /home/runner/work/_temp/git-credentials-9baa4f19-ec9b-45d2-a200-3f3be5c43d85.config
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9110992Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-9baa4f19\-ec9b\-45d2\-a200\-3f3be5c43d85\.config
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9259444Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9290894Z /home/runner/work/_temp/git-credentials-9baa4f19-ec9b-45d2-a200-3f3be5c43d85.config
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9293360Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-9baa4f19\-ec9b\-45d2\-a200\-3f3be5c43d85\.config
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9364869Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9377728Z /github/runner_temp/git-credentials-9baa4f19-ec9b-45d2-a200-3f3be5c43d85.config
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9434209Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-9baa4f19\-ec9b\-45d2\-a200\-3f3be5c43d85\.config
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9482915Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9495403Z /github/runner_temp/git-credentials-9baa4f19-ec9b-45d2-a200-3f3be5c43d85.config
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9572752Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-9baa4f19\-ec9b\-45d2\-a200\-3f3be5c43d85\.config
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9656253Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+daily-email	UNKNOWN STEP	2026-12-10T06:48:24.9964055Z Removing credentials config '/home/runner/work/_temp/git-credentials-9baa4f19-ec9b-45d2-a200-3f3be5c43d85.config'
+daily-email	UNKNOWN STEP	2026-12-10T06:48:25.0126816Z Cleaning up orphan processes

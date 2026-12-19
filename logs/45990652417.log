@@ -1,0 +1,215 @@
+probe	Set up job	﻿2026-11-27T11:27:43.4159119Z Current runner version: '2.338.2'
+probe	Set up job	2026-11-27T11:27:43.4186106Z ##[group]Runner Image Provisioner
+probe	Set up job	2026-11-27T11:27:43.4186921Z Hosted Compute Agent
+probe	Set up job	2026-11-27T11:27:43.4187549Z Version: 20261111.635
+probe	Set up job	2026-11-27T11:27:43.4188113Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+probe	Set up job	2026-11-27T11:27:43.4188814Z Build Date: 2026-11-11T01:49:01Z
+probe	Set up job	2026-11-27T11:27:43.4189455Z Worker ID: {a7c528cf-b6a3-4eda-b098-0c729f6988fb}
+probe	Set up job	2026-11-27T11:27:43.4190128Z Region: eastus2
+probe	Set up job	2026-11-27T11:27:43.4190679Z Cloud: Azure
+probe	Set up job	2026-11-27T11:27:43.4191152Z ##[endgroup]
+probe	Set up job	2026-11-27T11:27:43.4192556Z ##[group]Operating System
+probe	Set up job	2026-11-27T11:27:43.4193137Z Ubuntu
+probe	Set up job	2026-11-27T11:27:43.4193640Z 26.04.1
+probe	Set up job	2026-11-27T11:27:43.4194301Z LTS
+probe	Set up job	2026-11-27T11:27:43.4194742Z ##[endgroup]
+probe	Set up job	2026-11-27T11:27:43.4195200Z ##[group]Runner Image
+probe	Set up job	2026-11-27T11:27:43.4195822Z Image: ubuntu-26.04
+probe	Set up job	2026-11-27T11:27:43.4196388Z Version: 20261116.202.1
+probe	Set up job	2026-11-27T11:27:43.4197380Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261116.202/images/ubuntu/Ubuntu2604-Readme.md
+probe	Set up job	2026-11-27T11:27:43.4198913Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261116.202
+probe	Set up job	2026-11-27T11:27:43.4199868Z ##[endgroup]
+probe	Set up job	2026-11-27T11:27:43.4200880Z ##[group]GITHUB_TOKEN Permissions
+probe	Set up job	2026-11-27T11:27:43.4202821Z Contents: read
+probe	Set up job	2026-11-27T11:27:43.4203339Z Metadata: read
+probe	Set up job	2026-11-27T11:27:43.4203917Z ##[endgroup]
+probe	Set up job	2026-11-27T11:27:43.4207673Z Secret source: Actions
+probe	Set up job	2026-11-27T11:27:43.4208893Z Cache mode: write
+probe	Set up job	2026-11-27T11:27:43.4209724Z Prepare workflow directory
+probe	Set up job	2026-11-27T11:27:43.4594998Z Prepare all required actions
+probe	Set up job	2026-11-27T11:27:43.4640683Z Getting action download info
+probe	Set up job	2026-11-27T11:27:43.6563039Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+probe	Set up job	2026-11-27T11:27:43.7526746Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+probe	Set up job	2026-11-27T11:27:43.9505736Z Complete job name: probe
+probe	Checkout repository	﻿2026-11-27T11:27:44.0036001Z ##[group]Run actions/checkout@v7
+probe	Checkout repository	2026-11-27T11:27:44.0036509Z with:
+probe	Checkout repository	2026-11-27T11:27:44.0036784Z   repository: zwei-beiner/bioarxiv_feed
+probe	Checkout repository	2026-11-27T11:27:44.0039153Z   token: ***
+probe	Checkout repository	2026-11-27T11:27:44.0039403Z   ssh-strict: true
+probe	Checkout repository	2026-11-27T11:27:44.0039657Z   ssh-user: git
+probe	Checkout repository	2026-11-27T11:27:44.0039917Z   persist-credentials: true
+probe	Checkout repository	2026-11-27T11:27:44.0040205Z   clean: true
+probe	Checkout repository	2026-11-27T11:27:44.0040474Z   sparse-checkout-cone-mode: true
+probe	Checkout repository	2026-11-27T11:27:44.0040774Z   fetch-depth: 1
+probe	Checkout repository	2026-11-27T11:27:44.0041025Z   fetch-tags: false
+probe	Checkout repository	2026-11-27T11:27:44.0041288Z   show-progress: true
+probe	Checkout repository	2026-11-27T11:27:44.0041552Z   lfs: false
+probe	Checkout repository	2026-11-27T11:27:44.0041882Z   submodules: false
+probe	Checkout repository	2026-11-27T11:27:44.0042144Z   set-safe-directory: true
+probe	Checkout repository	2026-11-27T11:27:44.0042431Z   allow-unsafe-pr-checkout: false
+probe	Checkout repository	2026-11-27T11:27:44.0042804Z ##[endgroup]
+probe	Checkout repository	2026-11-27T11:27:44.2038435Z Syncing repository: zwei-beiner/bioarxiv_feed
+probe	Checkout repository	2026-11-27T11:27:44.2040371Z ##[group]Getting Git version info
+probe	Checkout repository	2026-11-27T11:27:44.2041913Z Working directory is '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+probe	Checkout repository	2026-11-27T11:27:44.2062508Z [command]/usr/bin/git version
+probe	Checkout repository	2026-11-27T11:27:44.2113594Z git version 2.56.1
+probe	Checkout repository	2026-11-27T11:27:44.2131424Z ##[endgroup]
+probe	Checkout repository	2026-11-27T11:27:44.2153362Z Temporarily overriding HOME='/home/runner/work/_temp/79be254b-4461-480c-8b28-a95e7daa770c' before making global git config changes
+probe	Checkout repository	2026-11-27T11:27:44.2156730Z Adding repository directory to the temporary git global config as a safe directory
+probe	Checkout repository	2026-11-27T11:27:44.2157986Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+probe	Checkout repository	2026-11-27T11:27:44.2266369Z Deleting the contents of '/home/runner/work/bioarxiv_feed/bioarxiv_feed'
+probe	Checkout repository	2026-11-27T11:27:44.2268133Z ##[group]Determining repository object format
+probe	Checkout repository	2026-11-27T11:27:44.2269010Z ##[endgroup]
+probe	Checkout repository	2026-11-27T11:27:44.2269733Z ##[group]Initializing the repository
+probe	Checkout repository	2026-11-27T11:27:44.2285081Z [command]/usr/bin/git init /home/runner/work/bioarxiv_feed/bioarxiv_feed
+probe	Checkout repository	2026-11-27T11:27:44.2413565Z hint: Using 'master' as the name for the initial branch. This default branch name
+probe	Checkout repository	2026-11-27T11:27:44.2417479Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+probe	Checkout repository	2026-11-27T11:27:44.2418914Z hint: to use in all of your new repositories, which will suppress this warning,
+probe	Checkout repository	2026-11-27T11:27:44.2433813Z hint: call:
+probe	Checkout repository	2026-11-27T11:27:44.2436306Z hint:
+probe	Checkout repository	2026-11-27T11:27:44.2436909Z hint: 	git config --global init.defaultBranch <name>
+probe	Checkout repository	2026-11-27T11:27:44.2437521Z hint:
+probe	Checkout repository	2026-11-27T11:27:44.2438090Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+probe	Checkout repository	2026-11-27T11:27:44.2438962Z hint: 'development'. The just-created branch can be renamed via this command:
+probe	Checkout repository	2026-11-27T11:27:44.2445225Z hint:
+probe	Checkout repository	2026-11-27T11:27:44.2445778Z hint: 	git branch -m <name>
+probe	Checkout repository	2026-11-27T11:27:44.2446314Z hint:
+probe	Checkout repository	2026-11-27T11:27:44.2446920Z hint: Disable this message with "git config set advice.defaultBranchName false"
+probe	Checkout repository	2026-11-27T11:27:44.2448069Z Initialized empty Git repository in /home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/
+probe	Checkout repository	2026-11-27T11:27:44.2485915Z [command]/usr/bin/git remote add origin https://github.com/zwei-beiner/bioarxiv_feed
+probe	Checkout repository	2026-11-27T11:27:44.2510374Z ##[endgroup]
+probe	Checkout repository	2026-11-27T11:27:44.2511154Z ##[group]Disabling automatic garbage collection
+probe	Checkout repository	2026-11-27T11:27:44.2518070Z [command]/usr/bin/git config --local gc.auto 0
+probe	Checkout repository	2026-11-27T11:27:44.2599522Z ##[endgroup]
+probe	Checkout repository	2026-11-27T11:27:44.2600859Z ##[group]Setting up auth
+probe	Checkout repository	2026-11-27T11:27:44.2602063Z Removing SSH command configuration
+probe	Checkout repository	2026-11-27T11:27:44.2625273Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+probe	Checkout repository	2026-11-27T11:27:44.2690913Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+probe	Checkout repository	2026-11-27T11:27:44.3099587Z Removing HTTP extra header
+probe	Checkout repository	2026-11-27T11:27:44.3106625Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+probe	Checkout repository	2026-11-27T11:27:44.3146254Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+probe	Checkout repository	2026-11-27T11:27:44.3429321Z Removing includeIf entries pointing to credentials config files
+probe	Checkout repository	2026-11-27T11:27:44.3430521Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+probe	Checkout repository	2026-11-27T11:27:44.3459674Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+probe	Checkout repository	2026-11-27T11:27:44.3721243Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8bbd8776-e9ff-4b11-b2b1-695f4e9edf59.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+probe	Checkout repository	2026-11-27T11:27:44.3766691Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path /home/runner/work/_temp/git-credentials-8bbd8776-e9ff-4b11-b2b1-695f4e9edf59.config
+probe	Checkout repository	2026-11-27T11:27:44.3898353Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8bbd8776-e9ff-4b11-b2b1-695f4e9edf59.config
+probe	Checkout repository	2026-11-27T11:27:44.3900827Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8bbd8776-e9ff-4b11-b2b1-695f4e9edf59.config
+probe	Checkout repository	2026-11-27T11:27:44.3919846Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8bbd8776-e9ff-4b11-b2b1-695f4e9edf59.config
+probe	Checkout repository	2026-11-27T11:27:44.3951582Z ##[endgroup]
+probe	Checkout repository	2026-11-27T11:27:44.3952737Z ##[group]Fetching the repository
+probe	Checkout repository	2026-11-27T11:27:44.3954798Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +[removed]:refs/remotes/origin/biorxiv-check-probe
+probe	Checkout repository	2026-11-27T11:27:44.6560433Z From https://github.com/zwei-beiner/bioarxiv_feed
+probe	Checkout repository	2026-11-27T11:27:44.6580677Z  * [new ref]         [removed] -> origin/biorxiv-check-probe
+probe	Checkout repository	2026-11-27T11:27:44.6624910Z [command]/usr/bin/git branch --list --remote origin/biorxiv-check-probe
+probe	Checkout repository	2026-11-27T11:27:44.6629841Z   origin/biorxiv-check-probe
+probe	Checkout repository	2026-11-27T11:27:44.6677190Z [command]/usr/bin/git rev-parse refs/remotes/origin/biorxiv-check-probe
+probe	Checkout repository	2026-11-27T11:27:44.6678013Z [removed]
+probe	Checkout repository	2026-11-27T11:27:44.6735713Z ##[endgroup]
+probe	Checkout repository	2026-11-27T11:27:44.6745085Z ##[group]Determining the checkout info
+probe	Checkout repository	2026-11-27T11:27:44.6765067Z ##[endgroup]
+probe	Checkout repository	2026-11-27T11:27:44.6774997Z [command]/usr/bin/git sparse-checkout disable
+probe	Checkout repository	2026-11-27T11:27:44.6781544Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+probe	Checkout repository	2026-11-27T11:27:44.6786346Z ##[group]Checking out the ref
+probe	Checkout repository	2026-11-27T11:27:44.6787586Z [command]/usr/bin/git checkout --progress --force -B biorxiv-check-probe refs/remotes/origin/biorxiv-check-probe
+probe	Checkout repository	2026-11-27T11:27:44.6819771Z Switched to a new branch 'biorxiv-check-probe'
+probe	Checkout repository	2026-11-27T11:27:44.6836675Z branch 'biorxiv-check-probe' set up to track 'origin/biorxiv-check-probe'.
+probe	Checkout repository	2026-11-27T11:27:44.6838869Z ##[endgroup]
+probe	Checkout repository	2026-11-27T11:27:44.6934751Z [command]/usr/bin/git log -1 --format=%H
+probe	Checkout repository	2026-11-27T11:27:44.6944867Z [removed]
+probe	Set up Python	﻿2026-11-27T11:27:44.7241471Z ##[group]Run actions/setup-python@v7
+probe	Set up Python	2026-11-27T11:27:44.7242047Z with:
+probe	Set up Python	2026-11-27T11:27:44.7242423Z   python-version: 3.12
+probe	Set up Python	2026-11-27T11:27:44.7242851Z   check-latest: false
+probe	Set up Python	2026-11-27T11:27:44.7245659Z   token: ***
+probe	Set up Python	2026-11-27T11:27:44.7246014Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+probe	Set up Python	2026-11-27T11:27:44.7246449Z   update-environment: true
+probe	Set up Python	2026-11-27T11:27:44.7246739Z   allow-prereleases: false
+probe	Set up Python	2026-11-27T11:27:44.7247021Z   freethreaded: false
+probe	Set up Python	2026-11-27T11:27:44.7247286Z ##[endgroup]
+probe	Set up Python	2026-11-27T11:27:44.8083410Z ##[group]Installed versions
+probe	Set up Python	2026-11-27T11:27:44.8153964Z Successfully set up CPython (3.12.16)
+probe	Set up Python	2026-11-27T11:27:44.8155411Z ##[endgroup]
+probe	Check bioRxiv links one by one after an API burst	﻿2026-11-27T11:27:44.8363026Z ##[group]Run python probe_biorxiv.py
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:44.8363702Z [36;1mpython probe_biorxiv.py[0m
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:44.8433224Z shell: /usr/bin/bash -e {0}
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:44.8433806Z env:
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:44.8434411Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:44.8435172Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:44.8435923Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:44.8509648Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:44.8510487Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:44.8511141Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:44.8511690Z ##[endgroup]
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:53.2693559Z Ignored 2 duplicate biophysics record(s) listed by bioRxiv for 2026-11-24..2026-11-27
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:53.2696090Z 134 papers posted 2026-11-24..2026-11-27
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:54.8066161Z gap  1s  posted 2026-11-27 v1  https://www.biorxiv.org/content/10.64898/2026.11.12.766055v1  SHOWN     200 -> https://www.biorxiv.org/content/10.64898/2026.11.12.766055v1 (1.5s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:55.8499815Z gap  1s  posted 2026-11-27 v2  https://www.biorxiv.org/content/10.64898/2026.06.22.733692v2  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610c955f85e9b27-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:56.8907108Z gap  1s  posted 2026-11-27 v4  https://www.biorxiv.org/content/10.64898/2026.04.28.721293v4  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610c95c783de725-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:27:59.1146712Z gap  1s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.25.769256v1  SHOWN     200 -> https://www.biorxiv.org/content/10.64898/2026.11.25.769256v1 (1.2s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:00.1742180Z gap  1s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.25.769101v1  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610c970dd557523-IAD (0.1s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:01.2098589Z gap  1s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.25.769100v1  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610c9777fc282ff-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:03.4541670Z gap  1s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.25.769099v1  SHOWN     200 -> https://www.biorxiv.org/content/10.64898/2026.11.25.769099v1 (1.2s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:04.4889457Z gap  1s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.25.769087v1  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610c98bfe86942e-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:05.5267398Z gap  1s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.25.769078v1  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610c9927ef8c850-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:06.5726146Z gap  1s  posted 2026-11-26 v2  https://www.biorxiv.org/content/10.64898/2026.11.25.768874v2  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610c998fca656cd-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:07.6014919Z gap  1s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.25.768874v1  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610c99f7fec7523-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:08.6602200Z gap  1s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.25.768851v1  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610c9a5ee4e82ff-IAD (0.1s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:09.7054568Z gap  5s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.25.762404v1  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610c9ac8f12e725-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:14.7385782Z gap  5s  posted 2026-11-26 v2  https://www.biorxiv.org/content/10.64898/2026.11.25.762404v2  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610c9cc0e529b27-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:22.9744796Z gap  5s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.24.769066v1  SHOWN     200 -> https://www.biorxiv.org/content/10.64898/2026.11.24.769066v1 (3.2s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:28.0192229Z gap  5s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.24.769036v1  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610ca1efcc69b27-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:35.1561296Z gap  5s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.24.768996v1  SHOWN     200 -> https://www.biorxiv.org/content/10.64898/2026.11.24.768996v1 (2.1s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:41.5575581Z gap  5s  posted 2026-11-26 v2  https://www.biorxiv.org/content/10.64898/2026.11.24.768864v2  SHOWN     200 -> https://www.biorxiv.org/content/10.64898/2026.11.24.768864v2 (1.4s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:47.9585219Z gap  5s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.24.767901v1  SHOWN     200 -> https://www.biorxiv.org/content/10.64898/2026.11.24.767901v1 (1.4s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:52.9997290Z gap  5s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.23.768763v1  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610cabb2df59b27-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:28:58.0320840Z gap  5s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.23.768714v1  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610cadaaedc82ff-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:29:04.6106618Z gap  5s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.23.768633v1  SHOWN     200 -> https://www.biorxiv.org/content/10.64898/2026.11.23.768633v1 (1.6s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:29:09.6534535Z gap  5s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.23.768081v1  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610cb233c799b27-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:29:16.1631408Z gap  5s  posted 2026-11-26 v1  https://www.biorxiv.org/content/10.64898/2026.11.23.767630v1  SHOWN     200 -> https://www.biorxiv.org/content/10.64898/2026.11.23.767630v1 (1.5s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:29:21.4504855Z gap 15s  posted 2026-11-26 v2  https://www.biorxiv.org/content/10.64898/2026.11.19.767876v2  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610cb6cfe2ae725-IAD (0.3s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:29:36.4951657Z gap 15s  posted 2026-11-26 v2  https://www.biorxiv.org/content/10.64898/2026.11.17.767274v2  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610cbcafa209b27-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:29:53.0321998Z gap 15s  posted 2026-11-26 v3  https://www.biorxiv.org/content/10.64898/2026.11.07.765042v3  SHOWN     200 -> https://www.biorxiv.org/content/10.64898/2026.11.07.765042v3 (1.5s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:30:08.0797940Z gap 15s  posted 2026-11-26 v2  https://www.biorxiv.org/content/10.64898/2026.11.05.764521v2  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610cc905ad182ff-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:30:23.1222310Z gap 15s  posted 2026-11-26 v4  https://www.biorxiv.org/content/10.64898/2026.11.03.763968v4  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610ccee6ec882ff-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:30:38.1592972Z gap 15s  posted 2026-11-26 v3  https://www.biorxiv.org/content/10.64898/2026.11.03.763913v3  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610cd4c6e509b27-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:30:53.7030605Z gap 15s  posted 2026-11-26 v3  https://www.biorxiv.org/content/10.64898/2026.10.01.755973v3  NOT SHOWN 200 -> https://www.biorxiv.org/node/ (0.5s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:31:08.7413599Z gap 15s  posted 2026-11-26 v2  https://www.biorxiv.org/content/10.64898/2026.07.23.740341v2  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610ce0b9afd9b27-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:31:23.7884536Z gap 15s  posted 2026-11-26 v2  https://www.biorxiv.org/content/10.64898/2026.06.02.729596v2  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610ce69888082ff-IAD (0.0s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:31:39.4912142Z gap 15s  posted 2026-11-26 v2  https://www.biorxiv.org/content/10.64898/2026.02.10.705179v2  NOT SHOWN 200 -> https://www.biorxiv.org/node/ (0.7s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:31:54.7581229Z gap 15s  posted 2026-11-26 v3  https://www.biorxiv.org/content/10.1101/2025.11.25.690514v3  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610cf2b1b50942e-IAD (0.3s)
+probe	Check bioRxiv links one by one after an API burst	2026-11-27T11:32:09.7935749Z gap 15s  posted 2026-11-25 v1  https://www.biorxiv.org/content/10.64898/2026.11.24.769044v1  HTTP 429 retry-after=0 server=cloudflare cf-ray=a610cf8929d982ff-IAD (0.0s)
+probe	Post Set up Python	﻿2026-11-27T11:32:24.8117650Z Post job cleanup.
+probe	Post Checkout repository	﻿2026-11-27T11:32:24.9054812Z Post job cleanup.
+probe	Post Checkout repository	2026-11-27T11:32:24.9774899Z [command]/usr/bin/git version
+probe	Post Checkout repository	2026-11-27T11:32:25.0126812Z git version 2.56.1
+probe	Post Checkout repository	2026-11-27T11:32:25.0130362Z Temporarily overriding HOME='/home/runner/work/_temp/26dc18d8-c062-4262-a797-fd3a82ec26a1' before making global git config changes
+probe	Post Checkout repository	2026-11-27T11:32:25.0131088Z Adding repository directory to the temporary git global config as a safe directory
+probe	Post Checkout repository	2026-11-27T11:32:25.0131733Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bioarxiv_feed/bioarxiv_feed
+probe	Post Checkout repository	2026-11-27T11:32:25.0132766Z Removing SSH command configuration
+probe	Post Checkout repository	2026-11-27T11:32:25.0133177Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+probe	Post Checkout repository	2026-11-27T11:32:25.0134719Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+probe	Post Checkout repository	2026-11-27T11:32:25.0355824Z Removing HTTP extra header
+probe	Post Checkout repository	2026-11-27T11:32:25.0364891Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+probe	Post Checkout repository	2026-11-27T11:32:25.0445650Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+probe	Post Checkout repository	2026-11-27T11:32:25.0718127Z Removing includeIf entries pointing to credentials config files
+probe	Post Checkout repository	2026-11-27T11:32:25.0724956Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+probe	Post Checkout repository	2026-11-27T11:32:25.0749232Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+probe	Post Checkout repository	2026-11-27T11:32:25.0749918Z includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+probe	Post Checkout repository	2026-11-27T11:32:25.0753959Z includeif.gitdir:/github/workspace/.git.path
+probe	Post Checkout repository	2026-11-27T11:32:25.0762273Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+probe	Post Checkout repository	2026-11-27T11:32:25.0763549Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path
+probe	Post Checkout repository	2026-11-27T11:32:25.0775828Z /home/runner/work/_temp/git-credentials-8bbd8776-e9ff-4b11-b2b1-695f4e9edf59.config
+probe	Post Checkout repository	2026-11-27T11:32:25.0784879Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-8bbd8776\-e9ff\-4b11\-b2b1\-695f4e9edf59\.config
+probe	Post Checkout repository	2026-11-27T11:32:25.0852477Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path
+probe	Post Checkout repository	2026-11-27T11:32:25.0853290Z /home/runner/work/_temp/git-credentials-8bbd8776-e9ff-4b11-b2b1-695f4e9edf59.config
+probe	Post Checkout repository	2026-11-27T11:32:25.0857922Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bioarxiv_feed/bioarxiv_feed/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-8bbd8776\-e9ff\-4b11\-b2b1\-695f4e9edf59\.config
+probe	Post Checkout repository	2026-11-27T11:32:25.0894671Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+probe	Post Checkout repository	2026-11-27T11:32:25.0915841Z /github/runner_temp/git-credentials-8bbd8776-e9ff-4b11-b2b1-695f4e9edf59.config
+probe	Post Checkout repository	2026-11-27T11:32:25.0920351Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-8bbd8776\-e9ff\-4b11\-b2b1\-695f4e9edf59\.config
+probe	Post Checkout repository	2026-11-27T11:32:25.0957204Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+probe	Post Checkout repository	2026-11-27T11:32:25.0979438Z /github/runner_temp/git-credentials-8bbd8776-e9ff-4b11-b2b1-695f4e9edf59.config
+probe	Post Checkout repository	2026-11-27T11:32:25.0983807Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-8bbd8776\-e9ff\-4b11\-b2b1\-695f4e9edf59\.config
+probe	Post Checkout repository	2026-11-27T11:32:25.1012447Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+probe	Post Checkout repository	2026-11-27T11:32:25.1351583Z Removing credentials config '/home/runner/work/_temp/git-credentials-8bbd8776-e9ff-4b11-b2b1-695f4e9edf59.config'
+probe	Complete job	﻿2026-11-27T11:32:25.1504747Z Cleaning up orphan processes
