@@ -92,7 +92,7 @@ A sample paper with Harvard and Cambridge coauthors could appear like this in an
    - **Advanced → Request method:** `POST`; **Headers:** `Authorization: Bearer <the token>`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`; **Request body:** `{"ref":"main"}`
    - Save, then use **Test run**: GitHub answers **204** and a run appears in the Actions tab (it sends that day's emails).
 
-Anyone with the token can start this workflow and nothing else; to revoke it, delete it under Fine-grained tokens.
+Anyone with the token can start this workflow and nothing else; to revoke it, delete it under Fine-grained tokens. GitHub retires the API version in the `X-GitHub-Api-Version` header (`2022-11-28`) on 10 March 2028; before then, change it in the cron job to a current version from https://docs.github.com/en/rest/about-the-rest-api/api-versions.
 
 ## Categories and cross-lists
 
