@@ -461,17 +461,30 @@ class ArxivCandidateTests(unittest.TestCase):
                          [(c, "2026-11-11", "2026-11-17") for c in bd.ARXIV_CATEGORIES + bd.ARXIV_RELATED])
         self.assertEqual(self.skipped, {})
 
-    def test_a_category_arxiv_doesnt_answer_for_is_skipped(self):
-        # As on 17 December 2026, when arXiv timed out on cs.AI only.
-        found, oai = self.candidates({"q-bio.BM": [oai_record(1)], "cs.AI": RuntimeError("Couldn't retrieve cs.AI"),
+    def test_a_category_that_fails_is_skipped_and_the_rest_still_checked(self):
+        malformed = RuntimeError("Malformed OAI-PMH XML for cs.AI")
+        found, oai = self.candidates({"q-bio.BM": [oai_record(1)], "cs.AI": malformed,
                                       "q-bio.MN": [oai_record(2, categories="q-bio.MN", title="Protein networks")]})
         self.assertEqual(sorted(found), ["10.48550/arXiv.2611.00001@v1", "10.48550/arXiv.2611.00002@v1"])
-        self.assertEqual(self.skipped, {"cs.AI": "RuntimeError: Couldn't retrieve cs.AI"})
-        self.assertEqual(len(oai.call_args_list), len(bd.ARXIV_CATEGORIES + bd.ARXIV_RELATED))  # the rest still checked
+        self.assertEqual(self.skipped, {"cs.AI": "RuntimeError: Malformed OAI-PMH XML for cs.AI"})
+        self.assertEqual(len(oai.call_args_list), len(bd.ARXIV_CATEGORIES + bd.ARXIV_RELATED))
+
+    def test_once_arxiv_stops_answering_the_categories_left_arent_tried(self):
+        # As on 18 December 2026, when every category timed out in turn and the run took 80 minutes.
+        timeout = RuntimeError("Couldn't retrieve cs.AI")
+        timeout.__cause__ = TimeoutError("timed out")
+        found, oai = self.candidates({"q-bio.BM": [oai_record(1)], "cs.AI": timeout})
+        self.assertEqual(list(found), ["10.48550/arXiv.2611.00001@v1"])
+        self.assertEqual([c.args[0] for c in oai.call_args_list], ["q-bio.BM", "q-bio.QM", "cs.LG", "cs.AI"])
+        self.assertEqual(self.skipped, {"cs.AI": "RuntimeError: Couldn't retrieve cs.AI",
+                                        **{c: "not tried, since arXiv wasn't answering" for c in bd.ARXIV_RELATED[2:]}})
 
     def test_fails_when_no_category_answers(self):
-        with self.assertRaisesRegex(RuntimeError, "arXiv is down"):
-            self.candidates({c: RuntimeError("arXiv is down") for c in bd.ARXIV_CATEGORIES + bd.ARXIV_RELATED})
+        down = RuntimeError("Couldn't retrieve q-bio.BM")
+        down.__cause__ = URLError("timed out")
+        with self.assertRaises(RuntimeError) as failure:
+            self.candidates({"q-bio.BM": down})
+        self.assertIs(failure.exception, down)  # so the email says "RuntimeError: ..." just once
 
     def test_dna_and_rna_count_only_in_capitals(self):
         for title, expected in (("Language models of mRNA", True), ("Sequence models of DNA", True),
@@ -923,7 +936,7 @@ class DailyRunTests(unittest.TestCase):
         self.run_digest()
         subject, body = self.sent("arXiv")
         self.assertEqual(subject, "arXiv — 2026-11-17 — 0 flagged, 1 paper")
-        self.assertIn("arXiv didn't answer for cs.AI (RuntimeError: Couldn't retrieve cs.AI), so it was skipped; "
+        self.assertIn("arXiv couldn't be checked for cs.AI (RuntimeError: Couldn't retrieve cs.AI), so it was skipped; "
                       "its papers will come in a later email.", body)
         state = self.state()
         self.assertIn(bd.version_id(arxiv_paper(1)), state["delivered"])

@@ -428,7 +428,8 @@ def oai_records(category, start, end):
     while True:
         time.sleep(ARXIV_OAI_DELAY)
         try:
-            root = ET.fromstring(http_bytes(f"{ARXIV_OAI}?{urlencode(query)}", timeout=120))
+            # Two tries, not four: when arXiv's server stops answering it stays down for an hour or more.
+            root = ET.fromstring(http_bytes(f"{ARXIV_OAI}?{urlencode(query)}", timeout=60, attempts=2))
         except ET.ParseError as exc:
             raise RuntimeError(f"Malformed OAI-PMH XML for {category} {start}..{end}") from exc
         error = root.find(OAI + "error")
@@ -491,15 +492,22 @@ def arxiv_candidates(begin, finish, earliest):
     OAI-PMH also re-dates a record whenever its metadata changes, e.g. when a journal reference
     is added years later, so versions submitted before `earliest` are skipped.
 
-    Returns (papers, skipped): a category arXiv doesn't answer for is skipped, as {category: why},
-    and the others are still checked, as when only cs.AI timed out on 17 December 2026. Raises
-    only when every category fails.
+    Returns (papers, skipped): a category that fails is skipped, as {category: why}, and the
+    others are still checked. When arXiv's server doesn't answer at all, as for about an hour
+    from 21:00 UTC on 17 and 18 December 2026, the categories left aren't tried either: each would
+    only time out too. Raises only when no category could be checked.
     """
-    found, skipped = {}, {}
+    found, skipped, first_error, unanswered = {}, {}, None, False
     for category in ARXIV_CATEGORIES + ARXIV_RELATED:
+        if unanswered:
+            skipped[category] = "not tried, since arXiv wasn't answering"
+            continue
         try:
             records = list(oai_records(category, begin.isoformat(), finish.isoformat()))
         except Exception as exc:
+            first_error = first_error or exc
+            # A malformed page fails one category only; a server that doesn't answer fails them all.
+            unanswered = any(isinstance(e, (URLError, TimeoutError, OSError)) for e in (exc, exc.__cause__))
             skipped[category] = f"{type(exc).__name__}: {exc}"
             print(f"arXiv check skipped {category}: {skipped[category]}")
             continue
@@ -510,7 +518,7 @@ def arxiv_candidates(begin, finish, earliest):
             if set(paper["categories"]) & set(ARXIV_CATEGORIES) or arxiv_related_match(paper):
                 found[version_id(paper)] = paper
     if len(skipped) == len(ARXIV_CATEGORIES + ARXIV_RELATED):
-        raise RuntimeError(next(iter(skipped.values())))
+        raise first_error
     return found, skipped
 
 
@@ -1036,8 +1044,10 @@ def digest_messages(today, start, new, revised, related, older, checked_at, sund
                   "bioRxiv Sunday full-history reconciliation: " + ("yes" if sunday else "no")]
                  if server == "bioRxiv" else
                  [] if failed else [f"arXiv announcement dates checked: {arxiv_start or today} to {today}"]
-                 + [f"arXiv didn't answer for {category} ({why}), so it was skipped; its papers will come in a "
-                    "later email." for category, why in (arxiv_skipped or {}).items()])
+                 + ([f"arXiv couldn't be checked for {', '.join(arxiv_skipped)} "
+                     f"({next(iter(arxiv_skipped.values()))}), so "
+                     + ("it was skipped; its" if len(arxiv_skipped) == 1 else "they were skipped; their")
+                     + " papers will come in a later email."] if arxiv_skipped else []))
         notes += ([f"{len(waiting)} paper(s) wait in the queue to be checked again for a later email: "
                    + ", ".join(f"{waiting.count(r)} {r}" for r in QUEUE_REASONS.values() if r in waiting) + "."]
                   if waiting else [])
